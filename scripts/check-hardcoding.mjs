@@ -3,7 +3,8 @@
  *
  * Fails when the site's own code contains:
  *  - a phone number or tel: link outside the office config and PhoneLink
- *    (000 and 1800RESPECT on the safety panels are allowed: they are not office numbers);
+ *    (000, 1800RESPECT, Safe Steps and the Family Relationship Advice Line are allowed:
+ *    they are support services, not office numbers);
  *  - an internal URL written by hand instead of url('<routeKey>') (D-25);
  *  - "specialist" (D-05), a dollar figure (D-02), a quick exit (D-07), an em dash,
  *    or a leftover review note;
@@ -40,7 +41,7 @@ for (const file of files) {
     if (isComment(line)) return;
     if (!ALLOW_PHONE.has(rel)) {
       if (/\(0[2378]\)\s?\d{4}\s?\d{4}|\+61\s?\d|\b0[23]\s?\d{4}\s?\d{4}\b/.test(line)) errors.push(`${at}: phone number written outside the office config`);
-      if (/tel:(?!000\b|1800737732\b|\$\{)/.test(line) && !/telHref|\/\^\(tel/.test(line)) errors.push(`${at}: tel: link outside PhoneLink and the office config`);
+      if (/tel:(?!000\b|1800737732\b|1800015188\b|1800050321\b|\$\{)/.test(line) && !/telHref|\/\^\(tel/.test(line)) errors.push(`${at}: tel: link outside PhoneLink and the office config`);
       if (/Level 2[23]|Level 33|Suite 3/.test(line)) errors.push(`${at}: office address written outside the office config`);
     }
     if (!ALLOW_URL.has(rel)) {
