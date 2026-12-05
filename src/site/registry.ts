@@ -17,6 +17,7 @@ import { melbournePrenups } from './pages/melbourne-prenups/page';
 import { sydneyPrenups } from './pages/sydney-prenups/page';
 import { sydneyDivorce } from './pages/sydney-divorce/page';
 import { sydneyDeFacto } from './pages/sydney-de-facto/page';
+import { melbourneChildCustody } from './pages/melbourne-child-custody/page';
 
 export const pages: Partial<Record<StaticRouteKey, PageModule>> = {
   home,
@@ -33,4 +34,5 @@ export const pages: Partial<Record<StaticRouteKey, PageModule>> = {
   sydneyPrenups,
   sydneyDivorce,
   sydneyDeFacto,
+  melbourneChildCustody,
 };

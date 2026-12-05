@@ -601,6 +601,39 @@ Hero · Breadcrumb and byline · Quick answer · Accreditations · `#help` (six 
 
 ---
 
+## Melbourne child custody: build notes
+**Built 3 Dec 2026 · Hand-off: `docs/Melbourne child custody page build.zip` (prototype `Child Custody Melbourne.dc.html`, `README.md`, `REVIEW_NOTES.md`) · Legal review by Tash still open**
+
+Built in the layout of the Melbourne prenups page, with the Melbourne header and phone strip (D-30, D-49), accreditations, routing cards, sticky "On this page", the shared `MidPrompt` and `CtaBand`, Anastasia's and Tash's existing photos, related reading, FAQ, trust ribbon and footer. **No new shared components.** The hand-off's design-system pieces were mapped to the site's own: Button and PhoneLink to the site buttons and `PhoneLink`, Callout to the safety panel used on the Sydney mediation and property pages, FAQAccordion to the `<details>` list, ConsultationForm to `CtaBand`, the fortnight figure and court steps to the Sydney child custody page's patterns (Home A navy, Home B light blue, numbered circles).
+
+### URL, title and meta
+| Item | Value |
+|---|---|
+| URL | `/melbourne/child-custody-lawyer/` (`melbourneChildCustody`, now a designed page instead of the carry-over). The old `/melbourne-family-law/child-custody-lawyer-melbourne/` 301s here in one hop (already in `REDIRECT-MAP.csv`) |
+| Title tag | `Child Custody Lawyers Melbourne \| Parenting Orders \| Nolan` |
+| Meta description | `Separating and worried about the children? Without a clear plan, arrangements drift or a court decides. Our Melbourne team helps you agree what works.` |
+| H1 | `Child custody and parenting lawyers in Melbourne` |
+| Breadcrumb | Home / Melbourne / Child custody and parenting (route label changed to match). Byline: written with Anastasia Simes, Partner · reviewed by Tash Nolan, Principal · updated December 2026 |
+
+### NAP
+Every office detail comes from `src/config/offices.ts`: header strip, buttons, mid-page prompt, `#how`, Anastasia's card, the CTA band, footer and schema all show the Melbourne office (385 Bourke Street, (03) 9088 8889) first. **The hand-off's footer data listed Sydney as "Level 8, 1 Bligh Street, (02) 9232 2955". That is wrong and was not used**; the footer reads the config (Suite 3, Level 22, 25 Bligh St, (02) 8014 5885), as the hand-off asked. The enquiry form is sent as a Melbourne enquiry, topic pre-selected to "Arrangements for my children" (`children`), and already asks "Is it safe for us to leave a message?".
+
+### Schema
+`WebPage` (Anastasia `author`, Tash `reviewedBy`, `dateModified` 2026-12-03) · `BreadcrumbList` · `LegalService` for the Melbourne office (from the config) · `Service` "Child custody and parenting arrangements" · `Person` Anastasia · `FAQPage` with all 12 questions, read off the visible FAQ.
+
+### Rule check change
+`scripts/check-hardcoding.mjs` now also allows `tel:` links to Safe Steps (1800 015 188) and the Family Relationship Advice Line (1800 050 321), alongside 000 and 1800RESPECT. They are support services, not office numbers.
+
+### Testing done (3 Dec 2026, local production build)
+`npm run check`, `typecheck` and `build` pass. `tools/check-page.cjs` at 1440, 390 and 320px: no horizontal overflow, one H1, valid JSON-LD, no console errors, every reveal fires. `test:twins` 2.0% against the Sydney child custody page (limit 30%). `test:nav` ok; the header marks "Protecting my children" current and "Also in Sydney" links to `/sydney/child-custody-lawyer/`.
+
+### Open items before go-live
+1. **Tash (legal review):** every LEGAL REVIEW note (17 items in `REVIEW_NOTES.md`, shown as yellow notes on staging only).
+2. **Ben, checks:** routing card 3 wording; "something we help families with often" (Melbourne to Sydney moves, confirm with Chad); "applying, responding, or seeking urgent orders"; Anastasia's "more than a decade" and "children's interests at the centre"; the fees FAQ's estimate promise. The "safe to leave a message" check is answered: the shared form has it.
+3. A larger original of Anastasia's portrait (the hub's 450px file is used, as on the prenups page). Official badge artwork is already the site's.
+
+---
+
 ## Redirects and URL safety: build notes
 **Added 10 Nov 2026 · Source: `REDIRECT-MAP.csv` · Decisions D-18 and D-19 in `DECISIONS.md`**
 
