@@ -11,6 +11,11 @@ export const images = {
   tashSmall: { src: '/images/tash-nolan-principal-d4d3b561.webp', width: 400, height: 400 },
   anastasia: { src: '/images/anastasia-simes-partner-who-leads-nolan-family-l-51ac1b30.webp', width: 450, height: 450 },
 
+  // Places
+  // 385 Bourke Street entrance, from public/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp
+  // (the homepage's file). Licence to confirm before launch (D-68).
+  bourkeStreet: { name: 'bourke-street-entrance', widths: [640, 960, 1300, 1600], width: 1600, height: 1067 },
+
   // Accreditation badges (optimised WebP)
   doyles: { src: '/images/doyle-s-guide-to-the-australian-legal-profession-58751f82.webp', width: 716, height: 156 },
   lawSocietyNsw: { src: '/images/member-of-the-law-society-of-new-south-wales-bfd9c30a.webp', width: 300, height: 128 },

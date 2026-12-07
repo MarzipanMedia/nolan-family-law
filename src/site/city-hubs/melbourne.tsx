@@ -63,7 +63,7 @@ export const melbourne: CityHubConfig = {
   helpLede: 'Each of these leads to a page written for families in Victoria, with the same Melbourne team behind it.',
   routingCards: [
     { title: 'Protecting my children', text: 'Child custody and parenting arrangements in Melbourne', to: 'melbourneChildCustody' },
-    { title: 'Dividing property and assets', text: 'Property settlement, superannuation and debts in Victoria', to: 'melbourneProperty' },
+    { title: 'Dividing property and assets', text: 'Property settlement lawyers in Melbourne', to: 'melbourneProperty' }, // card text by Ben, 3 Dec (D-67)
     { title: 'Resolving it without court', text: 'Family law mediation in Melbourne, for property and parenting', to: 'melbourneMediation' },
     { title: 'Separating or divorcing', text: 'What to do first, and how divorce works in Victoria', to: '#separation' },
     { title: 'Protecting what I have', text: 'Binding financial agreements in Melbourne', to: 'melbournePrenups' }, // anchor owned by the prenup page (D-54)

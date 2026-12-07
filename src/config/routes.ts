@@ -75,7 +75,8 @@ const staticRoutes = {
   melbourneHub: page('Melbourne family law', '/melbourne-family-law/', '/melbourne/family-law/', { ...MEL, ...LIVE }),
   // Breadcrumb label for the designed page (Dec 2026 hand-off): "Child custody and parenting".
   melbourneChildCustody: page('Child custody and parenting', '/melbourne-family-law/child-custody-lawyer-melbourne/', '/melbourne/child-custody-lawyer/', { ...MEL, ...LIVE }),
-  melbourneProperty: page('Property settlement', '/melbourne-family-law/property-settlement-melbourne/', '/melbourne/property-settlement/', MEL),
+  // Breadcrumb label for the designed page (D-67): "Property settlement".
+  melbourneProperty: page('Property settlement', '/melbourne-family-law/property-settlement-melbourne/', '/melbourne/property-settlement/', { ...MEL, ...LIVE }),
   // Breadcrumb label for the designed page (D-55): "Prenups and binding financial agreements".
   melbournePrenups: page('Prenups and binding financial agreements', '/melbourne-family-law/prenuptial-agreement-melbourne/', '/melbourne/prenuptial-agreements/', { ...MEL, ...LIVE }),
   // Generic inner-page stub at launch (D-50); designed in January.
