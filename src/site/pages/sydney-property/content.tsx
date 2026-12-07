@@ -7,6 +7,7 @@
 import { url } from '@/config/routes';
 import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
+import { ReviewNote } from '@/components/ReviewNote';
 import { EnquiryForm } from '@/components/EnquiryForm';
 
 export function Content() {
@@ -171,7 +172,7 @@ export function Content() {
             {"Choose whichever is closest to your situation. Each one takes you to the part of this page that matters most right now."}
           </p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
+        <div data-route-cards="4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
           <a href="#divide" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
               {"I do not know what I am entitled to"}
@@ -539,6 +540,7 @@ export function Content() {
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
               {"Once made, the orders are enforceable and the division is final. Most people choose this route because it gives certainty without a hearing, and because a registrar looking it over is a safeguard rather than an obstacle. Allow a couple of months for the court's part of it, on top of the time it takes to agree."}
             </p>
+            <ReviewNote>LEGAL REVIEW · Tash (D-69): "allow a couple of months" for the court's review of consent orders is an unverified timeframe (the comparison table says the same). Confirm, soften or remove.</ReviewNote>
             <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
               {"A binding financial agreement, which stays private"}
             </h3>
@@ -1321,6 +1323,7 @@ export function Content() {
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
               {"Where both people cooperate and disclose their finances promptly, a negotiated settlement formalised by consent orders usually takes about three to six months, including the time the court takes to review the application. Matters involving a business valuation, a defined benefit superannuation scheme or a dispute about what the pool contains take longer. Contested court proceedings can run well beyond a year."}
             </p>
+            <ReviewNote>LEGAL REVIEW · Tash (D-69): "about three to six months" is an unverified timeframe. Confirm, soften or remove.</ReviewNote>
           </details>
           <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
             <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
@@ -1424,6 +1427,7 @@ export function Content() {
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
               {"You can prepare an application yourself, but it is worth getting advice first. Applications are regularly returned for technical problems, and orders that leave out a superannuation splitting clause or overlook capital gains tax or stamp duty consequences can be expensive to put right. A registrar also has to be satisfied the orders are just and equitable before approving them."}
             </p>
+            <ReviewNote>CHECK · Tash (D-69): "Applications are regularly returned for technical problems" is an unverified claim. Confirm or soften.</ReviewNote>
           </details>
           <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
             <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>

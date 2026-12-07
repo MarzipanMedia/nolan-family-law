@@ -41,19 +41,20 @@ export interface BoardItem {
 }
 
 /** Pages being built now, shown as designed before they reach the registry. */
-const ASSUME_DESIGNED: StaticRouteKey[] = ['sydneyPrenups'];
+const ASSUME_DESIGNED: StaticRouteKey[] = [];
 
 /** What to look at on a page. Keyed by route key. Keep each note to a sentence or two. */
 const NOTES: Partial<Record<RouteKey, { note: string; who: Reviewer[] }>> = {
   home: { note: 'The first page most people see. Please check the overall feel, the wording about the firm and both offices, and that the Doyle\'s recognition reads correctly.', who: ['Chad', 'Tash'] },
   sydneyHub: { note: 'The new Sydney landing page. A few legal points are flagged for Tash, and the Sydney registry address needs confirming.', who: ['Tash', 'Chad'] },
-  sydneyChildCustody: { note: 'Legal review notes are open on this page. Please read it through for accuracy and tone.', who: ['Tash'] },
-  sydneyProperty: { note: 'The property settlement guide. Nine legal points are flagged for Tash on the page itself.', who: ['Tash'] },
+  sydneyChildCustody: { note: 'Section 06, "Children at the centre", is rewritten for the law since May 2024 and must be approved by Tash before launch. Yellow notes also mark two timeframes and a claim about grandparents. Please read the page through for accuracy and tone.', who: ['Tash'] },
+  sydneyProperty: { note: 'The property settlement guide. Yellow notes mark two timeframes and a claim about returned applications (D-69). Please read the page through for legal accuracy.', who: ['Tash'] },
   sydneyMediation: { note: 'Legal review notes are open. Please check the description of how mediation works at Nolan.', who: ['Tash'] },
   melbourneHub: { note: 'The new Melbourne landing page. Legal points are flagged for Tash, and the Melbourne mediator still needs confirming (see the questions below).', who: ['Tash', 'Chad'] },
-  sydneyPrenups: { note: 'New page for Sydney prenups and binding financial agreements, written for NSW. Tash is named as author and reviewer. Yellow notes on the page mark the legal points to check, plus Tash\'s title (Principal or Director) and years of practice.', who: ['Tash', 'Chad'] },
+  sydneyPrenups: { note: 'New page for Sydney prenups and binding financial agreements, written for NSW. Tash is named as author and reviewer. Yellow notes on the page mark the legal points to check, and Tash\'s years of practice. Tash is Principal on this site (settled, D-57).', who: ['Tash', 'Chad'] },
   sydneyDivorce: { note: 'New page for Sydney divorce, written on the law as it has stood since 10 June 2025. Tash is named as author and reviewer, with Jessica beside her. Yellow notes on the page mark the legal points to check.', who: ['Tash', 'Chad'] },
   sydneyDeFacto: { note: 'New page for Sydney de facto relationships, written on the law as it has stood since 10 June 2025. Tash is named as author and reviewer, with Jessica beside her. Yellow notes on the page mark the legal points to check.', who: ['Tash', 'Chad'] },
+  melbourneChildCustody: { note: 'New page for Melbourne child custody and parenting, written for Victoria on the law since 6 May 2024. Anastasia is named as author and Tash as legal reviewer. Tash: please review the legal points marked by the yellow notes on the page.', who: ['Tash'] },
   melbournePrenups: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes on the page mark the points to check.', who: ['Tash'] },
   melbourneProperty: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes mark the legal points to check, the Bourke Street photo licence, and the costs wording.', who: ['Tash', 'Ben'] },
   melbourneMediation: { note: 'A simple page for launch, to be fully designed in January. It carries a note until we know who mediates in Melbourne.', who: ['Chad'] },

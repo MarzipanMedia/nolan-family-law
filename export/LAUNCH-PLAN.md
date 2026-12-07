@@ -74,23 +74,30 @@ Each design follows the same routine as the mediation page: search data first, d
 ---
 
 ## 3. Page status
+**Updated 8 Dec 2026** from the routes file, the registry and the build log. "Built" means live on staging at its final URL. Legal sign-off is Tash's; "notes open" means yellow review notes are still on the page.
 
 | Page | Design | Export | Build | Legal sign-off |
 |---|---|---|---|---|
-| Homepage | Done | Done | | |
-| Child custody (Sydney) | Done | Done | | Notes open |
-| Mediation (Sydney) | Done | Done | | Notes open |
-| Property settlement (Sydney) | Done (approved 12 Nov) | Done | | Notes open (9 items for Tash) |
-| Melbourne hub (city hub template) | Done (approved 12 Nov) | Done | | Notes open (legal items for Tash; Q-11 mediator) |
-| Sydney hub | Done (approved 14 Nov) | Done | | Notes open (legal items for Tash; Sydney registry address) |
-| Prenups and BFAs (Sydney) | Week 3 | | | |
-| Our People and profiles | Week 4 | | | |
-| Melbourne child custody, property, prenups | Week 4 | | | |
-| Melbourne mediation (new, D-27) | Week 4, once Q-11 is answered | | | |
-| Melbourne articles x4 (D-28) | Rework and legal review by 9 Dec | | | |
-| Fees, Contact | Week 5 | | | |
-| Article template and 39 posts | Template only | | | |
-| Carry-over pages (section 4) | Template only | | | |
+| Homepage | Done | Done | Built (5 placeholder images, see BUILD-NOTES "Left to do") | Ben to approve the meta description (D-40) |
+| Child custody (Sydney) | Done | Done | Built. Section 06 rewritten 8 Dec (D-66); hero is a placeholder | **Notes open. Section 06 must be approved before launch** |
+| Mediation (Sydney) | Done | Done | Built | Notes open (Q-6) |
+| Property settlement (Sydney) | Done (approved 12 Nov) | Done | Built | Notes open (D-69 timeframes and claim) |
+| Melbourne hub (city hub template) | Done (approved 12 Nov) | Done | Built | Notes open (Q-11 mediator) |
+| Sydney hub | Done (approved 14 Nov) | Done | Built | Notes open (Sydney registry address) |
+| Prenups and BFAs (Sydney) | Done (23 Nov) | Done | Built 23 Nov; hero is a placeholder (D-57) | Notes open |
+| Divorce (Sydney) | Done (27 Nov) | Done | Built 27 Nov | Notes open (D-59) |
+| De facto relationships (Sydney) | Done (27 Nov) | Done | Built 27 Nov | Notes open (D-60) |
+| Melbourne prenuptial agreements | Done (22 Nov) | Done | Built 22 Nov | Notes open |
+| Melbourne child custody | Done (2 Dec) | Hand-off zip | Built 3 Dec | Notes open (17 items); Ben to approve copy (D-63) |
+| Melbourne property settlement | Done (3 Dec) | Done | Built 8 Dec; Bourke Street photo licence to confirm (D-68) | Notes open |
+| Melbourne mediation (D-27, D-50) | January | | Generic template stub, built 22 Nov | Notes open (whole page; Q-11) |
+| Fees | January | | Generic template, built 8 Dec (new copy, Ben to approve) | Chad to confirm the written estimate |
+| Disclaimer | Generic template | | Built 8 Dec (new copy, Ben to approve) | **Whole page to review** |
+| Contact, Our People | January | | Generic pages, built 12 Nov | |
+| Team profiles (24) | Profile template | | Imported and built 12 Nov at their exact URLs | "Specialist" in imported profiles (Q-14) |
+| Articles (37) | Article template | | Imported and built 12 Nov | Corrections made in the import step (D-59) |
+| Melbourne articles x4 (D-28) | Rework and legal review | | Not imported; their cards and links stay hidden until each is live | Tash |
+| Domestic violence, Collaborative law, Consent orders, About, Doyle's, Privacy policy | January and February (D-22) | | Carry-over template at final URLs | Tone check on Domestic violence |
 
 ---
 
@@ -112,7 +119,7 @@ To confirm with Ben. Suggested treatment for each:
 | Resources | `/resources/` | Becomes the article index |
 | Google Ads landing page | `/lp/` | **Keep working.** Check with whoever runs the ads before changing it |
 | Enquiry thank-you | `/thanks-enquiry/` | **Keep.** Conversion tracking may depend on it. Fix "3 business hours" if that promise isn't accurate |
-| Privacy policy, disclaimer | `/privacy-policy/` | Carry over. The new footer links to `/privacy` and `/disclaimer`: align these |
+| Privacy policy, disclaimer | `/privacy-policy/`, `/disclaimer/` | Privacy policy carried over; the footer links come from the routes file. Disclaimer is a new page in the generic template (built 8 Dec) |
 | Already redirected | `/child-custody-lawyer/`, `/parenting-agreements/`, `/property-settlements/` | Recreate the same 301s on the new platform |
 | Theme demo pages | IDs 6306, 1647, 1077, 614, 324 | Drop them (404 or 410). They contain placeholder "business plan consultant" text |
 
