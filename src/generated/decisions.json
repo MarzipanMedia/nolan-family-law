@@ -1,5 +1,75 @@
 [
   {
+    "id": "D-69",
+    "num": 69,
+    "date": "3 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "Two Sydney property page items go to Tash as review notes, not copy changes:",
+    "detail": "\"allow a couple of months\" for the court's review of consent orders and \"about three to six months\" in the FAQ (unverified timeframes, as flagged on Sydney child custody in D-66), and \"Applications are regularly returned for technical problems\" (unverified claim). The Melbourne page avoids both.",
+    "evidence": ""
+  },
+  {
+    "id": "D-68",
+    "num": 68,
+    "date": "3 Dec 2026",
+    "who": "Ben",
+    "status": "Decided (licence to confirm)",
+    "summary": "The Melbourne property hero uses Anastasia's portrait (as D-65); the 385 Bourke Street entrance photograph goes in the rooms image slot near \"Your Melbourne lawyer\".",
+    "detail": "The photo (public/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp, 1600 × 1067, on the homepage) is clearly Bourke Street, but it looks like a professional architectural photograph and shows identifiable passers-by. It goes on the page only once its source and licence are confirmed; otherwise the slot is left out, as on the prenup page. No Bligh Street room presented as Melbourne, and no stock photographs.",
+    "evidence": ""
+  },
+  {
+    "id": "D-67",
+    "num": 67,
+    "date": "3 Dec 2026",
+    "who": "Ben",
+    "status": "Decided, copy approved and prototype exported 3 Dec (legal review by Tash still open)",
+    "summary": "/melbourne/property-settlement/ owns the Victorian property settlement and consent orders searches; the hub keeps its short #property section; generic searches stay with the homepage and NSW searches with the Sydney page.",
+    "detail": "The page targets \"property settlement lawyer(s) melbourne\", \"property settlements lawyer melbourne\", \"family law property settlement lawyer melbourne\", \"property settlement victoria\", \"consent orders melbourne\" and how dividing property works for separating couples in Victoria. It does not cover parenting (links to /melbourne/child-custody-lawyer/) or agreements before or during a relationship (links to /melbourne/prenuptial-agreements/). The Sydney twin is reached only through the header city switch (D-49). Title \"Property Settlement Lawyers Melbourne | Consent Orders | Nolan\" (62 characters), H1 \"Property settlement lawyers in Melbourne\" (Ben, 3 Dec). Anastasia Simes is author and Tash Nolan reviewedBy, as on the Melbourne prenup and child custody pages; experience copy says \"more than a decade\" (Ben, 3 Dec). The hub's \"Dividing property and assets\" routing card text becomes \"Property settlement lawyers in Melbourne\" (Ben, 3 Dec). Source text is the live page 15915 (Ben, 3 Dec: SS's 10 Nov document could not be found, and the live page is recent). Copy: melbourne-property-draft-v1.md.",
+    "evidence": ""
+  },
+  {
+    "id": "D-66",
+    "num": 66,
+    "date": "2 Dec 2026",
+    "who": "Ben",
+    "status": "Decided (rewrite drafted; Tash to review before it replaces the live build copy)",
+    "summary": "The Sydney child custody page's \"Your children have rights of their own\" section (#rights) is rewritten, because it rests on the section 60B(2) principles repealed on 6 May 2024.",
+    "detail": "The Family Law Amendment Act 2023 replaced section 60B, including the principles that children have \"the right to know and be cared for by both their parents\" and to spend time and communicate regularly with them, with a shorter objects provision (best interests, including safety, and giving effect to the UN Convention on the Rights of the Child). The rewrite is in sydney-child-custody-rights-rewrite.md.",
+    "evidence": ""
+  },
+  {
+    "id": "D-65",
+    "num": 65,
+    "date": "2 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "The Melbourne child custody hero uses Anastasia's portrait, the hub's own file, as on the Melbourne prenup page.",
+    "detail": "No Bligh Street room presented as Melbourne, and no stock photographs of children or families.",
+    "evidence": "No Bourke Street photograph on file (D-55); the Sydney child custody hero is still a placeholder."
+  },
+  {
+    "id": "D-64",
+    "num": 64,
+    "date": "2 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "Victorian \"child custody mediator\" searches belong to /melbourne/mediation/, not to the child custody page.",
+    "detail": "The child custody page links to the mediation page from #agreeing and #fdr with the anchor \"family law mediation in Melbourne\"; it does not target mediator terms. When the mediation page is designed (D-50), it should name parenting mediation in its copy.",
+    "evidence": "The hub holds \"melbourne child custody mediator\" at 201 impressions, position 10.2, and \"child custody mediators (in) melbourne\" at 104, about 15, with no clicks."
+  },
+  {
+    "id": "D-63",
+    "num": 63,
+    "date": "2 Dec 2026",
+    "who": "Ben",
+    "status": "Decided, copy drafted 2 Dec (Ben to approve; legal review by Tash)",
+    "summary": "/melbourne/child-custody-lawyer/ owns the Victorian child custody and parenting searches; the hub keeps its short #children section; the Sydney page keeps NSW.",
+    "detail": "The page targets \"child custody lawyer(s) melbourne\", \"melbourne child custody lawyer(s)\", \"parenting lawyer(s) melbourne\", \"child custody melbourne\", \"parenting orders (lawyer) melbourne\", and how parenting arrangements work for families in Victoria. It does not cover separation in general or property: it links to /melbourne/family-law/ and /melbourne/property-settlement/ for those. The hub keeps its parenting section, which already links here twice with the anchor \"child custody and parenting arrangements in Melbourne\" (routing card \"Protecting my children\" and the last sentence of #children); unchanged. The Sydney twin is reached only through the header city switch (D-49). Title \"Child Custody Lawyers Melbourne | Parenting Orders | Nolan\" (58 characters), H1 \"Child custody and parenting lawyers in Melbourne\" (Ben, 2 Dec). Anastasia Simes is author and Tash Nolan reviewedBy, as on the Melbourne prenup page (D-54); experience copy says \"more than a decade\" (Ben, 2 Dec). Copy: melbourne-child-custody-draft-v1.md.",
+    "evidence": ""
+  },
+  {
     "id": "D-62",
     "num": 62,
     "date": "27 Nov 2026",

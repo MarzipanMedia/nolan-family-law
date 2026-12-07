@@ -454,6 +454,62 @@ There is no "What it costs" section and no rooms image (see Images). Costs are o
 
 ---
 
+## Melbourne property settlement: build notes
+**Approved by Ben 3 Dec 2026 · Prototype: `property-settlement-melbourne.html` · Copy: `melbourne-property-draft-v1.md` · Decisions D-67 to D-69 (`DECISIONS-additions-melbourne-property.md`)**
+
+Forked from `prenuptial-agreements-melbourne.html` (the Melbourne service page template, D-55). `child-custody-melbourne.html` had not been exported on 3 Dec, so the prenup page is the fork. Header, accreditations, Anastasia lead card, mid-page prompt (`MidPrompt`), consultation band (`CtaBand`) and form are the prenup page's. Three components are borrowed from `property-settlement-sydney.html` with new words: the comparison table (in `#divide` and `#consent-vs-bfa`), the numbered step list (in `#court`) and the rooms image slot (now Bourke Street). **No new components.** It is a Victorian page, not a city swap of the Sydney page (D-51): the local substance is Land Use Victoria, the State Revenue Office exemption, intervention orders, the Victorian Relationships Register, the Wills Act 1997 (Vic), the Melbourne registry and property in two states. About 4,700 words including FAQs.
+
+### URL, title and meta
+| Item | Value |
+|---|---|
+| URL | `/melbourne/property-settlement/` (D-23). 301 from `/melbourne-family-law/property-settlement-melbourne/` (WP 15915). Row already in `REDIRECT-MAP.csv` (option B), with the safety-net row for the prototype path. Take it from the routes file (`melbourneProperty`) |
+| Canonical | `https://www.nolanlawyers.com.au/melbourne/property-settlement/` (self-referential) |
+| Title tag | `Property Settlement Lawyers Melbourne \| Consent Orders \| Nolan` (62 characters) |
+| Meta description | `Separated and unsure what happens to the house, super and debts? Time limits run, and informal deals don't bind. Our Melbourne team helps you settle it.` (PAS, 152 characters) |
+| H1 | `Property settlement lawyers in Melbourne` |
+| Sub-heading | `Clear advice on dividing a home, super and debts after separating in Victoria.` |
+| Breadcrumb | Home / Melbourne / Property settlement. Byline: written with Anastasia Simes, Partner · reviewed by Tash Nolan, Principal · updated December 2026 |
+
+**Hub change:** on `/melbourne/family-law/` the "Dividing property and assets" routing card text becomes "Property settlement lawyers in Melbourne" (one line in `src/site/city-hubs/melbourne.tsx`). The inline link in the hub's `#property` section is unchanged.
+
+### Section map (`data-screen-label` → anchor id)
+Navigation (phone strip, Melbourne first, city-aware links, "Dividing property and assets" current) · Hero · Breadcrumb and byline · Quick answer (`#quick-answer`) · Accreditations · How can we help you (`#help`) · Guide wrapper with sticky "On this page" · What it covers (`#what`) · Time limits (`#timelimits`) · How it is decided (`#divide`) · Making it final (`#consent-vs-bfa`) · Superannuation (`#super`) · The home and Victorian land (`#home`) · Mid-page prompt · Family violence (`#safety`) · De facto couples (`#defacto`) · Wills and nominations (`#wills`) · Before court (`#before-court`) · Court in Melbourne (`#court`) · Property in two states (`#two-states`) · How we help (`#how`) · Your Melbourne lawyer · Bourke Street · Related reading · FAQ (`#faq`) · Consultation CTA (`#book`) · Trust ribbon · Footer.
+
+Keep `#consent-vs-bfa` exactly: it matches the Sydney page and is a possible `/consent-orders/` target (Q-3).
+
+### Schema (already in the prototype's head)
+`WebPage` (Anastasia as `author`, Tash as `reviewedBy`, `dateModified` 2026-12-03) · `BreadcrumbList` · `Service` "Property settlement" (`alternateName` "Consent orders", `serviceType` "Family law property settlement", `provider` `/melbourne/family-law/#office`, `areaServed` Victoria) · `Person` for Anastasia (the hub's `@id`) · `FAQPage` with all 12 questions, read from the visible answers (checked by script: exact match). No `LegalService` node repeated, no `priceRange`, no `alumniOf` (D-53).
+
+### Differences from the prenup template
+| Item | What changed |
+|---|---|
+| City switch | "Also in Sydney" goes to `/sydney/property-settlement/` (strip and mobile menu). **No "In New South Wales instead?" toggle card in the body**: the hand-off asks for the Sydney twin to be reached only through the city switch. The Sydney page's "Our Melbourne office also handles property settlements" link points here |
+| Form | Topic pre-selected to Property (`property`). **"Where are you up to?" is shown** (its options are about separating), with `thinking` as the value for "Thinking about separating" (D-47). Submit reads "Book a consultation" |
+| Actions | `pickBfa` replaced by `pickProperty`. "Talk to us about costs" in `#how` uses `pickFees` |
+| Hidden article links | Two D-28 articles (de facto property rights in Victoria; family violence and property settlements in Victoria) appear as related reading cards and as one sentence each in `#safety` and `#defacto`, all `hidden` with `data-live-only` until imported. Use `LiveLink` / `liveOnly`. The family violence article's URL is a proposal: confirm against `REDIRECT-MAP.csv` |
+| Bourke Street | The Sydney page's rooms image slot, with `public/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp`. **Licence to confirm (D-68)**; if unclear, drop the section |
+| Tables | Both tables sit in `[data-table-scroll]` containers that scroll sideways on phones (560px and 640px minimum widths) |
+
+### Content and compliance decisions (do not undo)
+- Copy is `melbourne-property-draft-v1.md` word for word. Change wording only with Ben's sign-off.
+- Dropped from the live page (15915): "hundreds of couples", "recognised specialists" and "specialist valuation" (D-05), "$100,000+" and "$1 to 2 million" (D-02), fixed timeframes, the four-step process and section 75(2), consent orders as a "public record", "Our Recommendation", "we are expanding our services to Melbourne", every em dash.
+- The law is stated as at 10 June 2025 (restructured section 79 and 90SM, family violence, wastage, liabilities, housing children, companion animals). Post-separation financial agreements are sections 90C, 90D and 90UD (the hand-off's "90UC" was corrected).
+- No duty figure (D-02). No office level (Q-4). Anastasia is Partner (D-26), "more than a decade" (Ben, 3 Dec). Tash's Doyle's listing is worded as Sydney. No Melbourne mediator named (Q-11), no section 60I claim (D-13). No quick exit (D-07). No Law Institute of Victoria logo (Q-16).
+
+### Testing done (3 Dec 2026, prototype)
+1440px and 390px: no horizontal overflow, one H1, valid JSON-LD (5 nodes), no console errors, no quick exit, all 126 reveal and clip elements appear after a scroll sweep. Both tables scroll inside their containers at 390px (340px wide, 560px and 640px content). City-aware nav: no `/sydney/` link in the header or menu except the city switch, and no `/sydney/` link in the body. FAQPage text matches the visible answers exactly. Twin test on the built prototype (main content, review notes excluded, names neutralised, five-word shingles): **3.1%** against `property-settlement-sydney.html`, 4.7% against the Melbourne prenup page, 6.1% against the Melbourne hub (limit 30%).
+
+### Open items before go-live
+1. **Tash (legal review):** every yellow note: the Quick answer; time limits and leave (section 44); the restructured section 79 and 90SM and the five-row table; consent orders and sections 90C, 90D and 90UD, setting aside (79A, 90K); Part VIIIB; Duties Act 2000 (Vic) section 44 and whether an order or agreement is needed; family violence, the exclusion condition and the pre-action exemption; section 90SB, 90SK and Victorian registration; Wills Act sections 13 and 14 and super nominations; Family Law Rules 2021 rule 4.01 and Schedule 1; the court steps and Dandenong; two states; all 12 FAQ answers.
+2. **Ben / Anastasia:** the property description and "Clients value..." in the lead card; "we will go at your pace" in `#safety`; the two-office sentence in `#two-states`; wills mention.
+3. **Ben and Chad:** the costs sentence and the fees FAQ (D-02).
+4. **D-68:** the Bourke Street photograph's licence.
+5. **D-28:** the two Victorian articles; their cards and sentences appear once live.
+6. **Q-3:** `/consent-orders/` still goes to `/sydney/consent-orders/`. Victorian consent orders searches now have a home here.
+7. **Hub change** (routing card text) and the Sydney page's two review notes (D-69).
+
+---
+
 ## Sydney prenuptial agreements: build notes
 **Built 23 Nov 2026 · Prototype: `prenuptial-agreements-sydney.html` · Copy: `sydney-prenup-draft-v1.md` · Decision D-57 (D-40 in the Claude Design copy; see the numbering note in `DECISIONS.md`)**
 
@@ -763,6 +819,18 @@ How the build is organised is in the repo's `README.md`. Tracking set-up is in `
 | Victoria toggle (D-61) | In the page, rendered only once `articleDeFactoVictoria` is live |
 | Uploaded folder | The prototype, copy draft and Search Console baseline are in `export/`; D-60 to D-62 merged; this section added |
 | Scripts | Four scripts now handle a repo path with a space in it |
+
+### Built (8 Dec 2026): Melbourne property settlement
+| Step | Status |
+|---|---|
+| Paperwork | Prototype, copy draft and Search Console baseline copied into `export/`. Build notes section added after the Melbourne prenup section. D-63 to D-66 (Melbourne child custody, 2 Dec) had never been merged into `DECISIONS.md`, so they went in first, as written, followed by D-67 to D-69: no renumbering needed |
+| Page | `/melbourne/property-settlement/` (`melbourneProperty`, now live in the routes file), converted with `tools/convert-prototype.mjs --notes` and tidied to the Melbourne prenup page's structure: shared `MidPrompt` and `CtaBand` (topic Property, "Where are you up to?" shown, submit "Book a consultation"), the hub's photo files for Anastasia and Tash, every yellow note as `ReviewNote`. All anchor ids as in the prototype, including `#consent-vs-bfa` |
+| D-28 articles | The two Victorian article cards and the one-sentence pointers in `#safety` and `#defacto` are left out of the HTML until each article is live (`isLive`, with `LiveLink` for the sentence links). Both URLs come from the routes file and match `REDIRECT-MAP.csv` |
+| Bourke Street | Responsive set `bourke-street-entrance` (640 to 1600px, AVIF and WebP) made from the homepage's file and served with `Picture`. Licence still to confirm (D-68) |
+| Hub | "Dividing property and assets" routing card text is now "Property settlement lawyers in Melbourne" (D-67). The inline link in `#property` is unchanged |
+| Wording | Visible text checked against `melbourne-property-draft-v1.md` section by section (headings, Quick answer, In short boxes, tables, steps, FAQs, alt text, title, meta description, H1): no differences. FAQPage schema is read from `faq.ts` and matches the visible answers exactly |
+| Tests | Typecheck, rule check and build pass. 1440 and 390px: no overflow, one H1, valid JSON-LD (WebPage, BreadcrumbList, Service, Person, FAQPage), no console errors, all 126 reveal and clip elements appear, no quick exit. Both tables scroll inside their containers at 390px (340px wide, 560px and 640px content). Twin test against the Sydney property page: 2.8%. Nav check passes. The redirect test's only failures are `/fees/` and `/disclaimer/`, not built yet (site-wide); the 301 from `/melbourne-family-law/property-settlement-melbourne/` passes |
+| Tidy-up | The uploaded property bundle zip in `docs/` is removed (its contents are now in `export/`). The child custody zip stays: the build notes and that page's code cite it as the hand-off, and its prototype is not in `export/` |
 
 ### Left to do
 - **Two pages with no content yet:** `/fees/` and `/disclaimer/` (both linked from every footer). The redirect test fails on these until they exist. (`/melbourne/mediation/` was built 22 Nov as a stub; its designed version follows in January.)

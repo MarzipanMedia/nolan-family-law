@@ -55,6 +55,7 @@ const NOTES: Partial<Record<RouteKey, { note: string; who: Reviewer[] }>> = {
   sydneyDivorce: { note: 'New page for Sydney divorce, written on the law as it has stood since 10 June 2025. Tash is named as author and reviewer, with Jessica beside her. Yellow notes on the page mark the legal points to check.', who: ['Tash', 'Chad'] },
   sydneyDeFacto: { note: 'New page for Sydney de facto relationships, written on the law as it has stood since 10 June 2025. Tash is named as author and reviewer, with Jessica beside her. Yellow notes on the page mark the legal points to check.', who: ['Tash', 'Chad'] },
   melbournePrenups: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes on the page mark the points to check.', who: ['Tash'] },
+  melbourneProperty: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes mark the legal points to check, the Bourke Street photo licence, and the costs wording.', who: ['Tash', 'Ben'] },
   melbourneMediation: { note: 'A simple page for launch, to be fully designed in January. It carries a note until we know who mediates in Melbourne.', who: ['Chad'] },
   team: { note: 'The Our People page. Please check everyone is listed, in the right order, with the right titles.', who: ['Chad'] },
   contact: { note: 'Please check both offices, phone numbers, addresses and opening details.', who: ['Chad'] },
