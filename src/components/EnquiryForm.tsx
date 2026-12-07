@@ -12,15 +12,21 @@ import { PhoneLink } from './PhoneLink';
 
 interface Props { office: OfficeKey; style?: CSSProperties; children: ReactNode }
 
-export function EnquiryForm({ office, style, children }: Props) {
+const isOffice = (v: unknown): v is OfficeKey => v === 'sydney' || v === 'melbourne';
+
+export function EnquiryForm({ office: pageOffice, style, children }: Props) {
   const [error, setError] = useState('');
+  // Pages with no city let the reader choose the office (a field named "office"); otherwise it is the page's.
+  const [office, setOffice] = useState<OfficeKey>(pageOffice);
   const busy = useRef(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy.current) return;
     const form = e.currentTarget;
-    const fields = Object.fromEntries(new FormData(form).entries());
+    const { office: chosen, ...fields } = Object.fromEntries(new FormData(form).entries());
+    const office = isOffice(chosen) ? chosen : pageOffice;
+    setOffice(office);
     busy.current = true;
     setError('');
     form.setAttribute('aria-busy', 'true');
