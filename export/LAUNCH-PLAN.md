@@ -89,7 +89,7 @@ Each design follows the same routine as the mediation page: search data first, d
 | De facto relationships (Sydney) | Done (27 Nov) | Done | Built 27 Nov | Notes open (D-60) |
 | Melbourne prenuptial agreements | Done (22 Nov) | Done | Built 22 Nov | Notes open |
 | Melbourne child custody | Done (2 Dec) | Hand-off zip | Built 3 Dec | Notes open (17 items); Ben to approve copy (D-63) |
-| Melbourne property settlement | Done (3 Dec) | Done | Built 8 Dec; Bourke Street photo licence to confirm (D-68) | Notes open |
+| Melbourne property settlement | Done (3 Dec) | Done | Built 8 Dec | Notes open |
 | Melbourne mediation (D-27, D-50) | January | | Generic template stub, built 22 Nov | Notes open (whole page; Q-11) |
 | Fees | January | | Generic template, built 8 Dec (new copy, Ben to approve) | Chad to confirm the written estimate |
 | Disclaimer | Generic template | | Built 8 Dec (new copy, Ben to approve) | **Whole page to review** |
