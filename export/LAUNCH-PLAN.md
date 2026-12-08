@@ -78,13 +78,13 @@ Each design follows the same routine as the mediation page: search data first, d
 
 | Page | Design | Export | Build | Legal sign-off |
 |---|---|---|---|---|
-| Homepage | Done | Done | Built (5 placeholder images, see BUILD-NOTES "Left to do") | Ben to approve the meta description (D-40) |
-| Child custody (Sydney) | Done | Done | Built. Section 06 rewritten 8 Dec (D-66); hero is a placeholder | **Notes open. Section 06 must be approved before launch** |
+| Homepage | Done | Done | Built; placeholders replaced 8 Dec | Ben to approve the meta description (D-40) |
+| Child custody (Sydney) | Done | Done | Built. Section 06 rewritten 8 Dec (D-66); Tash's portrait in the hero | **Notes open. Section 06 must be approved before launch** |
 | Mediation (Sydney) | Done | Done | Built | Notes open (Q-6) |
 | Property settlement (Sydney) | Done (approved 12 Nov) | Done | Built | Notes open (D-69 timeframes and claim) |
 | Melbourne hub (city hub template) | Done (approved 12 Nov) | Done | Built | Notes open (Q-11 mediator) |
 | Sydney hub | Done (approved 14 Nov) | Done | Built | Notes open (Sydney registry address) |
-| Prenups and BFAs (Sydney) | Done (23 Nov) | Done | Built 23 Nov; hero is a placeholder (D-57) | Notes open |
+| Prenups and BFAs (Sydney) | Done (23 Nov) | Done | Built 23 Nov; Tash's portrait in the hero until the couple photo (D-57) | Notes open |
 | Divorce (Sydney) | Done (27 Nov) | Done | Built 27 Nov | Notes open (D-59) |
 | De facto relationships (Sydney) | Done (27 Nov) | Done | Built 27 Nov | Notes open (D-60) |
 | Melbourne prenuptial agreements | Done (22 Nov) | Done | Built 22 Nov | Notes open |
