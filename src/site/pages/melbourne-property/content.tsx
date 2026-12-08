@@ -1068,7 +1068,6 @@ export function Content() {
         </div>
       </div>
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
-        <ReviewNote>{"CHECK · Ben: where this photograph came from and whether its licence covers this page (D-68). It shows identifiable passers-by. If the licence is unclear, remove this section, as on the prenup page."}</ReviewNote>
       </div>
     </section>
 

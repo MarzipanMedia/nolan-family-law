@@ -415,8 +415,9 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Twin check:* draft 1.5% and built prototype 3.1% against `property-settlement-sydney.html` (main content, review notes excluded, names neutralised, five-word shingles); 4.7% against the Melbourne prenup page and 6.1% against the Melbourne hub. Limit 30% (D-51). Prototype: `property-settlement-melbourne.html`.
 *Watch:* the Victorian terms above weekly from launch, for this page and the hub separately; "property settlement lawyer(s)" on the homepage, to see the generic searches settle there (D-17); clicks against the four-click baseline.
 
-### D-68 · 3 Dec 2026 · Ben · Decided (**licence to confirm**)
+### D-68 · 3 Dec 2026 · Ben · Decided (licence confirmed 8 Dec)
 **The Melbourne property hero uses Anastasia's portrait (as D-65); the 385 Bourke Street entrance photograph goes in the rooms image slot near "Your Melbourne lawyer".** The photo (`public/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp`, 1600 × 1067, on the homepage) is clearly Bourke Street, but it looks like a professional architectural photograph and shows identifiable passers-by. It goes on the page only once its source and licence are confirmed; otherwise the slot is left out, as on the prenup page. No Bligh Street room presented as Melbourne, and no stock photographs.
+*Answered 8 Dec 2026 (Ben):* the photograph was paid for and is safe to use. It stays on the homepage and the Melbourne property page, and the CHECK note on the property page is removed.
 *Watch:* nothing to measure.
 
 ### D-69 · 3 Dec 2026 · Ben · Decided

@@ -13,7 +13,7 @@ export const images = {
 
   // Places
   // 385 Bourke Street entrance, from public/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp
-  // (the homepage's file). Licence to confirm before launch (D-68).
+  // (the homepage's file). Paid for, safe to use on any page (Ben, 8 Dec, D-68).
   bourkeStreet: { name: 'bourke-street-entrance', widths: [640, 960, 1300, 1600], width: 1600, height: 1067 },
 
   // Accreditation badges (optimised WebP)
