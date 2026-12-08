@@ -10,6 +10,8 @@ import { PhoneLink } from '@/components/PhoneLink';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Reviews } from '@/components/Reviews';
 import { ReviewNote } from '@/components/ReviewNote';
+import { Picture } from '@/components/Picture';
+import { images } from '@/site/images';
 
 export function Content() {
   return (
@@ -48,8 +50,8 @@ export function Content() {
           </div>
         </div>
         <div style={{ minWidth: "0px", display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div data-clip="true" style={{ overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 4.4", maxHeight: "600px", background: "#E8E4DC" }}>
-            <img data-hero-img="true" data-placeholder="true" src="/images/parent-and-child-in-natural-light-an-everyday-mo-0327a2e5.webp" width={640} height={800} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} fetchPriority="high" decoding="async" />
+          <div data-clip="true" style={{ position: "relative", overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 4.4", maxHeight: "600px", background: "linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)" }}>
+            <Picture img={images.tashHero} alt="Tash Nolan, Principal, who leads Nolan Family Law and Mediation's Sydney office" priority data-hero-img="true" sizes="(max-width: 900px) 92vw, 500px" style={{ position: "absolute", left: "50%", bottom: "0", transformOrigin: "50% 100%", width: "92%", maxWidth: "500px", height: "auto", translate: "-50% 0", mixBlendMode: "multiply" }} />
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px 24px", padding: "18px 20px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "14px", minWidth: "0px" }}>

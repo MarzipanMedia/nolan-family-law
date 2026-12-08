@@ -13,6 +13,7 @@ import { ReviewNote } from '@/components/ReviewNote';
 import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
+import { Picture } from '@/components/Picture';
 
 export function Content() {
   return (
@@ -52,15 +53,9 @@ export function Content() {
           <ReviewNote>{"SEO · Title tag is 60 characters (Ben, 23 Nov), and leads with \"prenup\" wording. H1 as approved in the draft. The query baseline is D-57 in DECISIONS.md (D-40 in the Claude Design copy) and sydney-prenup-gsc-baseline.csv. The homepage prenup card links here with the anchor \"prenup lawyers in Sydney\"; the homepage title is unchanged."}</ReviewNote>
         </div>
         <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div data-clip="true" style={{ overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 3.6", maxHeight: "560px", background: "#E8E4DC" }}>
-            <div data-hero-img="true" data-placeholder="true" role="img" aria-label="Image placeholder: a Sydney couple in their mid-forties or older" style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", padding: "32px", boxSizing: "border-box", textAlign: "center", background: "#E8E4DC" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#4A5A66" }}>
-                {"Image placeholder"}
-              </div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", maxWidth: "22ch" }}>
-                {"A Sydney couple, mid-forties or older, in natural light"}
-              </div>
-            </div>
+          {/* Tash's portrait until a real photograph of a Sydney couple arrives (D-57; Ben, 8 Dec). */}
+          <div data-clip="true" style={{ position: "relative", overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 3.6", maxHeight: "560px", background: "linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)" }}>
+            <Picture img={images.tashHero} alt="Tash Nolan, Principal, who leads Nolan Family Law and Mediation's Sydney office" priority data-hero-img="true" sizes="(max-width: 900px) 80vw, 450px" style={{ position: "absolute", left: "50%", bottom: "0", transformOrigin: "50% 100%", width: "80%", maxWidth: "450px", height: "auto", translate: "-50% 0", mixBlendMode: "multiply" }} />
           </div>
           <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 100px), 1fr))", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden" }}>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
@@ -88,7 +83,7 @@ export function Content() {
               </div>
             </div>
           </div>
-          <ReviewNote>{"IMAGE · Ben, 23 Nov: a photograph of a Sydney couple aged about 45 or over replaces Tash's portrait in the hero, to make the page feel more human. This conflicts with the draft's image note (\"No stock imagery of couples or rings\"), so it needs a real or commissioned photograph, not stock, and Chad should confirm it. Tash's portrait stays in the mid-page prompt and the lawyer card. CHECK · Ben: the three fact-strip sub-lines are new copy; the draft gave the headings only."}</ReviewNote>
+          <ReviewNote>{"IMAGE · Ben, 8 Dec: Tash's portrait is the hero for launch. Ben, 23 Nov: a photograph of a Sydney couple aged about 45 or over replaces it once one exists, to make the page feel more human. This conflicts with the draft's image note (\"No stock imagery of couples or rings\"), so it needs a real or commissioned photograph, not stock, and Chad should confirm it. Tash's portrait stays in the mid-page prompt and the lawyer card. CHECK · Ben: the three fact-strip sub-lines are new copy; the draft gave the headings only."}</ReviewNote>
         </div>
       </div>
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px 72px" }}>
