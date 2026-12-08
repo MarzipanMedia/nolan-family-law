@@ -740,7 +740,7 @@ Keep the script in the repo so it can run again after option B, or after any fut
 
 Run beside it (both take the same `--base` and `--auth`):
 - **Twin test (D-51):** `npm run test:twins`. Compares each Melbourne page with its Sydney twin (text of `<main>` only, city and state names neutralised, five-word shingles, Jaccard overlap). Limits: service pages 30%, city hubs 50%. Fails if a pair is over.
-- **Nav check (D-49):** `npm run test:nav`. No `/sydney/` link in a Melbourne page's header or menu except the city switch (and the reverse); every header, strip, menu and footer link returns 200 with no redirect; each twin's city switch points at its twin and back. Links to pages not built yet (today `/fees/` and `/disclaimer/`) are listed, not failed.
+- **Nav check (D-49):** `npm run test:nav`. No `/sydney/` link in a Melbourne page's header or menu except the city switch (and the reverse); every header, strip, menu and footer link returns 200 with no redirect; each twin's city switch points at its twin and back. Links to pages not built yet are listed, not failed (none since 8 Dec, when `/fees/` and `/disclaimer/` were built).
 
 ### After launch
 Watch Search Console daily for two weeks, then weekly for six: the Pages report (Not found, Page with redirect, Duplicate without user-selected canonical), and clicks for the homepage, the team profiles and the service pages against the baseline in `DECISIONS.md`. Any new 404 with impressions gets a redirect and a row in the CSV.
@@ -832,16 +832,31 @@ How the build is organised is in the repo's `README.md`. Tracking set-up is in `
 | Tests | Typecheck, rule check and build pass. 1440 and 390px: no overflow, one H1, valid JSON-LD (WebPage, BreadcrumbList, Service, Person, FAQPage), no console errors, all 126 reveal and clip elements appear, no quick exit. Both tables scroll inside their containers at 390px (340px wide, 560px and 640px content). Twin test against the Sydney property page: 2.8%. Nav check passes. The redirect test's only failures are `/fees/` and `/disclaimer/`, not built yet (site-wide); the 301 from `/melbourne-family-law/property-settlement-melbourne/` passes |
 | Tidy-up | The uploaded property bundle zip in `docs/` is removed (its contents are now in `export/`). The child custody zip stays: the build notes and that page's code cite it as the hand-off, and its prototype is not in `export/` |
 
+### Built (8 Dec 2026): Fees, Disclaimer and launch loose ends
+| Step | Status |
+|---|---|
+| Fees and Disclaimer (PR "Fees and Disclaimer pages") | `/fees/` and `/disclaimer/` live in the generic inner-page template, registered in the routes file and registry. New copy, drafts for Ben. Fees uses only what approved pages say about costs (D-02), with a CHECK note for Chad on the written estimate; Disclaimer builds on the footer note and the privacy policy, with a LEGAL REVIEW note for Tash on the whole page |
+| `CtaBand` | Optional `bothOffices`: both numbers and addresses, and a "Which office?" choice the enquiry form sends as the office. Off by default; every other page unchanged |
+| Sydney child custody (D-66) | Section 06 (`#rights`) replaced with Ben's wording, "Children at the centre", same component and anchor. LEGAL REVIEW note for Tash (sections 60B, 60CC(2) and (3), 68LA(5A)); **Tash must approve it before launch** |
+| Review notes, no copy changes | Sydney child custody (D-66): the FAQ's "two to four months" and "12 to 18 months", and "We regularly help Sydney grandparents". Sydney property (D-69): "allow a couple of months", "about three to six months" and "Applications are regularly returned for technical problems". The Sydney property and child custody pages had no review notes in the build before this |
+| Routing card rows | Branch `claude/serene-newton-pysfz9` (`1525438`, `05ebb3e`, 23 Nov) never reached main, and main still had uneven rows (Sydney child custody 4+1, property and mediation 3+1 at 1024px, Sydney prenups, divorce and de facto 4+2). The shared `data-route-cards` rule is reapplied by hand in `globals.css` and on every routing grid, including the pages built since. Now: one column on phones, two on tablets (an odd last card spans the row), four across for four cards and three across otherwise. Five cards (Sydney child custody) show 3+2 on desktop, as the original fix did |
+| Review board | Sydney prenups note no longer asks Principal or Director (settled: Principal, D-57); the redundant `ASSUME_DESIGNED` entry is removed; new notes for Melbourne child custody, Fees and Disclaimer; Sydney child custody and property notes describe their new review notes |
+| Tests | Local production build, `URL_MODE=B`: check, typecheck and build pass; `test:redirects` 2,349 checks, 0 failed; `test:twins` and `test:nav` ok; every changed page passes `tools/check-page.cjs` at 1440 and 390px |
+
 ### Left to do
-- **Two pages with no content yet:** `/fees/` and `/disclaimer/` (both linked from every footer). The redirect test fails on these until they exist. (`/melbourne/mediation/` was built 22 Nov as a stub; its designed version follows in January.)
+**Updated 8 Dec 2026.**
+- **Placeholder artwork (7):** homepage hero, both "Who we act for" images (parents, partners), the "four partners" photo box and the closing band; the Sydney child custody hero; the Sydney prenups hero (D-57). Marked `data-placeholder`. A production build refuses to run while any remain. Options for each are in the "Launch loose ends" pull request; Ben chooses, then the swaps are made.
+- **Bourke Street photo licence (D-68):** on the homepage (office gateway and "two offices" image) and the Melbourne property page's rooms slot. If not confirmed by the go/no-go, take it out of both.
+- **Legal review (Tash):** the notes on every designed page, Sydney child custody section 06 above all, the whole Disclaimer, and Q-6. Melbourne mediation's whole page.
+- **Ben to approve:** Fees and Disclaimer copy; the homepage meta description and the D-40 calls; Melbourne child custody copy (D-63).
+- **Needs Ben:** enquiry destination (`ENQUIRY_WEBHOOK_URL`: until set, staging accepts enquiries and delivers them nowhere, production refuses them); GTM container (Q-12); Places API key and place IDs; Rank Math redirect export (Q-9, blocks the go/no-go); Melbourne office level (Q-4); "specialist" in imported profiles and pages (Q-14); consent orders (Q-3; the `/consent-orders/` redirect stays as it is); Q-10, Q-13.
+- **Needs Chad:** the written estimate promise (CHECK note on Fees); who mediates in Melbourne (Q-11); Law Institute of Victoria membership (Q-16).
 - **Four Melbourne articles (D-28):** their cards and inline links on the hub are hidden until each article is imported. They appear by themselves once it is.
-- **Placeholder artwork (6):** homepage hero, both "Who we act for" images, the CTA background and the "four partners" photo box; child custody hero. Marked `data-placeholder`. A production build refuses to run while any remain.
-- **Needs Ben:** Vercel project; enquiry destination (`ENQUIRY_WEBHOOK_URL`: until set, staging accepts enquiries and delivers them nowhere, production refuses them); GTM ID (Q-12); Places API key and place IDs; Q-4, Q-9, Q-10.
-- **Not yet tested:** `URL_MODE=A` end to end; host and protocol hops (needs the real domain; see D-36); Core Web Vitals; real phones.
-- **Melbourne property carry-over** (`/melbourne/property-settlement/`, unedited WordPress copy) says "legal costs often exceed $100,000+" (D-02). It goes when the page is designed, or can be corrected sooner through `scripts/lib/article-fixes.mjs`.
-- **`/wp-content/uploads/`:** only the 153 files that imported content uses are copied (about 32 MB). The WordPress library has 357 items. To decide: copy the rest, or keep them served from WordPress.
+- **Not yet tested:** host and protocol hops (needs the real domain; see D-36); Core Web Vitals; real phones. `URL_MODE=A` was tested end to end on 8 Dec (see the pull request).
+- **Go/no-go test on staging:** `npm run test:redirects -- --base https://nolan-family-law.vercel.app --auth <user:password> --old-sitemap`, once both December pull requests are merged and deployed. Needs 100%.
+- **`/wp-content/uploads/`:** only the files that imported content uses are copied. The WordPress library has 357 items. To decide: copy the rest, or keep them served from WordPress (Q-13).
 - Mobile Largest Contentful Paint on both hubs is 3.5 to 3.7s on Lighthouse's slow-phone setting: the hero paragraph waits for its fade-in. Worth revisiting with the motion rules before launch.
-- The other Melbourne service pages, Fees and the designed versions of Our people and Contact, as their prototypes arrive. Each currently serves its carry-over version at its final URL.
+- **January and February (D-22):** designed versions of Fees, Contact, Our People, Melbourne mediation, Domestic violence, Collaborative law, Consent orders and About. Each serves its generic or carry-over version at its final URL until then.
 
 ### Where the build differs from a prototype, and why
 | Page | Difference | Why |

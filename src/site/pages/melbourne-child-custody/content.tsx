@@ -191,7 +191,7 @@ export function Content() {
           <h2 style={{ ...h2Style, margin: '0 0 20px', maxWidth: '24ch' }}>Where are you starting from?</h2>
           <p style={{ ...pStyle, margin: 0 }}>Pick the situation nearest to yours. Each card takes you to the part of the guide written for it.</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
+        <div data-route-cards="6" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           {ROUTES.map((r) => (
             <a key={r.href} href={r.href} data-card="true" data-reveal="true" style={cardStyle}>
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', lineHeight: 1.3, color: '#1A2E40' }}>{r.title}</span>{' '}

@@ -9,6 +9,7 @@ import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Reviews } from '@/components/Reviews';
+import { ReviewNote } from '@/components/ReviewNote';
 
 export function Content() {
   return (
@@ -145,7 +146,7 @@ export function Content() {
             {"Choose the situation closest to yours. Each one takes you to the part of this page that matters most right now."}
           </p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "24px" }}>
+        <div data-route-cards="5" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "24px" }}>
           <a href="#options" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
               {"We mostly agree and want it in writing"}
@@ -248,7 +249,7 @@ export function Content() {
             </a>
             {" "}
             <a href="#rights" data-toc-link="rights" style={{ padding: "7px 0px 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"Children's rights"}
+              {"Children at the centre"}
             </a>
             {" "}
             <a href="#why" data-toc-link="why" style={{ padding: "7px 0px 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
@@ -304,7 +305,7 @@ export function Content() {
               </a>
               {" "}
               <a href="#rights" style={{ padding: "10px 0px", fontSize: "15px", borderTop: "1px solid #E8E4DC" }}>
-                {"Children's rights"}
+                {"Children at the centre"}
               </a>
               {" "}
               <a href="#why" style={{ padding: "10px 0px", fontSize: "15px", borderTop: "1px solid #E8E4DC" }}>
@@ -1050,56 +1051,57 @@ export function Content() {
             </div>
           </section>
 
-          {/* ── Children's rights ── */}
-          <section id="rights" data-screen-label="Children's rights" data-toc-section="true" style={{ padding: "72px 0px", borderTop: "1px solid #E8E4DC" }}>
+          {/* ── Children at the centre ── (rewritten 8 Dec 2026, D-66: the old section rested on the section 60B(2) principles repealed on 6 May 2024) */}
+          <section id="rights" data-screen-label="Children at the centre" data-toc-section="true" style={{ padding: "72px 0px", borderTop: "1px solid #E8E4DC" }}>
             <div data-reveal="true" style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "18px" }}>
-              {"06 · Children's rights in parenting matters"}
+              {"06 · Children at the centre"}
             </div>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0px 0px 24px", maxWidth: "24ch", textWrap: "pretty" }}>
-              {"Your children have rights of their own."}
+              {"How does the law keep children at the centre?"}
             </h2>
+            <ReviewNote>LEGAL REVIEW (Tash): the new section 60B objects as paraphrased; section 60CC(2) and (3); section 68LA(5A), including when an Independent Children&apos;s Lawyer meets a child and the exceptions.</ReviewNote>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 36px", textWrap: "pretty" }}>
-              {"Parenting matters are decided around the child, not between the adults. The law recognises that children have their own interests in what happens next."}
+              {"Parenting cases are decided around the child, not as a contest between adults. Since May 2024 the Family Law Act has said so more plainly: its stated aims are to meet children's best interests, including keeping them safe, and to give effect to the United Nations Convention on the Rights of the Child."}
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "16px", marginBottom: "36px" }}>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
-                  {"To know and be cared for by both parents"}
+                  {"Safety comes first"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"Unless it is unsafe, children can keep a relationship with each parent after separation."}
+                  {"The first thing the court weighs is what will best keep the child, and each person who cares for them, safe."}
                 </p>
               </div>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
-                  {"To keep family relationships"}
+                  {"Relationships that matter, where safe"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"Grandparents, aunts, uncles and cousins matter. Extended family can apply for time if parents will not make it possible."}
+                  {"The court considers the benefit to a child of a relationship with each parent and with other important people, such as grandparents, where that is safe."}
                 </p>
               </div>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
-                  {"To be heard"}
+                  {"A voice, not a choice"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"Children's views are weighed according to age and maturity. In complex matters an Independent Children's Lawyer may represent their interests."}
+                  {"Children's views are considered according to their age and maturity, but they are never asked to pick a parent. In some cases an Independent Children's Lawyer is appointed, and will generally meet with a child aged five or over, unless the child does not want to or there are exceptional circumstances."}
                 </p>
               </div>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
-                  {"To be protected"}
+                  {"Their needs, not a formula"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"From physical, psychological and emotional harm, family violence, abuse and neglect."}
+                  {"Each child's developmental, psychological, emotional and cultural needs are weighed, along with each parent's capacity to meet them."}
                 </p>
               </div>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
-                  {"To cultural connection"}
+                  {"Culture and Country"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"Aboriginal and Torres Strait Islander children have the right to enjoy their culture and stay connected to community."}
+                  {"For Aboriginal and Torres Strait Islander children, the court must consider their right to enjoy their culture, including staying connected with family, community and Country."}
                 </p>
               </div>
             </div>
@@ -1108,7 +1110,7 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0px", textWrap: "pretty" }}>
-                {"Under Australian family law, children have rights independent of their parents: to relationships with both parents and extended family where safe, to have their views heard, to protection from harm and family violence, and to cultural connection. In complex NSW matters an Independent Children's Lawyer can be appointed to represent the child's interests."}
+                {"The Family Law Act's aims are to meet children's best interests, including their safety, and to give effect to the UN Convention on the Rights of the Child. Courts weigh safety, the child's views and needs, and relationships with parents and others where safe. In complex NSW matters an Independent Children's Lawyer can be appointed, and will generally meet with a child aged five or over, unless the child does not want to or there are exceptional circumstances."}
               </p>
             </div>
           </section>
@@ -1312,6 +1314,7 @@ export function Content() {
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
               {"If you reach agreement through mediation or negotiation, consent orders can often be approved within two to four months. Contested court cases commonly take 12 to 18 months from filing to final hearing, though urgent matters can be heard sooner. Most matters settle before a final hearing."}
             </p>
+            <ReviewNote>LEGAL REVIEW · Tash (D-66): "two to four months" for consent orders and "12 to 18 months" from filing to final hearing are unverified timeframes. Confirm, soften or remove.</ReviewNote>
           </details>
           <details style={{ borderTop: "1px solid #E8E4DC" }}>
             <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
@@ -1375,6 +1378,7 @@ export function Content() {
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
               {"Yes. Grandparents and other people significant to a child can apply for parenting orders under the Family Law Act, provided spending time with them is in the child's best interests. We regularly help Sydney grandparents stay part of their grandchildren's lives after a family separates."}
             </p>
+            <ReviewNote>CHECK · Tash (D-66): "We regularly help Sydney grandparents" is an unverified claim. Confirm or soften.</ReviewNote>
           </details>
           <details style={{ borderTop: "1px solid #E8E4DC" }}>
             <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
