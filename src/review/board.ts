@@ -60,6 +60,8 @@ const NOTES: Partial<Record<RouteKey, { note: string; who: Reviewer[] }>> = {
   team: { note: 'The Our People page. Please check everyone is listed, in the right order, with the right titles.', who: ['Chad'] },
   contact: { note: 'Please check both offices, phone numbers, addresses and opening details.', who: ['Chad'] },
   resources: { note: 'The articles index. A quick look to make sure nothing is missing or out of date is all that is needed.', who: ['Chad'] },
+  fees: { note: 'Draft for Ben\'s approval: new copy built on "Clear costs from day one", using only what the approved pages already say about costs. No prices. Chad: please confirm the written estimate before work begins (yellow note on the page).', who: ['Ben', 'Chad'] },
+  disclaimer: { note: 'Draft for Ben\'s approval: a short, plain disclaimer built on the footer wording and the privacy policy. Tash: please review the whole page for legal accuracy.', who: ['Ben', 'Tash'] },
   sydneyDomesticViolence: { note: 'To be designed with particular care for tone, given who may be reading it.', who: ['Tash'] },
 };
 

@@ -87,10 +87,11 @@ const staticRoutes = {
   about: page('About us', '/about-us/'),
   doyles: page("Doyle's recommended", '/about-us/doyles-recommended/'),
   contact: page('Contact', '/contact/', undefined, LIVE),
-  fees: page('Fees', '/fees/'),
+  // Generic inner-page template at launch (D-22), new copy for Ben's approval.
+  fees: page('Fees', '/fees/', undefined, LIVE),
   resources: page('Resources', '/resources/', undefined, LIVE),
   privacy: page('Privacy policy', '/privacy-policy/'),
-  disclaimer: page('Disclaimer', '/disclaimer/'),
+  disclaimer: page('Disclaimer', '/disclaimer/', undefined, LIVE),
 
   // Kept working, never indexed
   adsLanding: page('Enquiry', '/lp/', '/lp/', { indexable: false }),
