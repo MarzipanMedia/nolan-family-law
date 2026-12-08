@@ -42,7 +42,7 @@ export function Content() {
           </div>
         </div>
         <div data-hero-figure="true" data-zoom="true" style={{ width: "100%", minWidth: "0px", height: "clamp(320px, 40vw, 540px)", borderRadius: "3px" }}>
-          <img id="hero-photo" data-placeholder="true" fetchPriority="high" src="/images/calm-natural-light-image-not-a-full-team-group-s-eb0a6510.webp" width={1200} height={675} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: "3px" }} decoding="async" />
+          <img id="hero-photo" fetchPriority="high" src="/images/a-quiet-lounge-with-a-soft-sofa-and-armchair-at--d6160027.webp" width={1300} height={650} alt={`A quiet lounge at our ${offices.sydney.streetShort} office, Sydney`} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: "3px" }} decoding="async" />
         </div>
       </div>
     </section>
@@ -449,9 +449,7 @@ export function Content() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: "24px" }}>
         <div data-reveal="true" style={{ background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-          <div data-clip="true" data-zoom="true" style={{ height: "320px" }}>
-            <img id="people-parents" data-placeholder="true" src="/images/parent-and-child-in-natural-light-an-everyday-mo-0327a2e5.webp" width={640} height={800} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} decoding="async" />
-          </div>
+          <div aria-hidden="true" style={{ height: "4px", background: "var(--cta)" }} />
           <div style={{ padding: "28px 32px 32px", display: "flex", flexDirection: "column", flex: "1 1 0%" }}>
             <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0px 0px 10px" }}>
               {"Parents navigating change"}
@@ -468,9 +466,7 @@ export function Content() {
           </div>
         </div>
         <div data-reveal="true" style={{ background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-          <div data-clip="true" data-zoom="true" style={{ height: "320px" }}>
-            <img id="people-partners" data-placeholder="true" src="/images/calm-interior-with-city-view-0c2ed990.webp" width={640} height={800} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} decoding="async" />
-          </div>
+          <div aria-hidden="true" style={{ height: "4px", background: "var(--cta)" }} />
           <div style={{ padding: "28px 32px 32px", display: "flex", flexDirection: "column", flex: "1 1 0%" }}>
             <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0px 0px 10px" }}>
               {"Individuals and couples navigating separation"}
@@ -565,18 +561,11 @@ export function Content() {
           </a>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: "0px" }}>
-          <figure data-reveal="true" style={{ margin: "0px" }}>
-            <div data-placeholder="true" role="img" aria-label="Photo of the four partners (to come)" style={{ height: "320px", borderRadius: "3px", background: "#EEF4F7", border: "1.5px dashed var(--soft)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center" }}>
-              <span style={{ fontSize: "15px", fontWeight: "600", letterSpacing: "0.03em", lineHeight: "1.5", color: "#3A6D8C", maxWidth: "28ch" }}>
-                {"Photo of the four partners (to come)"}
-              </span>
-            </div>
-          </figure>
           <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "20px" }}>
-            <div data-zoom="true" style={{ height: "200px", borderRadius: "3px" }}>
+            <div data-zoom="true" style={{ height: "260px", borderRadius: "3px" }}>
               <img id="firm-sydney" src="/images/lobby-of-25-bligh-street-sydney-b488661d.webp" width={1436} height={1337} alt={`Lobby of ${offices.sydney.streetShort}, Sydney`} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: "3px" }} decoding="async" />
             </div>
-            <div data-zoom="true" style={{ height: "200px", borderRadius: "3px" }}>
+            <div data-zoom="true" style={{ height: "260px", borderRadius: "3px" }}>
               <img id="firm-melbourne" src="/images/entrance-to-385-bourke-street-melbourne-d25a221d.webp" width={1600} height={1067} alt={`Entrance to ${offices.melbourne.streetShort}, Melbourne`} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: "3px" }} decoding="async" />
             </div>
           </div>
@@ -586,10 +575,6 @@ export function Content() {
 
     {/* ── Consultation CTA ── */}
     <section id="book" data-screen-label="Consultation CTA" data-section="true" style={{ position: "relative", background: "#F8F6F2", overflow: "hidden" }}>
-      <div style={{ position: "absolute", inset: "0px" }}>
-        <img id="cta-sydney" data-placeholder="true" src="/images/a-city-at-dusk-or-a-family-walking-away-together-571f102c.webp" width={1200} height={520} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: "0px" }} decoding="async" />
-      </div>
-      <div style={{ position: "absolute", inset: "0px", background: "linear-gradient(90deg, rgba(248, 246, 242, 0.97) 0%, rgba(248, 246, 242, 0.92) 52%, rgba(248, 246, 242, 0.58) 100%)" }} />
       <div data-reveal="true" style={{ position: "relative", maxWidth: "1240px", margin: "0px auto", padding: "112px 24px" }}>
         <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(32px, 4.6vw, 48px)", lineHeight: "1.14", color: "#1A2E40", margin: "0px 0px 22px", maxWidth: "20ch", textWrap: "pretty" }}>
           {"Talk it through with someone who has seen it before."}
