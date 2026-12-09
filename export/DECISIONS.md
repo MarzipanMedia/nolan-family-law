@@ -425,6 +425,11 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Also noted:* the hand-off named post-separation financial agreements as "section 90C or 90UC". The Melbourne draft uses 90C or 90D for married couples and 90UD for de facto couples after separation, with a LEGAL REVIEW note.
 *Built 8 Dec 2026:* the three items carry review notes on the Sydney property page (the consent orders paragraph in `#how`, and the two FAQ answers). Wording unchanged.
 
+### D-70 · 9 Dec 2026 · Ben · Decided
+**The bare city folders redirect to the city hubs: `/sydney/` goes to `/sydney/family-law/` and `/melbourne/` goes to `/melbourne/family-law/`, each in a single 301.** The hubs stay where they are (D-23, D-24), and no separate pages are built at `/sydney/` or `/melbourne/`, because they would compete with the hubs. In the `URL_MODE=A` fallback, they go to `/family-lawyer/` and `/melbourne-family-law/`.
+*Evidence:* Ben found that `/sydney` returned a 404 on staging. Neither bare folder had a row in `REDIRECT-MAP.csv`.
+*Watch:* Search Console "Not found" report after launch (as D-18).
+
 ---
 
 ## Open questions (become decisions when answered)

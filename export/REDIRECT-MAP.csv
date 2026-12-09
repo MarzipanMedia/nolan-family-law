@@ -127,3 +127,5 @@ old_path,type,status_today,redirects_to_today,gsc_clicks_12m,gsc_impressions_12m
 /disclaimer/,new page,404,,,,NEW,/disclaimer/,NEW,/disclaimer/,"New page: the footer links to it and it does not exist on the live site (D-36)"
 /collaborative-lawyer/,page,404,,,,301,/collaborative-family-lawyer-sydney/,301,/sydney/collaborative-family-law/,"Added 17 Nov (D-48): the live homepage links here and it returned 404 on staging"
 /collaborative-family-lawyer/,page,404,,,,301,/collaborative-family-lawyer-sydney/,301,/sydney/collaborative-family-law/,"Added 17 Nov (D-48)"
+/sydney/,safety net,404,,,,301,/family-lawyer/,301,/sydney/family-law/,"Added 9 Dec (D-70): the bare city folder has no page of its own, so a shortened URL goes to the city hub"
+/melbourne/,safety net,404,,,,301,/melbourne-family-law/,301,/melbourne/family-law/,"Added 9 Dec (D-70): the bare city folder has no page of its own, so a shortened URL goes to the city hub"
