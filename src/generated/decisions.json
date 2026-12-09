@@ -1,5 +1,15 @@
 [
   {
+    "id": "D-70",
+    "num": 70,
+    "date": "9 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "The bare city folders redirect to the city hubs: /sydney/ goes to /sydney/family-law/ and /melbourne/ goes to /melbourne/family-law/, each in a single 301.",
+    "detail": "The hubs stay where they are (D-23, D-24), and no separate pages are built at /sydney/ or /melbourne/, because they would compete with the hubs. In the URL_MODE=A fallback, they go to /family-lawyer/ and /melbourne-family-law/.",
+    "evidence": "Ben found that /sydney returned a 404 on staging. Neither bare folder had a row in REDIRECT-MAP.csv."
+  },
+  {
     "id": "D-69",
     "num": 69,
     "date": "3 Dec 2026",
