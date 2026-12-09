@@ -20,7 +20,7 @@ export const sydneyMediation: PageModule = {
   menuCta: 'Enquire about mediation',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-08', about: abs(key, 'service'), reviewedBy: personId(people.tash.slug) }),
+      webPageNode(key, { title, description, dateModified: '2026-12-09', about: abs(key, 'service'), reviewedBy: personId(people.tash.slug) }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
       serviceNode(key, {

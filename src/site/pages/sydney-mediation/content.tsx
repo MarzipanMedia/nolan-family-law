@@ -104,7 +104,7 @@ export function Content() {
             <a href={url("profile:tash-nolan")} style={{ color: "#1A2E40", fontWeight: "600" }}>
               {"Tash Nolan"}
             </a>
-            {", Principal · Updated November 2026"}
+            {", Principal · Updated December 2026"}
           </span>
         </nav>
         <aside aria-labelledby="quick-answer" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px 56px", padding: "40px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
@@ -117,9 +117,9 @@ export function Content() {
             </h2>
           </div>
           <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"Family law mediation is a confidential meeting where a neutral mediator helps separated couples reach their own agreement about children, property or both, without a judge deciding for them. At Nolan Family Law & Mediation, sessions are led by Principal Tash Nolan and Partner Jessica Swain, both Nationally Accredited Mediators and experienced family lawyers, at "}
+            {"Family law mediation is a confidential meeting where a neutral mediator helps separated couples reach their own agreement about children, property or both, without a judge deciding for them. At Nolan Family Law & Mediation, sessions are led by Principal, Tash Nolan and Partner, Jessica Swain, both Nationally Accredited Mediators and experienced family lawyers, at "}
             {offices.sydney.streetShort}
-            {", Sydney, or by video, as a half-day or full-day session. An agreement reached at mediation can then be made legally binding through consent orders or a binding financial agreement."}
+            {", Sydney, or by video, as a half-day or full-day session."}
           </p>
         </aside>
       </div>
@@ -445,7 +445,7 @@ export function Content() {
                 {"If you are worried about your safety"}
               </h3>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0 0 12px", maxWidth: "60ch" }}>
-                {"You do not have to sit in a room with someone you are afraid of. Call us and we will talk you through other ways forward, including negotiation through lawyers or urgent court orders."}
+                {"You do not have to sit in a room with someone you are afraid of. The mediation can take place via shuttle, which means that you and your partner will be in separate rooms, with the mediator shuttling between the two of you. Call us and we will talk you through other ways forward."}
               </p>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
                 {"In an emergency, call "}
@@ -591,7 +591,7 @@ export function Content() {
                     {"Putting your agreement in writing"}
                   </h3>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 20px", maxWidth: "62ch" }}>
-                    {"What you agree can be formalised as consent orders, or a binding financial agreement for property, prepared by an experienced family lawyer. Partial agreement is common, and still valuable. It narrows what is left to resolve."}
+                    {"Once an agreement is reached at mediation, we can assist you in preparing a Heads of Agreement outlining the agreed terms, which can then be provided to your respective lawyers to formalise the agreement in legally binding settlement documents."}
                   </p>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "12px" }}>
                     <div style={{ padding: "18px 20px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
@@ -666,7 +666,7 @@ export function Content() {
               </div>
             </dl>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 32px", textWrap: "pretty" }}>
-              {"Not sure whether your matter needs a certificate? Ask us when you get in touch, and we will explain what applies to you."}
+              {"Please note that our Sydney family law mediators are not able to issue a section 60I certificate. Not sure whether your matter needs one? Ask us when you get in touch, and we will explain what applies to you."}
             </p>
             <div data-reveal="true" style={{ maxWidth: "720px", padding: "28px 30px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -753,13 +753,16 @@ export function Content() {
                     {"Principal · Nationally Accredited Mediator"}
                   </div>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
-                    {"Tash is a Nationally Accredited Mediator, having completed her mediation training through the Australian Institute of Family Law Arbitrators and Mediators (AIFLAM) in 2025. She brings 16 years of legal experience and a Master of Applied Law (Family Law), and has worked across every kind of relationship breakdown, from modest property settlements to complex matters involving family companies and trusts, and high-conflict parenting disputes."}
+                    {"Tash is a Nationally Accredited Mediator, having completed her mediation training through the Australian Institute of Family Law Arbitrators and Mediators (AIFLAM) in 2025."}
                   </p>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
-                    {"Doyle's Guide has recognised Tash every year since 2023. In 2026, for the fourth year running, she is listed in three categories: Leading Family & Divorce Lawyers (Sydney), Leading Parenting & Children's Matters, and Leading Family Lawyers for High Net-Worth and Complex Financial Matters."}
+                    {"With extensive legal experience and a Master of Applied Law (Family Law), Tash has advised clients across all aspects of family law, from straightforward property settlements to complex financial matters involving family companies and trusts, and high-conflict parenting disputes."}
+                  </p>
+                  <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
+                    {"Tash has been consistently recognised by Doyle's Guide since 2023. In 2027, for the fifth consecutive year, she has been recognised for her expertise in family law, with inclusion in two categories: Leading Family & Divorce Lawyers (Sydney) and Leading Parenting & Children's Matters Lawyers (NSW)."}
                   </p>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 16px", maxWidth: "62ch" }}>
-                    {"Her background in commercial law and litigation helps her find the real issues quickly. She is a firm believer that a well-run negotiation should be tried before anyone goes near a courtroom."}
+                    {"Her background in commercial law and litigation enables her to identify the key issues in complex matters and develop pragmatic, commercially sound strategies for resolution. Tash is a strong advocate for negotiated outcomes and believes that, wherever possible, separating couples should be supported to reach a resolution without resorting to litigation."}
                   </p>
                   <a href={url("profile:tash-nolan")} style={{ fontSize: "15px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"About Tash "}
