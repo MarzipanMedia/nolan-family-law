@@ -29,6 +29,14 @@ const cityName = (c: BoardItem['city']) => (c === 'sydney' ? 'Sydney' : c === 'm
 
 interface ItemState { approval: Entry | null; notes: Entry[] }
 
+/** Items whose latest approve/unapprove entry is an approval. */
+const approvedIds = (entries: Entry[]): Set<string> => {
+  const last = new Map<string, EntryKind>();
+  for (const e of entries) if (e.kind !== 'note') last.set(e.item_id, e.kind);
+  return new Set([...last].filter(([, k]) => k === 'approve').map(([id]) => id));
+};
+const linkButton: CSSProperties = { minHeight: '44px', padding: '0 4px', border: 'none', background: 'transparent', color: ACCENT, fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer' };
+
 export interface Decision { id: string; date: string; who: string; status: string; summary: string; detail: string; evidence: string }
 const RECENT_DECISIONS = 6;
 
@@ -38,11 +46,16 @@ export function ReviewBoard({ items, dates, reviewers, decisions }: { items: Boa
   const [loadError, setLoadError] = useState('');
   const [me, setMe] = useState<Reviewer | null>(null);
   const [mineOnly, setMineOnly] = useState(false);
+  // Which items were approved when the page loaded. Cards are ordered and filtered by this, not by
+  // live ticks, so a card never jumps away the moment it is ticked. (On a phone, a ticked card used
+  // to move to the bottom and the next card slid up under the reviewer's thumb, so one quick tap
+  // after another approved pages they had not opened.) The order catches up on the next visit.
+  const [settled, setSettled] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     try { const saved = window.localStorage.getItem(ME_KEY) as Reviewer | null; if (saved && reviewers.includes(saved)) setMe(saved); } catch { /* storage unavailable */ }
     fetch('/api/review', { cache: 'no-store' })
-      .then(async (r) => { const data = await r.json(); if (!r.ok) throw new Error(data.message); setConfigured(data.configured); setEntries(data.entries); })
+      .then(async (r) => { const data = await r.json(); if (!r.ok) throw new Error(data.message); setConfigured(data.configured); setEntries(data.entries); setSettled(approvedIds(data.entries)); })
       .catch((e: Error) => { setConfigured(true); setLoadError(e.message || 'Sorry, the feedback could not be loaded just now.'); });
   }, [reviewers]);
 
@@ -59,7 +72,7 @@ export function ReviewBoard({ items, dates, reviewers, decisions }: { items: Boa
   }, [entries]);
 
   const approved = (id: string) => state.get(id)?.approval?.kind === 'approve';
-  const visible = (i: BoardItem) => !mineOnly || !me || (!!i.who?.includes(me) && !approved(i.id));
+  const visible = (i: BoardItem) => !mineOnly || !me || (!!i.who?.includes(me) && !settled.has(i.id));
 
   const save = useCallback(async (itemId: string, kind: EntryKind, body = ''): Promise<string | null> => {
     if (!me) return 'Please choose who you are at the top of the page first.';
@@ -83,7 +96,8 @@ export function ReviewBoard({ items, dates, reviewers, decisions }: { items: Boa
   const doneCount = toReview.filter((i) => approved(i.id)).length;
   const readOnly = configured === false || !!loadError;
 
-  const order = (list: BoardItem[]) => [...list].filter(visible).sort((a, b) => Number(approved(a.id)) - Number(approved(b.id)));
+  const order = (list: BoardItem[]) => [...list].filter(visible).sort((a, b) => Number(settled.has(a.id)) - Number(settled.has(b.id)));
+  const approvedNow = toReview.filter((i) => approved(i.id));
   const card = (i: BoardItem) => <ItemCard key={i.id} item={i} state={state.get(i.id)} me={me} readOnly={readOnly} canApprove={i.stage === 'review'} onSave={save} />;
 
   return (
@@ -130,6 +144,7 @@ export function ReviewBoard({ items, dates, reviewers, decisions }: { items: Boa
           <p style={{ fontSize: '15px', color: MUTED, margin: '14px 0 0' }}>
             {toReview.length - doneCount === 0 ? 'Everything waiting for review has been approved. Thank you.' : `${doneCount} of ${toReview.length} items for review approved so far.`}
           </p>
+          {toReview.length > 0 && <ApprovedList items={approvedNow} state={state} readOnly={readOnly} onSave={save} />}
         </section>
 
         {!mineOnly && general.length > 0 && <div style={{ marginTop: '20px' }}>{general.map(card)}</div>}
@@ -224,6 +239,49 @@ function Folder({ title, count, children }: { title: string; count: number; chil
   );
 }
 
+/**
+ * Everything approved so far, in one list near the top, each with its own undo. It ignores the
+ * "only what is waiting on me" filter, so an approval can always be found and taken back.
+ */
+function ApprovedList({ items, state, readOnly, onSave }: { items: BoardItem[]; state: Map<string, ItemState>; readOnly: boolean; onSave: (id: string, kind: EntryKind, body?: string) => Promise<string | null> }) {
+  const [busyId, setBusyId] = useState('');
+  const [error, setError] = useState('');
+  const undo = async (id: string) => {
+    setBusyId(id); setError('');
+    const problem = await onSave(id, 'unapprove');
+    setBusyId('');
+    if (problem) setError(problem);
+  };
+  return (
+    <details style={{ marginTop: '16px', borderTop: `1px solid ${STONE}` }}>
+      {/* Folded by default so ticking a card never changes its height and pushes the cards below. */}
+      <summary style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', fontSize: '16px', fontWeight: 600, color: INK, cursor: 'pointer' }}>
+        <span>See what has been approved ({items.length})</span>
+        <span data-faq-plus="true" aria-hidden="true" style={{ fontSize: '22px', lineHeight: 1, color: ACCENT, transition: 'transform 220ms cubic-bezier(0.23,1,0.32,1)' }}>+</span>
+      </summary>
+      <p style={{ fontSize: '15px', color: MUTED, margin: '4px 0 10px' }}>Approved something by mistake? Choose Undo next to it. Ben is emailed, and the page goes back to waiting for review.</p>
+      {items.length === 0 && <p style={{ fontSize: '15px', color: MUTED, margin: '0 0 12px' }}>Nothing has been approved yet.</p>}
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {items.map((i) => {
+          const a = state.get(i.id)?.approval;
+          return (
+            <li key={i.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px 16px', flexWrap: 'wrap', padding: '6px 0', borderBottom: `1px solid ${STONE}` }}>
+              <span style={{ minWidth: 0, flex: '1 1 240px' }}>
+                <a href={`#${i.id}`} style={{ fontSize: '16px', fontWeight: 600, color: INK }}>{i.title}{cityName(i.city) && i.group === 'Pages' ? ` (${cityName(i.city)})` : ''}</a>
+                {a && <span style={{ display: 'block', fontSize: '14px', color: MUTED }}>by {a.author}, {when(a.created_at)}</span>}
+              </span>
+              {!readOnly && (
+                <button type="button" disabled={!!busyId} onClick={() => undo(i.id)} aria-label={`Undo approval of ${i.title}`} style={{ ...linkButton, opacity: busyId && busyId !== i.id ? 0.45 : 1 }}>{busyId === i.id ? 'Saving' : 'Undo'}</button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {error && <p role="alert" style={{ fontSize: '15px', color: '#8A2E1F', margin: '10px 0 0' }}>{error}</p>}
+    </details>
+  );
+}
+
 function ItemCard({ item, state, me, readOnly, canApprove, onSave }: { item: BoardItem; state?: ItemState; me: Reviewer | null; readOnly: boolean; canApprove: boolean; onSave: (id: string, kind: EntryKind, body?: string) => Promise<string | null> }) {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
@@ -284,6 +342,9 @@ function ItemCard({ item, state, me, readOnly, canApprove, onSave }: { item: Boa
           <span style={{ fontSize: '14px', color: MUTED }}>
             {isApproved ? 'Approved' : 'Approval taken back'} by {approval.author}, {when(approval.created_at)}
           </span>
+        )}
+        {isApproved && !readOnly && (
+          <button type="button" disabled={busy} onClick={() => run('unapprove')} style={{ ...linkButton, opacity: busy ? 0.45 : 1 }}>{busy ? 'Saving' : 'Undo approval'}</button>
         )}
       </div>
       )}
