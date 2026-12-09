@@ -15,10 +15,10 @@ export interface NavItem { label: string; to: RouteKey }
 interface CityNavItem { label: string; sydney: RouteKey; melbourne: RouteKey }
 
 const cityNav: CityNavItem[] = [
-  { label: 'Protecting my children', sydney: 'sydneyChildCustody', melbourne: 'melbourneChildCustody' },
-  { label: 'Dividing property and assets', sydney: 'sydneyProperty', melbourne: 'melbourneProperty' },
-  { label: 'Separation and divorce', sydney: 'sydneyHub', melbourne: 'melbourneHub' },
-  { label: 'Prenups and BFAs', sydney: 'sydneyPrenups', melbourne: 'melbournePrenups' },
+  { label: 'Parenting & Children', sydney: 'sydneyChildCustody', melbourne: 'melbourneChildCustody' },
+  { label: 'Property & Finances', sydney: 'sydneyProperty', melbourne: 'melbourneProperty' },
+  { label: 'Separation & Divorce', sydney: 'sydneyHub', melbourne: 'melbourneHub' },
+  { label: 'Financial Agreements', sydney: 'sydneyPrenups', melbourne: 'melbournePrenups' },
   { label: 'Our People', sydney: 'team', melbourne: 'team' },
   { label: 'Mediation', sydney: 'sydneyMediation', melbourne: 'melbourneMediation' },
 ];
