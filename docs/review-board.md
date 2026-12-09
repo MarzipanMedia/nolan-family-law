@@ -54,6 +54,11 @@ grant select, insert on public.review_feedback to service_role;
 Rows are only ever added, never changed or deleted, so the table is also a record of who approved
 what and when. Taking back an approval adds an `unapprove` row.
 
+On the board, a ticked card stays where it is until the next visit (cards used to jump to the
+bottom the moment they were ticked, and on a phone the next card slid under the reviewer's thumb).
+"See what has been approved", under the reviewer buttons, lists every approval with an Undo, and
+each approved card has its own "Undo approval" link.
+
 Then copy the Project URL, and from Project Settings → API Keys the **secret** key (`sb_secret_...`), or the legacy `service_role` key (`eyJ...`). Never the publishable or anon key: the check below will say so if it is.
 
 ### 2. Resend (the email to Ben)
