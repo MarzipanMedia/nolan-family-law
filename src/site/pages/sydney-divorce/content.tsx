@@ -13,7 +13,6 @@ import { PhoneLink } from '@/components/PhoneLink';
 import { ReviewNote } from '@/components/ReviewNote';
 import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
-import { Picture } from '@/components/Picture';
 import { images } from '@/site/images';
 
 export function Content() {
@@ -31,14 +30,20 @@ export function Content() {
             {"Divorce lawyers in Sydney"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0 0 20px", textWrap: "pretty" }}>
-            {"You have been apart for a year or more, and the marriage is over in every way except on paper. Perhaps you want to remarry, or simply to close the chapter, and you are not sure whether a divorce will also sort out the house, the super and the children."}
+            {"Divorce is a significant step in moving forward following separation. Whether you are ready to formally end your marriage, considering remarriage or seeking clarity about the legal process, our experienced Sydney family lawyers can guide you through each stage."}
           </p>
           <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0 0 38px", maxWidth: "56ch" }}>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"It won't. A divorce order ends the marriage and nothing more. Worse, the day it takes effect starts a 12 month clock on property and spousal maintenance claims, and people who think the divorce has dealt with everything sometimes find that clock has run out."}
+              {"In Australia, a divorce legally ends a marriage but does not resolve property settlements, spousal maintenance or parenting arrangements. These matters are dealt with separately, and it is important to understand your rights, obligations and the relevant statutory time limits."}
             </p>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"We help you apply in the right way, alone or together, and make sure the questions a divorce leaves open are settled too. Our Sydney team works from Bligh Street, led by Principal Tash Nolan, who is recognised in Doyle's Guide 2026 among the Leading Family & Divorce Lawyers in Sydney."}
+              {"Once a divorce order takes effect, a 12-month time limit generally applies to commencing proceedings for property settlement or spousal maintenance. Obtaining legal advice before finalising your divorce can help protect your financial interests and ensure you are well informed about the steps ahead."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we provide clear, practical and personalised advice on all aspects of separation and divorce. Whether you are making a sole or joint divorce application, we can assist you in navigating the process with confidence."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Based in Bligh Street in the Sydney CBD, our team is led by Principal Tash Nolan, who is recognised in Doyle's Guide among Sydney's Leading Family & Divorce Lawyers."}
             </p>
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
@@ -51,7 +56,7 @@ export function Content() {
               {offices.sydney.phoneDisplay}
             </PhoneLink>
           </div>
-          <ReviewNote>{"SEO · Title tag is 52 characters (Ben, 27 Nov): \"divorce lawyers sydney\" (21,761 impressions, homepage position 2.4) leads the singular. H1 as approved in the draft. Baseline: D-58 and sydney-divorce-gsc-baseline.csv. The homepage \"Separation & Divorce\" card gains a second link here, \"Divorce lawyers in Sydney\"; the homepage title and H1 are unchanged."}</ReviewNote>
+          <ReviewNote>{"SEO · Title tag is 52 characters (Ben, 27 Nov): \"divorce lawyers sydney\" (21,761 impressions, homepage position 2.4) leads the singular. H1 as approved in the draft. Baseline: D-58 and sydney-divorce-gsc-baseline.csv. CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. Hero copy is Tash's intro."}</ReviewNote>
         </div>
         <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
           <div data-clip="true" style={{ overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 3.6", maxHeight: "560px", background: "#E8E4DC" }}>
@@ -115,7 +120,7 @@ export function Content() {
             <a href={url("profile:tash-nolan")} style={{ color: "#1A2E40", fontWeight: "600" }}>
               {"Tash Nolan"}
             </a>
-            {", Principal · Updated November 2026"}
+            {", Principal · Updated December 2026"}
           </span>
         </nav>
         <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(26px, 3.2vw, 36px)", lineHeight: "1.2", color: "#1A2E40", margin: "0 0 40px", maxWidth: "30ch", textWrap: "pretty" }}>
@@ -132,13 +137,30 @@ export function Content() {
               {"How does divorce work in NSW?"}
             </h3>
           </div>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"In NSW, divorce comes under the federal Family Law Act 1975 and is granted by the Federal Circuit and Family Court of Australia. Either spouse, or both together, can apply once you have been separated for more than 12 months and the marriage has broken down with no reasonable likelihood of you getting back together. One of you must be an Australian citizen, regard Australia as your home, or have lived here for the 12 months before applying. Who was to blame plays no part. A divorce does not divide property or decide arrangements for children, and once the order takes effect, one month and one day after it is made, you generally have 12 months to apply for property or spousal maintenance orders. Nolan Family Law & Mediation advises from "}
-            {offices.sydney.streetShort}
-            {", Sydney."}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "62ch" }}>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Divorce in NSW is governed by the Family Law Act 1975 (Cth), with applications determined by the Federal Circuit and Family Court of Australia."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Australia has a no-fault divorce system, meaning the Court does not consider who was responsible for the breakdown of the marriage. To obtain a divorce, you must demonstrate that your marriage has broken down irretrievably, that you have been separated for at least 12 months and that there is no reasonable likelihood of reconciliation."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"You may apply for a divorce individually or jointly with your spouse. At least one party must also satisfy the Australian citizenship, domicile or residency requirements."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A divorce order formally ends your marriage but does not resolve property settlement, superannuation division, spousal maintenance or parenting arrangements. These matters are dealt with separately."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A divorce order generally becomes final one month and one day after it is made. From that date, a 12-month time limit generally applies to commencing proceedings for property settlement or spousal maintenance."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Our experienced Sydney family lawyers, based at "}
+              {offices.sydney.streetShort}
+              {", can guide you through the divorce process and advise you on the broader legal and financial implications of ending your marriage."}
+            </p>
+          </div>
         </aside>
-        <ReviewNote>{"LEGAL REVIEW · Tash: every sentence, especially the section 39(3) wording (citizen, domiciled, ordinarily resident for one year immediately before filing), section 48, section 55 and the section 44(3) time limit. CHECK · Ben: the heading \"How does divorce work in NSW?\" is new copy; the draft had none for this slot."}</ReviewNote>
+        <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. The Bligh Street address comes from the office config."}</ReviewNote>
       </div>
     </section>
 
@@ -306,11 +328,11 @@ export function Content() {
             </a>
             {" "}
             <a href="#hearing" data-toc-link="hearing" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"The hearing and the order"}
+              {"Court and the final order"}
             </a>
             {" "}
             <a href="#clock" data-toc-link="clock" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"The deadline that follows"}
+              {"Time limits after divorce"}
             </a>
             {" "}
             <a href="#lawyer" data-toc-link="lawyer" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
@@ -360,11 +382,11 @@ export function Content() {
               </a>
               {" "}
               <a href="#hearing" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
-                {"The hearing and the order"}
+                {"Court and the final order"}
               </a>
               {" "}
               <a href="#clock" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
-                {"The deadline that follows"}
+                {"Time limits after divorce"}
               </a>
               {" "}
               <a href="#lawyer" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
@@ -419,63 +441,127 @@ export function Content() {
               {"Who can apply for a divorce in Australia?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"There is only one ground for divorce in Australia: the marriage has broken down irretrievably. You show that by having been separated for at least 12 months, with no reasonable likelihood of getting back together. Fault, affairs and who left are not part of the application, and the court does not ask about them."}
+              {"Australia has a no-fault divorce system. The only ground for divorce is that the marriage has broken down irretrievably. The Court does not consider who was responsible for the breakdown of the marriage."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Separation requirements"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"To apply for a divorce, you must have been separated for at least 12 months and one day, with no reasonable likelihood of reconciliation."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The 12 months run from the day you separated, and the court's guidance is that you can file from the day after the first anniversary of that date. Separation does not need paperwork. It happens when at least one of you decides the marriage is over and makes that clear to the other, by words or by actions. If you tried to reconcile and lived together again for a single period of up to three months, that does not restart the count, although the time you spent back together is not counted in the 12 months."}
+              {"Separation does not require any formal documentation or mutual agreement. It can occur when one party decides to end the marital relationship and communicates that decision to the other, either through words or conduct. It is also possible to be separated while continuing to live under the same roof."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"At least one of you also needs a connection to Australia on the day you apply. You qualify if either of you is an Australian citizen, by birth, descent or grant; regards Australia as home and intends to live here indefinitely; or has ordinarily lived in Australia for the 12 months before applying. Where you married does not matter. A marriage celebrated overseas can be ended in Australia, and a marriage celebrated here can be ended even if neither of you lives here any longer, provided one of those tests is met. If your marriage certificate is not in English, you will need a translation."}
+              {"If you attempt to reconcile and resume your marital relationship on one occasion for a period of less than three months, the periods of separation before and after the reconciliation may be combined. However, the period of resumed cohabitation cannot be included in the required 12-month separation period."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Australian citizenship and residency requirements"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At the time of filing your divorce application, either you or your spouse must:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Be an Australian citizen by birth, descent or grant of citizenship;"}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Regard Australia as your home and intend to live in Australia indefinitely; or"}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Have ordinarily resided in Australia for the 12 months immediately preceding the application."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You do not need to have been married in Australia to obtain an Australian divorce. Provided your marriage is legally recognised in Australia and the relevant jurisdictional requirements are satisfied, you may apply for a divorce even if you were married overseas or are currently living outside Australia."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"There is no separate NSW divorce. Because divorce is federal law, the rules are the same across Australia, and applications from Sydney are filed online through the Commonwealth Courts Portal."}
+              {"If your marriage certificate is in a language other than English, you will generally need to provide an English translation and supporting affidavit from the translator."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Applying for a divorce in NSW"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Divorce is governed by federal legislation, meaning the same eligibility requirements apply throughout Australia. Divorce applications in NSW are generally filed electronically through the Commonwealth Courts Portal."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced Sydney family lawyers can advise you on your eligibility, assist with preparing your application and guide you through any complexities arising from your individual circumstances."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"You need 12 months of separation, a marriage that has broken down for good, and one of you with a citizenship, home or residence connection to Australia. Fault is irrelevant."}
+                {"You can apply for a divorce in Australia once you have been separated for at least 12 months and one day, there is no reasonable likelihood of reconciliation, and either you or your spouse meets the Australian citizenship, domicile or residency requirements. Australia has a no-fault divorce system, meaning the reasons for the breakdown of your marriage are not relevant to your divorce application."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 48(2) and the \"12 months and one day\" filing guidance (court's apply page); section 50 (one resumption of cohabitation of up to three months, periods before and after aggregated); section 39(3) and the three tests, including the domicile wording; \"a marriage celebrated here can be ended even if neither of you lives here\" (citizenship test only; check the wording doesn't overreach)."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Under one roof ── */}
           <section id="oneroof" data-screen-label="Under one roof" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"We separated but still live together. Does that count?"}
+              {"Can we apply for a divorce if we are separated but still living together?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Yes. Plenty of couples separate while still sharing a home, often for the children's sake or because neither can yet afford to move out. The law treats that as separation if the marriage has genuinely ended, even though you are under one roof."}
+              {"Yes. Australian family law recognises that couples may separate while continuing to live in the same home. This is known as separation under one roof and may occur for financial reasons, parenting considerations or other practical circumstances."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Because the court cannot see the change from the outside, it asks for more evidence. If you lived in the same home for any part of the 12 months, the court requires an affidavit explaining how your relationship changed: for example, that you moved into separate rooms, stopped sharing meals or household tasks, separated your finances, stopped going out as a couple, and told family, friends or government agencies that you had separated. In a joint application you each file an affidavit. In a sole application the court's guidance also recommends an affidavit from someone else, such as a friend or relative, who can confirm what they observed."}
+              {"If you have lived under the same roof for any part of the required 12-month separation period, additional evidence is required to demonstrate that your marital relationship has ended."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"This is one of the points where applications most often run into trouble, so it is worth taking care with the detail and the dates. It can also be worth attending the hearing, so that you can answer any questions the registrar has."}
+              {"This evidence is provided by way of an affidavit and may address matters such as:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Changes to sleeping arrangements."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Changes to your financial arrangements."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Changes to household responsibilities and domestic arrangements."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"A reduction in shared social activities."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Whether family, friends or relevant government agencies have been informed of your separation."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The reasons you have continued living in the same home following separation."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"For a joint divorce application, each party should provide an affidavit addressing the circumstances of the separation. For a sole application, an affidavit from an independent person who has knowledge of your circumstances should also be provided where possible."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced family lawyers can assist you in preparing your divorce application and supporting affidavits, ensuring that the circumstances of your separation are clearly explained to the Court."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Separation under one roof counts, but you need affidavits showing how the marriage changed. Detail and dates matter."}
+                {"You can apply for a divorce even if you have continued living together following separation. Additional affidavit evidence is required to demonstrate that your marital relationship has ended and establish the period of separation."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the affidavit requirement for any period under one roof (court's apply page); the third-party affidavit as recommended rather than mandatory, and whether that applies to joint as well as sole applications; the examples of change."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Married under two years ── */}
           <section id="short" data-screen-label="Married under two years" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"We've been married less than two years. Is there an extra step?"}
+              {"Can I apply for a divorce if I have been married for less than two years?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Not any more. Until 10 June 2025, couples who applied within two years of their wedding had to attend counselling about reconciliation and file a certificate, or ask the court's permission to apply without one. The Family Law Amendment Act 2024 removed that requirement. Today a short marriage is treated the same way as any other: the 12 months of separation and the other requirements above still apply, but there is no counselling certificate to obtain."}
+              {"Yes. Changes to the Family Law Act 1975, which came into effect on 10 June 2025, removed the requirement for couples married for less than two years to attend counselling before applying for a divorce or obtain the Court's permission to proceed without counselling."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"You may still find the old rule described on other websites and in older guides. If something you have read says you need a counselling certificate, check its date."}
+              {"The same divorce eligibility requirements now apply regardless of the length of your marriage. You must have been separated for at least 12 months and one day, with no reasonable likelihood of reconciliation, and satisfy the relevant Australian citizenship, domicile or residency requirements."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our family lawyers can advise you on your eligibility and assist you in preparing your divorce application, regardless of the length of your marriage."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -485,46 +571,59 @@ export function Content() {
                 {"Since 10 June 2025 there is no counselling certificate for marriages under two years. The usual requirements still apply."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: repeal of section 44(1B) and (1C) from 10 June 2025 (Family Law Amendment Act 2024, Schedule 3 Part 1A; FCFCOA practice and procedure update, 3 June 2025). This replaces item 5 of the hand-off brief, which was written from memory and described the old rule."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── Applying together or alone ── */}
           <section id="apply" data-screen-label="Applying together or alone" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Should we apply together, or can I apply on my own?"}
+              {"Should we apply for a divorce together, or can I apply on my own?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Either. A "}
-              <strong>
-                {"joint application"}
-              </strong>
-              {" is made by both of you as applicants. You both sign it, and because you are both part of it, nobody has to be served. It suits couples who agree that the marriage is over and are able to cooperate on the paperwork."}
+              {"You can apply for a divorce either individually or jointly with your spouse. The appropriate approach will depend on your circumstances and your ability to cooperate with one another."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Joint divorce application"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A joint application is made by both parties and is generally a more straightforward option where you agree to proceed with a divorce and are able to cooperate in preparing the application. As both parties are applicants, there is no requirement to formally serve the divorce documents."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Sole divorce application"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You do not need your spouse's consent to apply for a divorce. If you make a sole application, you must arrange for the divorce documents to be formally served on your spouse at least 28 days before the hearing if they are in Australia, or at least 42 days before the hearing if they are overseas."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A "}
-              <strong>
-                {"sole application"}
-              </strong>
-              {" is made by one of you alone, and it does not need the other's agreement. Once it is filed, the sealed documents must be served on your spouse at least 28 days before the hearing if they are in Australia, or at least 42 days before if they are overseas. You cannot hand them over yourself, but another adult can, or they can be sent by post, with proof of service filed afterwards. If your spouse cannot be found, or is avoiding service, the court can allow another method, such as email or a message on social media, or in some cases excuse service altogether. That needs a separate application with evidence of what you have tried."}
+              {"If your spouse cannot be located or is avoiding service, an application can be made to the Court seeking permission to serve the documents by an alternative method or, in appropriate circumstances, dispense with the requirement for service."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Either way, the supporting affidavit has to be signed in front of a lawyer or a Justice of the Peace before the application is filed, and the court charges a filing fee, which can be reduced in cases of financial hardship."}
+              {"Whether you make a sole or joint application, the relevant documentation must be properly completed and executed, and a Court filing fee is payable. A reduced filing fee may be available in certain circumstances."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"What if I have been served with a divorce application?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"If your spouse has applied for a divorce, you are not required to consent to the application for the divorce to proceed. If you disagree with information contained in the application or wish to oppose the divorce, you may file a Response to Divorce."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"If you have been served."}
-              </strong>
-              {" If your spouse has applied and you agree with what the application says, you do not need to do anything more, although returning the acknowledgement of service helps. If some of the facts are wrong but you do not oppose the divorce, you can file a Response to Divorce correcting them. You can oppose a divorce only on limited grounds, for example that you have not in fact been separated for 12 months, or that the court lacks jurisdiction. Unhappiness about property or the children is not a reason the court can refuse a divorce, although it is a very good reason to get advice about those issues now."}
+              {"There are limited grounds upon which a divorce application can be opposed, including where the required separation period has not been satisfied or the Court does not have jurisdiction."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Disagreements concerning property settlement, spousal maintenance or parenting arrangements do not, in themselves, prevent a divorce from being granted. These matters are dealt with separately."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced family lawyers can advise you on the most appropriate approach, prepare your divorce application, assist with service requirements and guide you through any complexities that may arise."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Apply together and no one needs to be served. Apply alone and your spouse must be served 28 days before the hearing, or 42 if overseas."}
+                {"You can apply for a divorce individually or jointly with your spouse. A joint application does not require formal service. For a sole application, your spouse must generally be served at least 28 days before the hearing if they are in Australia, or 42 days if they are overseas."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: 28 and 42 days (court's serving page); who may serve and the ban on serving it yourself; substituted service and dispensation (practice direction 2.20); the Affidavit for eFiling being signed before a lawyer or JP; reduced fee wording (no figure, D-02); the respondent's options and the limited grounds for opposing."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Mid-page prompt ── */}
@@ -537,17 +636,41 @@ export function Content() {
               {"What does the court need to know about our children?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If there is a child of the marriage under 18, the court cannot make a divorce order unless it is satisfied that proper arrangements are in place for that child, or that there are circumstances which justify making the order anyway. That is section 55A of the Act. The application asks for details of where each child lives, who cares for them, their schooling and health, the time they spend with each parent, and how they are supported financially."}
+              {"If there are children of the marriage under the age of 18, the Court must generally be satisfied that proper arrangements have been made for their care, welfare and development before granting a divorce."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"\"Child of the marriage\" is wider than many people expect. It includes children born before the marriage or after separation, adopted children, and stepchildren or other children who were treated as part of your family before you separated."}
+              {"Your divorce application will require information about the arrangements for your children, including:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Their living and care arrangements."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The time they spend with each parent."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Their education and health."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Arrangements for their financial support."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The definition of a child of the marriage extends beyond children born during the marriage and may include adopted children, stepchildren and other children who were treated as members of the family."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"What the court is checking is that arrangements exist and are adequate. It is not deciding what those arrangements should be, and a divorce order is not a parenting order. If you and your former partner disagree about the children, the divorce can still usually go ahead, but the arrangements themselves have to be settled separately. Our page on "}
+              {"When determining a divorce application, the Court is not making parenting orders or resolving parenting disputes. Rather, it is considering whether proper arrangements have been made for the children."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You do not need to have formal parenting orders or a parenting plan in place before applying for a divorce. If you and your former partner have not reached agreement about parenting arrangements, this does not necessarily prevent your divorce from being granted."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced family lawyers can assist you with both your divorce application and the separate process of negotiating and formalising parenting arrangements that are in your children's best interests."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
               <a href={url("sydneyChildCustody")} style={{ fontWeight: "600" }}>
-                {"child custody in Sydney"}
+                {"Learn more about parenting arrangements"}
               </a>
-              {" explains how parenting arrangements are agreed and made formal."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -557,22 +680,40 @@ export function Content() {
                 {"For children under 18, the court checks that proper arrangements are in place. It does not make parenting orders as part of a divorce."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 55A as framed, and whether to mention that the court may adjourn rather than refuse; the definition of child of the marriage (section 55A(4) and the court's guidance); \"the divorce can still usually go ahead\"."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── The hearing and the order ── */}
           <section id="hearing" data-screen-label="The hearing and the order" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Do I have to go to court, and when is the divorce final?"}
+              {"Do I have to attend Court, and when will my divorce become final?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Usually you do not have to go anywhere. Divorce hearings are listed before a registrar and held by phone or video unless someone asks to attend in person or the court orders it. Most applications are decided without either of you appearing."}
+              {"In most circumstances, you will not need to attend a divorce hearing. Divorce applications are generally determined by a Judicial Registrar of the Federal Circuit and Family Court of Australia, with hearings ordinarily conducted electronically."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"You must attend if you asked to in your application, if your spouse files a response opposing the divorce, if your spouse asks to attend and there are children under 18, or if you applied to serve your spouse another way or to be excused from serving them. Since 10 June 2025 a sole applicant no longer has to attend just because there are children. Attending can still be wise if you separated under one roof or something has changed since you filed, so that you can answer the registrar's questions."}
+              {"Attendance may be required in certain circumstances, including where your divorce application is opposed, there are difficulties serving your spouse, or the Court requires further information."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If the registrar is satisfied, the divorce order is made at the hearing. It takes effect one month and one day later, unless the court shortens that period, and the order can then be downloaded from the Commonwealth Courts Portal. You are not free to remarry until it has taken effect."}
+              {"Since 10 June 2025, a sole applicant is no longer required to attend a divorce hearing solely because there are children of the marriage under the age of 18."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"If you have been separated under one roof or there are other complexities associated with your application, we can advise you on whether attendance is appropriate."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"When does a divorce become final?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Once the Court grants your divorce, the divorce order generally takes effect one month and one day later, unless the Court determines otherwise. Your final divorce order can then be accessed electronically through the Commonwealth Courts Portal."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You cannot legally remarry until your divorce order has taken effect."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"It is also important to remember that the 12-month limitation period for commencing property settlement or spousal maintenance proceedings generally begins on the date your divorce becomes final."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced family lawyers can guide you through the application and hearing process, advise you on any attendance requirements and assist you in understanding the broader legal implications of your divorce."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -582,23 +723,33 @@ export function Content() {
                 {"Most divorces are granted without anyone attending. The order takes effect one month and one day after it is made."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the attendance list against rule 15.15 and the current Divorce hearing page; the section 98A amendment from 10 June 2025; \"one month and one day\" (section 55 and the court's wording); download from the Portal the next working day; whether to mention rescission (section 57) here or only in the FAQ."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── The deadline that follows ── */}
           <section id="clock" data-screen-label="The deadline that follows" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What deadline starts when the divorce is final?"}
+              {"What time limits apply once my divorce is final?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"This is the part of a divorce that costs people the most when it is missed. For married couples, an application to the court for property orders or spousal maintenance must generally be made within 12 months of the divorce order taking effect. After that, you need the court's permission to apply late, and it is not guaranteed."}
+              {"Once your divorce order takes effect, a statutory time limit of 12 months generally applies to commencing Court proceedings for property settlement or spousal maintenance."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"It is often wiser to settle property before applying for a divorce, or alongside it, rather than afterwards. Our Sydney hub explains "}
+              {"If this time limit expires, you will generally need to obtain the Court's permission to commence proceedings out of time. Permission is not automatically granted and will depend on your individual circumstances."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You do not need to wait until you are divorced to resolve your financial matters. In many circumstances, it may be preferable to negotiate and formalise your property settlement before applying for a divorce or while your divorce application is progressing."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Obtaining legal advice early can help protect your financial interests, preserve your legal rights and ensure you are aware of any applicable time limits."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our experienced family lawyers can advise you on the appropriate timing of your divorce and property settlement, taking into account your individual circumstances."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
               <a href={url("sydneyHub", "timelimits")} style={{ fontWeight: "600" }}>
-                {"how the time limits work after separation"}
+                {"Learn more about the time limits that apply following separation"}
               </a>
-              {", including the different rule for de facto couples."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -608,7 +759,7 @@ export function Content() {
                 {"Once your divorce takes effect, you generally have 12 months to apply for property or maintenance orders."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 44(3) as summarised; the anchor #timelimits matches the Sydney hub's section id."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept. The anchor #timelimits matches the Sydney hub's section id."}</ReviewNote>
           </section>
 
           {/* ── Do I need a lawyer? ── */}
@@ -617,105 +768,111 @@ export function Content() {
               {"Do I need a lawyer for a divorce?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Not always, and we would rather tell you that honestly. If you have been apart for well over a year, you agree that the marriage is over, you can apply jointly, and your property and parenting arrangements are already settled, the application itself is something many people complete on their own through the Commonwealth Courts Portal."}
+              {"You are not required to engage a lawyer to apply for a divorce in Australia. Where your circumstances are straightforward, you satisfy the eligibility requirements and your financial and parenting arrangements have already been resolved, you may feel comfortable preparing and filing your own divorce application through the Commonwealth Courts Portal."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A lawyer earns their place in the situations around the application. Separation under one roof needs careful affidavits. A spouse who cannot be found, or who will not engage, means applications for substituted service. Overseas marriages and documents bring their own questions. And above all, the divorce is usually the moment to check that property, superannuation, maintenance and parenting are properly settled, because the deadline begins the day the order takes effect."}
+              {"However, obtaining legal advice can be particularly beneficial where your circumstances are more complex, including where:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"You have been separated under one roof."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Your spouse cannot be located or there are difficulties with service."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"You were married overseas or there are international jurisdictional considerations."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"There is a dispute regarding the date of separation or your eligibility to apply for a divorce."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Your property settlement, spousal maintenance or parenting arrangements remain unresolved."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"While obtaining a divorce may be relatively straightforward, the broader legal and financial implications of ending a marriage can be significant. Seeking legal advice before applying for a divorce can help you understand your entitlements, protect your interests and ensure you are aware of any applicable statutory time limits."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If you do meet with a lawyer, go in prepared. Our article on "}
+              {"At Nolan Family Law & Mediation, we provide practical and considered advice tailored to your individual circumstances. We can assist with your divorce application or provide advice on the broader family law matters arising from your separation."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"If you are considering engaging a family lawyer, our article on "}
               <a href={url("article:11-questions-to-ask-your-divorce-lawyer-at-your-first-meeting")} style={{ fontWeight: "600" }}>
                 {"11 questions to ask your divorce lawyer at your first meeting"}
               </a>
-              {" covers what to ask about experience, approach, communication and costs, so that you can judge whether the fit is right."}
+              {" provides guidance on choosing a lawyer whose experience and approach align with your needs."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"A simple joint divorce often needs no lawyer. Property, parenting, one roof cases and the 12 month deadline usually do."}
+                {"You do not need a lawyer to apply for a divorce. However, legal advice can be particularly valuable where there are complexities surrounding your separation, unresolved financial or parenting matters, or statutory time limits that may affect your entitlements."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the honest-answer framing, and whether the firm will still prepare a simple joint application for a client who asks."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── How we help ── */}
           <section id="how" data-screen-label="How we help" data-toc-section="true" style={{ padding: "72px 0" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"How do we help around a divorce?"}
+              {"How can we help you through divorce?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Some clients come to us only for the divorce itself. More often the divorce is one step in a wider separation, and we look after it as part of the whole. We can prepare and file the application, joint or sole; arrange service and deal with a spouse who is hard to reach; prepare the affidavits needed when you separated under one roof; and attend the hearing where that is needed."}
+              {"At Nolan Family Law & Mediation, we understand that divorce is often one part of a broader separation process. Whether you require assistance with a divorce application or advice on the more complex legal and financial issues arising from your separation, we tailor our services to your individual circumstances."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Around it, we help you settle property and superannuation and make the agreement binding, put parenting arrangements on a formal footing, and, where it suits you, resolve matters through mediation rather than court. We will also remind you of the practical things a divorce changes, such as reviewing your will and your superannuation nominations, since in NSW a divorce generally cancels gifts to a former spouse in a will but separation alone does not."}
+              {"We can assist you with:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Preparing and filing sole or joint divorce applications."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Arranging service of divorce documents, including where your spouse cannot be located or there are difficulties with service."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Preparing supporting affidavits, including in circumstances involving separation under one roof."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Representing you at your divorce hearing, where required."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Negotiating and formalising property settlements, including the division of superannuation."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Resolving and formalising parenting arrangements."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Advising on spousal maintenance and child support matters."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Resolving family law disputes through negotiation, mediation or collaborative family law."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We can also help you identify other important considerations arising from separation and divorce, including the need to review your estate planning arrangements, superannuation beneficiary nominations and existing financial structures."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Our approach is to work towards agreement first, and to go to court when that is what it takes. You will know from the start what we recommend, what it involves, and how our fees work."}
+              {"Our approach is to achieve practical and lasting resolutions through negotiation and agreement wherever possible, while providing strong and strategic representation where Court proceedings are necessary."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"From your initial consultation, we provide clear advice about your options, our recommended approach and anticipated legal costs, enabling you to make informed decisions about your future."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"We handle the application itself and everything a divorce leaves open, working towards agreement first."}
+                {"We assist with every aspect of separation and divorce, from preparing your divorce application to resolving financial and parenting matters. Our focus is on achieving practical resolutions through negotiation and agreement wherever possible, while protecting your interests throughout the process."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 13 of the Succession Act 2006 (NSW) as summarised; the list of services. CHECK · Ben: the firm acts on simple divorce applications as well as the wider matters."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback: Divorce page\"), applied 13 Dec."}</ReviewNote>
           </section>
         </div>
       </div>
     </div>
-
-    {/* ── Your lawyers ── */}
-    <section data-screen-label="Your lawyers" data-section="true" style={{ background: "#F8F6F2", borderTop: "1px solid #CFE0EA" }}>
-      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "120px 24px" }}>
-        <div data-reveal="true" style={{ marginBottom: "48px", maxWidth: "760px" }}>
-          <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "18px" }}>
-            {"Who you would be working with"}
-          </div>
-          <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0", maxWidth: "24ch", textWrap: "pretty" }}>
-            {"Your divorce lawyers in Sydney"}
-          </h2>
-        </div>
-        <div data-person="true" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "148px minmax(0,1fr)", gap: "32px", alignItems: "start", maxWidth: "860px", padding: "34px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
-          <img src={images.tashSmall.src} width={images.tashSmall.width} height={images.tashSmall.height} alt="Tash Nolan, Principal at Nolan Family Law and Mediation" loading="lazy" style={{ display: "block", width: "148px", height: "148px", borderRadius: "3px", objectFit: "cover", objectPosition: "50% 20%" }} decoding="async" />
-          <div style={{ minWidth: "0" }}>
-            <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 6px" }}>
-              {"Tash Nolan"}
-            </h3>
-            <div style={{ fontSize: "15px", fontWeight: "600", color: "#3A6D8C", marginBottom: "18px" }}>
-              {"Principal · Sydney office"}
-            </div>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
-              {"Tash has practised for nearly 17 years and leads the firm's Sydney office at "}
-              {offices.sydney.streetShort}
-              {". Her family law work runs from straightforward divorce and property matters to complex, high net-worth financial disputes involving family companies, trusts and superannuation, as well as parenting matters. She holds a Master of Applied Law in Family Law and is a Nationally Accredited Mediator. In Doyle's Guide 2026 she is recognised, for the fourth year running, among the Leading Family & Divorce Lawyers in Sydney, and in two further categories: Leading Parenting & Children's Matters and Leading Family Lawyers for High Net-Worth and Complex Financial Matters."}
-            </p>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0" }}>
-              <a href={url("profile:tash-nolan")} style={{ fontWeight: "600" }}>
-                {"Read Tash's profile"}
-              </a>
-              {" · "}
-              <a href={url("team")} style={{ fontWeight: "600" }}>
-                {"See everyone at the firm"}
-              </a>
-            </p>
-          </div>
-        </div>
-        <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "72px minmax(0,1fr)", gap: "22px", alignItems: "center", maxWidth: "860px", marginTop: "20px", padding: "24px 34px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
-          <Picture img={images.jessica} alt="Jessica Swain, Partner" sizes="72px" style={{ display: "block", width: "72px", height: "72px", borderRadius: "3px", objectFit: "cover", objectPosition: "50% 15%", background: "#DCE9F0" }} />
-          <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0" }}>
-            <a href={url("profile:jessica-swain")} style={{ fontWeight: "600" }}>
-              {"Jessica Swain"}
-            </a>
-            {", Partner. Jessica works alongside Tash in Sydney, where she has practised family law since 2016. Her work covers complex property and parenting matters, spousal maintenance and child support, and she is a Nationally Accredited Mediator. Her psychology degree helps her guide clients through the emotional side of separation as well as the legal one."}
-          </p>
-        </div>
-        <ReviewNote>{"CHECK · Ben, Chad: Tash's wording follows D-45, her live profile and the Sydney hub card (\"leads our Sydney office\" is already approved there). Jessica added by Ben, 27 Nov. Her wording comes from her live profile (page 12740: Sydney CBD since 2016, property, parenting, spouse maintenance and child support, psychology degree) and D-13 (Nationally Accredited Mediator); it differs from the hub's card on purpose. Wording follows D-05. TEMPLATE · The second card is the Sydney hub's component (city lead first, then the second card)."}</ReviewNote>
-      </div>
-    </section>
 
     {/* ── Related reading ── */}
     <section data-screen-label="Related reading" data-section="true" style={{ background: "#FEFDFB", borderTop: "1px solid #E8E4DC" }}>

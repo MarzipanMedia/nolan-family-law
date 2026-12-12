@@ -5,9 +5,10 @@
  *
  * Follows the law from 10 June 2025 (D-59): no counselling certificate for marriages under
  * two years, and no compulsory attendance for a sole applicant just because there are children.
- * Tash is author and reviewer, as on the property and prenup pages; Jessica is the second card
- * and the Person node from the Sydney mediation page. The Sydney office node is repeated as on
- * the other Sydney service pages. No priceRange, no alumniOf (D-53).
+ * Tash is author and reviewer, as on the property and prenup pages, shown in the visible byline
+ * ("Written and reviewed by Tash Nolan, Principal"). The lawyer cards were removed at Tash's
+ * request (email, 11 Dec 2026), so Jessica's Person node went with them. The Sydney office node is
+ * repeated as on the other Sydney service pages. No priceRange, no alumniOf (D-53).
  */
 import type { PageModule } from '@/site/types';
 import { abs } from '@/config/routes';
@@ -27,7 +28,7 @@ export const sydneyDivorce: PageModule = {
   menuCta: 'Talk to us',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-27', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
       {
@@ -44,8 +45,6 @@ export const sydneyDivorce: PageModule = {
       personNode('tash', {
         knowsAbout: ['Divorce', 'Property settlement', 'Parenting arrangements', 'Spousal maintenance', 'High net-worth and complex financial matters', 'Family law mediation'],
       }),
-      // The node from the Sydney mediation page, unchanged.
-      personNode('jessica'),
       // Read off the visible FAQ, so the schema is worded exactly as the page (D-47).
       faqNode(key, faq),
     ),

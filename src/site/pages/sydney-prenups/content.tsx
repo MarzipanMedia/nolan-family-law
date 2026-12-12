@@ -30,14 +30,23 @@ export function Content() {
             {"Prenups and binding financial agreements in Sydney"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0 0 20px", textWrap: "pretty" }}>
-            {"One of you owns the apartment you will be living in, or a share of the family company, or a practice built over twenty years. Someone has said the word \"prenup\", and now neither of you quite knows how to talk about it."}
+            {"Entering a new relationship or preparing for marriage is an exciting time. It is also an opportunity to have meaningful conversations about your financial future and what matters most to each of you."}
           </p>
           <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0 0 38px", maxWidth: "56ch" }}>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"Leave it, and the decision is made for you. If the relationship ends, property is divided under the Family Law Act, and in NSW marriage can also cancel the will you made to look after your children. Leave it until the last few weeks before a wedding, and an agreement may not survive a challenge."}
+              {"Whether you are bringing significant assets into a relationship, have interests in a family business or trust, have built a successful professional practice, or wish to preserve your wealth for children from a previous relationship, a Binding Financial Agreement can provide clarity, certainty and peace of mind."}
             </p>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"A binding financial agreement lets you settle these questions together, calmly and in good time, alongside your wills. Our Sydney team at Bligh Street prepares agreements for couples marrying for the first or second time, for de facto partners, and for families with trusts and companies to think about. Our Principal, Tash Nolan, is recognised in Doyle's Guide 2026 for high net-worth and complex financial matters."}
+              {"Commonly referred to as a prenuptial agreement, a Binding Financial Agreement allows couples to determine how their financial affairs will be managed in the event of separation, rather than leaving those decisions to be determined under the Family Law Act."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we understand that these conversations can be sensitive. Our approach is discreet, considered and pragmatic, helping you navigate the process in a way that respects your relationship while protecting your individual interests."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Based in Sydney's CBD, our experienced family lawyers advise on and prepare Binding Financial Agreements for couples before, during and after marriage or a de facto relationship, including those with complex financial structures, business interests and intergenerational wealth."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Our Principal, Tash Nolan, has been consistently recognised by Doyle's Guide since 2023, reflecting her expertise and commitment to excellence in family law."}
             </p>
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
@@ -50,40 +59,14 @@ export function Content() {
               {offices.sydney.phoneDisplay}
             </PhoneLink>
           </div>
-          <ReviewNote>{"SEO · Title tag is 60 characters (Ben, 23 Nov), and leads with \"prenup\" wording. H1 as approved in the draft. The query baseline is D-57 in DECISIONS.md (D-40 in the Claude Design copy) and sydney-prenup-gsc-baseline.csv. The homepage prenup card links here with the anchor \"prenup lawyers in Sydney\"; the homepage title is unchanged."}</ReviewNote>
+          <ReviewNote>{"SEO · Title tag is 60 characters (Ben, 23 Nov), and leads with \"prenup\" wording. H1 as approved in the draft. The query baseline is D-57 in DECISIONS.md (D-40 in the Claude Design copy) and sydney-prenup-gsc-baseline.csv. The homepage prenup card links here with the anchor \"prenup lawyers in Sydney\"; the homepage title is unchanged. CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Hero copy is Tash's intro; her line \"Protecting what matters. Planning your future together.\" is the strapline under the byline, so the H1 keeps the search wording."}</ReviewNote>
         </div>
         <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
           {/* Tash's portrait until a real photograph of a Sydney couple arrives (D-57; Ben, 8 Dec). */}
           <div data-clip="true" style={{ position: "relative", overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 3.6", maxHeight: "560px", background: "linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)" }}>
             <Picture img={images.tashHero} alt="Tash Nolan, Principal, who leads Nolan Family Law and Mediation's Sydney office" priority data-hero-img="true" sizes="(max-width: 900px) 80vw, 450px" style={{ position: "absolute", left: "50%", bottom: "0", transformOrigin: "50% 100%", width: "80%", maxWidth: "450px", height: "auto", translate: "-50% 0", mixBlendMode: "multiply" }} />
           </div>
-          <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 100px), 1fr))", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden" }}>
-            <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
-              <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Married or de facto"}
-              </div>
-              <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"The same federal agreement"}
-              </div>
-            </div>
-            <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
-              <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Planned with your wills"}
-              </div>
-              <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"Marriage can revoke a will in NSW"}
-              </div>
-            </div>
-            <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
-              <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Bligh Street or by video"}
-              </div>
-              <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"Sydney CBD, or wherever you are"}
-              </div>
-            </div>
-          </div>
-          <ReviewNote>{"IMAGE · Ben, 8 Dec: Tash's portrait is the hero for launch. Ben, 23 Nov: a photograph of a Sydney couple aged about 45 or over replaces it once one exists, to make the page feel more human. This conflicts with the draft's image note (\"No stock imagery of couples or rings\"), so it needs a real or commissioned photograph, not stock, and Chad should confirm it. Tash's portrait stays in the mid-page prompt and the lawyer card. CHECK · Ben: the three fact-strip sub-lines are new copy; the draft gave the headings only."}</ReviewNote>
+          <ReviewNote>{"IMAGE · Ben, 8 Dec: Tash's portrait is the hero for launch. Ben, 23 Nov: a photograph of a Sydney couple aged about 45 or over replaces it once one exists, to make the page feel more human. This conflicts with the draft's image note (\"No stock imagery of couples or rings\"), so it needs a real or commissioned photograph, not stock, and Chad should confirm it. Tash's portrait stays in the mid-page prompt and the lawyer card. The fact strip under the photo was removed at Tash's request (11 Dec)."}</ReviewNote>
         </div>
       </div>
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px 72px" }}>
@@ -115,11 +98,11 @@ export function Content() {
             <a href={url("profile:tash-nolan")} style={{ color: "#1A2E40", fontWeight: "600" }}>
               {"Tash Nolan"}
             </a>
-            {", Principal · Updated November 2026"}
+            {", Principal · Updated December 2026"}
           </span>
         </nav>
         <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(26px, 3.2vw, 36px)", lineHeight: "1.2", color: "#1A2E40", margin: "0 0 40px", maxWidth: "30ch", textWrap: "pretty" }}>
-          {"Settling the money questions while things are good, so they never have to be fought over."}
+          {"Protecting what matters. Planning your future together."}
         </h2>
 
         {/* ── Quick Answer ── */}
@@ -129,14 +112,22 @@ export function Content() {
               {"Quick answer"}
             </div>
             <h3 id="quick-answer" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0", textWrap: "pretty" }}>
-              {"What is a prenup in NSW, and is it binding?"}
+              {"What is a prenup, and is it binding?"}
             </h3>
           </div>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"A prenup in NSW is a binding financial agreement under the Family Law Act 1975, a federal law that applies to married and de facto couples. It sets out how property, money and superannuation would be divided if the relationship ended. To be binding, each partner must get independent legal advice from a separate lawyer before signing, and the Act's other formal steps must be followed. An agreement finished well before the wedding, after full financial disclosure, is much harder to overturn. In NSW, marriage generally revokes an existing will, and an agreement does not stop a family provision claim against an estate, so plan the agreement and your wills together."}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "62ch" }}>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A prenuptial agreement, formally known as a Binding Financial Agreement, is an agreement made under the Family Law Act 1975. Available to both married and de facto couples, it allows you to determine how your property, financial assets and superannuation will be dealt with in the event of separation."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"To be binding, the agreement must satisfy specific legislative requirements, including that each party receives independent legal advice before signing. Allowing sufficient time to negotiate the agreement, providing full and frank financial disclosure and ensuring neither party feels pressured to sign can help mitigate the risk of the agreement being challenged in the future."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"It is also important to consider your broader estate planning arrangements. We therefore recommend considering your financial agreement and estate planning arrangements together to ensure they reflect your intentions and provide greater certainty for the future."}
+            </p>
+          </div>
         </aside>
-        <ReviewNote>{"LEGAL REVIEW · Tash: every sentence. CHECK · Ben: the on-screen label stays \"Quick answer\", as on the hub and property page. The heading \"What is a prenup in NSW, and is it binding?\" is new copy; the draft had none for this slot."}</ReviewNote>
+        <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Her red edits strike \"in NSW\" from this heading and rewrite the answer as these three paragraphs. CHECK · Ben: your reply to Tash said this section would be removed; it is kept, rewritten, because her markup edits it rather than deleting it."}</ReviewNote>
       </div>
     </section>
 
@@ -186,11 +177,11 @@ export function Content() {
         <div data-route-cards="6" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
           <a href="#hold" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"The wedding date is set"}
+              {"We're planning to get married"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Why time matters more than anything else."}
+              {"Creating financial certainty before you begin your next chapter together."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -200,11 +191,11 @@ export function Content() {
           {" "}
           <a href="#defacto" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"We're moving in, or registering our relationship"}
+              {"We're entering a de facto relationship"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"How NSW treats de facto couples."}
+              {"Understanding your legal rights and planning your financial future together."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -212,13 +203,13 @@ export function Content() {
             </span>
           </a>
           {" "}
-          <a href="#notional" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
+          <a href="#will" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I want my children to inherit"}
+              {"I want to preserve wealth for my children"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Wills, estates and notional estate in NSW."}
+              {"Protecting intergenerational wealth and considering your broader estate planning arrangements."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -228,11 +219,11 @@ export function Content() {
           {" "}
           <a href="#trusts" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"There's a family trust, company or practice"}
+              {"I have business or family interests to protect"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Protecting structures others rely on."}
+              {"Safeguarding business interests, family trusts, professional practices and complex financial structures."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -242,11 +233,11 @@ export function Content() {
           {" "}
           <a href="#handed" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I've been handed an agreement to sign"}
+              {"I've been asked to enter into a financial agreement"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Your own lawyer, your own pace."}
+              {"Independent legal advice to help you understand your rights, obligations and options."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -256,11 +247,11 @@ export function Content() {
           {" "}
           <a href="#book" data-pick-topic="bfa" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I'd rather talk it through"}
+              {"I'd like to explore my options"}
             </span>
             {" "}
             <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Tell us a little and we will call you."}
+              {"A confidential conversation about your circumstances and how we can assist."}
             </span>
             {" "}
             <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
@@ -288,11 +279,11 @@ export function Content() {
             </a>
             {" "}
             <a href="#hold" data-toc-link="hold" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"What makes it hold"}
+              {"What makes it binding"}
             </a>
             {" "}
             <a href="#will" data-toc-link="will" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"Your will in NSW"}
+              {"Estate planning"}
             </a>
             {" "}
             <a href="#notional" data-toc-link="notional" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
@@ -324,7 +315,7 @@ export function Content() {
             </a>
             {" "}
             <a href="#process" data-toc-link="process" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"Working with us"}
+              {"The process"}
             </a>
             {" "}
             <a href="#court" data-toc-link="court" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
@@ -354,11 +345,11 @@ export function Content() {
               </a>
               {" "}
               <a href="#hold" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
-                {"What makes it hold"}
+                {"What makes it binding"}
               </a>
               {" "}
               <a href="#will" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
-                {"Your will in NSW"}
+                {"Estate planning"}
               </a>
               {" "}
               <a href="#notional" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
@@ -390,7 +381,7 @@ export function Content() {
               </a>
               {" "}
               <a href="#process" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
-                {"Working with us"}
+                {"The process"}
               </a>
               {" "}
               <a href="#court" style={{ padding: "9px 0", fontSize: "15px", color: "#4A5A66", borderTop: "1px solid #E8E4DC" }}>
@@ -440,7 +431,7 @@ export function Content() {
               {"Australian law does not use the word \"prenup\". The Family Law Act 1975 calls it a financial agreement, and lawyers usually say binding financial agreement, or BFA. Because the Act is Commonwealth law, the rules for making a valid agreement are the same in Sydney as in Perth or Hobart. What differs in NSW is the state law around the agreement: wills, family provision claims, relationship registration and duty. Those are the sections that follow."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"You can sign an agreement at any of three stages, and the Act has a separate section for each:"}
+              {"You can sign an agreement at different stages of your relationship, and the Act sets out which section applies at each stage:"}
             </p>
             <div data-reveal="true" style={{ overflowX: "auto", marginBottom: "28px", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <table style={{ width: "100%", minWidth: "560px", borderCollapse: "collapse", fontSize: "16px", background: "#FEFDFB" }}>
@@ -450,20 +441,20 @@ export function Content() {
                 <thead>
                   <tr>
                     <th scope="col" style={{ textAlign: "left", padding: "16px 22px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", textTransform: "uppercase", color: "#3A6D8C", borderBottom: "1px solid #E8E4DC" }}>
-                      {"Stage"}
+                      {"Stage of relationship"}
                     </th>
                     <th scope="col" style={{ textAlign: "left", padding: "16px 22px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", textTransform: "uppercase", color: "#3A6D8C", borderBottom: "1px solid #E8E4DC" }}>
-                      {"If you are, or will be, married"}
+                      {"Marriage"}
                     </th>
                     <th scope="col" style={{ textAlign: "left", padding: "16px 22px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", textTransform: "uppercase", color: "#3A6D8C", borderBottom: "1px solid #E8E4DC" }}>
-                      {"If you are de facto partners"}
+                      {"De facto relationship"}
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Before you marry or start living together"}
+                      {"Before entering the relationship or marriage"}
                     </th>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
                       {"Section 90B"}
@@ -474,7 +465,7 @@ export function Content() {
                   </tr>
                   <tr>
                     <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"While you are together"}
+                      {"During the relationship or marriage"}
                     </th>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
                       {"Section 90C"}
@@ -484,14 +475,25 @@ export function Content() {
                     </td>
                   </tr>
                   <tr>
+                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
+                      {"After separation"}
+                    </th>
+                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
+                      {"Section 90C (before a divorce order is made)"}
+                    </td>
+                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
+                      {"Section 90UD"}
+                    </td>
+                  </tr>
+                  <tr>
                     <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", verticalAlign: "top" }}>
-                      {"Once you have separated"}
+                      {"After a divorce order is made"}
                     </th>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"Section 90D, after a divorce order"}
+                      {"Section 90D"}
                     </td>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"Section 90UD"}
+                      {"Not applicable"}
                     </td>
                   </tr>
                 </tbody>
@@ -515,26 +517,81 @@ export function Content() {
                 {"A prenup is a federal financial agreement that can be made before, during or after a marriage or de facto relationship. NSW law shapes what surrounds it."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the six sections and how the table frames them (90C also covers the period after separation but before a divorce order); superannuation splitting under an agreement; the consent orders sentence, matched to the property page's #consent-vs-bfa section. CHECK · Ben: the table caption is new copy."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Table updated to Tash's version: section 90C covers agreements made after separation but before a divorce order is made. CHECK · Ben: the sentence introducing the table was reworded to fit four rows."}</ReviewNote>
           </section>
 
           {/* ── What makes it hold ── */}
           <section id="hold" data-screen-label="What makes it hold" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What has to happen for a prenup to hold up?"}
+              {"What makes a Binding Financial Agreement legally binding?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The Act is unforgiving about form. Section 90G says an agreement binds you only if all of these happen. You both sign it. Before signing, each of you receives independent legal advice about how the agreement affects your rights, and about its advantages and disadvantages for you at that point. Each lawyer signs a statement saying that advice was given. A copy of each statement is given to the other partner or to their lawyer, which section 90G(1)(ca) adds in its own words. And after signing, the original agreement goes to one of you and a copy to the other. Nothing in the section requires a witness, and the agreement is never lodged with a court."}
+              {"A carefully prepared Binding Financial Agreement can provide clarity and certainty for both parties. However, there are specific legal requirements that must be satisfied under the Family Law Act 1975."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Getting every step right is necessary but not enough. Section 90K lets a court set aside an agreement that was properly signed, for example where one of you hid assets or debts that mattered, where it was signed under duress, undue influence or unconscionable conduct, where circumstances have made it impracticable to carry out, or where a material change in the care of a child would leave a parent or the child in hardship."}
+              {"Sections 90G and 90UJ of the Act set out the requirements for financial agreements to be binding on married and de facto couples respectively. These include:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The agreement must be signed by both parties."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Each party must receive independent legal advice before signing, addressing the effect of the agreement on their rights and the advantages and disadvantages of entering into it."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Each party must receive a signed statement from their lawyer confirming that the required legal advice has been provided."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"A copy of each lawyer's statement must be provided to the other party or their lawyer."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Unlike Consent Orders, a Binding Financial Agreement does not ordinarily require court approval or need to be filed with the Court."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Can a Binding Financial Agreement be set aside?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Even where the formal requirements have been satisfied, there are circumstances in which a court may set aside a Binding Financial Agreement."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Timing is where agreements most often fail, and the High Court's decision in "}
-              <strong>
+              {"Under sections 90K and 90UM of the Act, these circumstances may include:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Fraud, including the non-disclosure of material financial information."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Duress, undue influence or unconscionable conduct."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Circumstances arising after the agreement was made that render it impracticable to carry out."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"A material change in circumstances relating to the care, welfare and development of a child, resulting in hardship if the agreement is not set aside."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The preparation of a Binding Financial Agreement therefore involves considerably more than simply documenting the terms agreed between the parties. The circumstances in which the agreement is negotiated, the financial disclosure exchanged and the quality of the independent legal advice are all important considerations."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Why is it important to plan ahead?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The High Court's decision in "}
+              <a href="https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/thorne-v-kennedy" target="_blank" rel="noopener" style={{ fontWeight: "600" }}>
                 {"Thorne v Kennedy [2017] HCA 49"}
-              </strong>
-              {" explains why. Ms Thorne had moved to Australia to marry. With her family already here for the wedding, she was told about eleven days beforehand that there would be no wedding unless she signed. Her solicitor advised her strongly against it, and she signed four days before the ceremony, then signed a second, near-identical agreement after it. The High Court set both aside. An agreement signed with a wedding about to happen, and no real choice, is fragile no matter how well it is drafted."}
+              </a>
+              {" highlights the importance of the circumstances in which a financial agreement is entered into."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"In that case, the High Court set aside financial agreements entered into before and after marriage, notwithstanding that independent legal advice had been obtained. The decision illustrates that compliance with the formal requirements alone does not necessarily protect an agreement from challenge."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We recommend commencing discussions well in advance of your intended wedding date, allowing both parties sufficient time to obtain independent legal advice, consider the proposed terms and negotiate the agreement without undue pressure."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we take a considered and thorough approach to preparing financial agreements, with a focus on protecting your interests, minimising the risk of future disputes and providing greater certainty for your financial future."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -544,66 +601,92 @@ export function Content() {
                 {"Two lawyers, signed advice statements exchanged, honest disclosure and time to think. If the wedding is close, the agreement is at risk."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the 90G elements, including 90G(1)(ca); \"no witness\" and \"never lodged\" wording; the 90K grounds as summarised; the Thorne v Kennedy facts (eleven days' notice, signed four days before, second agreement afterwards, set aside on undue influence by the plurality and unconscionable conduct by Nettle and Gordon JJ). Sources: High Court judgment summary, 8 November 2017."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Headings changed as in her table of recommended wording. Thorne v Kennedy links to the High Court judgment page she sent (tracking tag removed). Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── Your will in NSW ── */}
           <section id="will" data-screen-label="Your will in NSW" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What does getting married do to my will in NSW?"}
+              {"How do marriage and separation affect my estate planning?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Most couples arrive thinking about separation. NSW law makes it just as important to think about death."}
+              {"When entering into a Binding Financial Agreement, it is important to consider not only what happens in the event of separation, but also how you wish your wealth to be distributed upon your death."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Marriage and your existing will"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Under section 12 of the Succession Act 2006 (NSW), marriage generally revokes an existing will, subject to certain exceptions, including where a will has been made in contemplation of marriage."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"Marriage generally revokes your will."}
-              </strong>
-              {" Under section 12 of the Succession Act 2006 (NSW), a will is revoked when you marry. The main exceptions are a will made in contemplation of that particular marriage, which survives whether or not it says so, and a will that says it is made in contemplation of marriage in general. Some gifts and appointments in favour of the person you marry also survive. So if you made a will years ago leaving your home to your children and you now marry, that will may no longer exist, and the intestacy rules could apply instead."}
+              {"This is particularly important for individuals entering a second marriage, those with children from a previous relationship, or those wishing to preserve intergenerational wealth. Without appropriate estate planning, your assets may not be distributed in accordance with your intentions."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Separation, divorce and your will"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Under section 13 of the Succession Act, divorce generally revokes certain provisions in your will relating to your former spouse, including gifts and appointments as executor or trustee, subject to statutory exceptions."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"Divorce revokes some gifts."}
-              </strong>
-              {" Under section 13, a divorce or annulment generally cancels gifts to your former spouse and their appointment as executor or trustee, unless your will shows you intended otherwise. Separation alone does not, and neither does the end of a de facto relationship, so a will made in favour of a partner you have since separated from can still stand until you change it."}
+              {"Separation alone, however, does not automatically alter or revoke your will. This also applies to the breakdown of a de facto relationship. It is therefore important to review your estate planning arrangements following any significant change in your personal circumstances."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Financial agreements and claims against your estate"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"While a Binding Financial Agreement may record your intentions regarding each other's estates, it does not automatically prevent a surviving spouse or former partner from making a family provision claim."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"A promise in your agreement may not be the last word."}
-              </strong>
-              {" Many agreements include a promise not to claim against each other's estate. In NSW, a release of the right to bring a family provision claim binds only if the Supreme Court approves it, under section 95 of the Succession Act. Without that approval, a surviving spouse or de facto partner may still be able to apply. The agreement can still matter as evidence of what you both intended."}
+              {"In NSW, under section 95 of the Succession Act, a release of the right to make a family provision claim requires the approval of the Supreme Court to be effective. A financial agreement may nevertheless be a relevant consideration in determining any subsequent claim."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"A considered approach to protecting your wealth"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we recognise the importance of considering financial agreements within the context of your broader estate and succession planning arrangements."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"For these reasons we look at the agreement and your wills side by side. Tash's practice has long included wills and estates as well as family law, so the two pieces of planning can be done together, while each of you still takes independent advice on the agreement itself."}
+              {"This is particularly relevant for clients with children from previous relationships, family businesses, trusts, significant assets or intergenerational wealth."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our approach is to ensure that your family law and estate planning arrangements complement one another, providing greater certainty for you and your family while protecting your long-term financial interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"In NSW, marrying usually cancels an existing will, and a promise not to claim on an estate needs the Supreme Court's approval to bind. Update your wills when you sign your agreement."}
+                {"A Binding Financial Agreement is not simply about protecting assets in the event of separation; it forms part of a broader strategy for protecting wealth, preserving family interests and planning for the future."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 12 and its exceptions (12(2) to 12(4)); that ending a de facto relationship does not revoke a will in NSW (section 13 covers only divorce and annulment); section 95 and court approval of releases; whether to name intestacy; whether to mention section 90H (an agreement continues to operate after a death)."}</ReviewNote>
-            <ReviewNote>{"CHECK · Ben: Tash's live profile lists wills, estates and probate among her past work. Confirm she is happy to be named for wills on this page, and whether the firm prepares wills today."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Notional estate ── */}
           <section id="notional" data-screen-label="Notional estate" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What is notional estate, and why does it matter for a prenup?"}
+              {"What is notional estate and why is it relevant to financial agreements?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"This is the part of NSW law that most often surprises people, and it is one that no other state has in the same form."}
+              {"NSW has unique succession laws that are particularly relevant to individuals seeking to protect family wealth, preserve inheritances or provide for children from previous relationships."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"When someone dies, certain people close to them can ask the Supreme Court of NSW for a share of the estate, or a larger share, under Chapter 3 of the Succession Act. They include a spouse or de facto partner at the time of death, a former spouse, and children. In most states, the court can only distribute what is actually in the estate. In NSW, it can also reach some property that sits outside it, by designating that property as \"notional estate\"."}
+              {"Under the Succession Act 2006 (NSW), certain eligible persons, including spouses, de facto partners, former spouses and children, may apply to the Supreme Court for further provision from a deceased person's estate."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"That can include assets that pass outside a will, such as a home or account held jointly that passes to the surviving joint owner, and certain gifts or transfers made in the years before death, particularly where they were made to defeat a claim. The rules are detailed and depend heavily on the facts, and the court has a broad discretion in how it applies them."}
+              {"In NSW, the Court's powers can extend beyond the assets held in the deceased person's estate at the time of their death. In certain circumstances, the Court may designate other assets as 'notional estate' for the purpose of determining a family provision claim."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"For anyone using an agreement to keep wealth for their children, the practical lesson is that a financial agreement, a will and the way assets are held all need to work together. Moving property into joint names, into a trust or to a child shortly before death does not necessarily put it beyond a claim in NSW. This is general information only, and not something to rely on without advice about your own estate."}
+              {"These assets may include jointly owned property, certain assets held through trusts or superannuation arrangements, and assets that have been gifted or transferred during a person's lifetime."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"For individuals entering into a Binding Financial Agreement, particularly those with significant assets, complex financial structures or children from previous relationships, these provisions highlight the importance of a coordinated approach to financial and estate planning."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement, your Will, the way in which your assets are structured and your broader succession planning arrangements should be considered together to ensure they reflect your intentions and minimise the risk of future disputes."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we recognise the importance of these considerations and can work alongside your estate planning, accounting and financial advisers to develop an approach tailored to your individual circumstances."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -613,7 +696,7 @@ export function Content() {
                 {"In NSW, a family provision claim can reach some property outside the estate, including jointly held assets and some earlier transfers. Plan your agreement, your will and how you hold your assets as one."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: who is an eligible person (section 57); notional estate orders under Part 3.3 (sections 74 to 80, including the three-year and one-year periods in section 80 and joint tenancy under section 76); \"no other state has in the same form\". Kept deliberately general, as Ben asked."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── Mid-page prompt ── */}
@@ -623,25 +706,57 @@ export function Content() {
           {/* ── De facto and registered couples ── */}
           <section id="defacto" data-screen-label="De facto and registered couples" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"We're not married. Does NSW law treat us differently?"}
+              {"Can I enter into a Binding Financial Agreement if I am not married?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"For most de facto couples in NSW, the answer is no. NSW referred its powers over de facto property to the Commonwealth, so couples who separated on or after 1 March 2009 generally deal with property under the Family Law Act, much as married couples do. A de facto couple makes their agreement under Part VIIIAB of the Act, and section 90UJ sets out the same formal steps that section 90G sets for married couples."}
+              {"You do not need to be married or contemplating marriage to enter into a Binding Financial Agreement."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Two parts of NSW law are worth knowing about."}
+              {"In Australia, the Family Law Act 1975 provides a framework for resolving financial matters between de facto couples, similar to that which applies to married couples."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"Registering your relationship."}
-              </strong>
-              {" NSW lets two adults in a relationship as a couple register it under the Relationships Register Act 2010, through NSW Births, Deaths and Marriages, provided neither is married or already in a registered relationship. A registered relationship is recognised as de facto under NSW law. It also matters under the Family Law Act. A de facto partner can usually seek property orders only if the relationship lasted two years, there is a child, or another condition applies. A relationship registered under a prescribed state law, as NSW's is, meets that requirement by itself. If you are thinking of registering, think about an agreement at the same time."}
+              {"Under Part VIIIAB of the Act, couples can enter into a Binding Financial Agreement before commencing a de facto relationship, during the relationship or following separation. These agreements are subject to substantially the same formal requirements as those that apply to married couples, including the requirement for each party to obtain independent legal advice."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"When is a relationship considered de facto?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Whether a de facto relationship exists depends on the individual circumstances of the couple, including the nature and duration of their relationship, their living arrangements, financial interdependence and mutual commitment to a shared life."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <strong>
-                {"Relationships the federal Act does not cover."}
-              </strong>
-              {" The Property (Relationships) Act 1984 (NSW) still applies to some relationships, including close personal relationships between two adults who live together where one cares for the other, and some older separations. If your situation is unusual, ask us which law applies before anything is drafted."}
+              {"Importantly, there is no requirement for a couple to have lived together for two years before entering into a Binding Financial Agreement."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Understanding your financial rights and obligations"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Generally, de facto couples may be eligible to seek a property settlement under the Family Law Act where:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The relationship has lasted for at least two years;"}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"There is a child of the relationship;"}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The relationship has been registered under a prescribed State or Territory law; or"}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"One party has made substantial contributions and a failure to make an order would result in serious injustice."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"In NSW, couples can register their relationship through the NSW Registry of Births, Deaths and Marriages. Registering a relationship can have important legal and financial implications, regardless of its duration."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Planning your financial future together"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Whether you are moving in together, purchasing property, combining finances or bringing significant assets into a relationship, a Binding Financial Agreement can provide greater clarity and certainty about your respective financial interests."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we provide tailored advice to de facto couples at every stage of their relationship, helping them understand their rights, protect their interests and make informed decisions about their financial future."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -651,25 +766,52 @@ export function Content() {
                 {"De facto couples in NSW use the same federal agreements as married couples. Registering your relationship can bring you within the Family Law Act straight away, so plan the two together."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the 1 March 2009 wording (match the Sydney hub); Part VIIIAB and section 90UJ; that NSW registration satisfies section 90SB(d); the registration eligibility wording (Births, Deaths and Marriages states both partners must be over 18, not married, and not already in a registered relationship; confirm any NSW residence requirement); the Property (Relationships) Act sentence and the examples given."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── Trusts, companies and practices ── */}
           <section id="trusts" data-screen-label="Trusts, companies and practices" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Can a prenup protect a family trust, company or practice?"}
+              {"Can a Binding Financial Agreement protect business interests and family wealth?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Family trusts and private companies are common in Sydney, and they are often the reason an agreement is needed. They are also where agreements most often go wrong."}
+              {"For individuals with interests in family trusts, private companies, professional practices or significant inherited wealth, a Binding Financial Agreement can be an important part of a broader asset protection strategy."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A family court looks at what you control, not only what you own in your own name. If you are a director of the trustee company, an appointor, or the person who really decides how a trust's income and capital are distributed, the court may treat the trust's assets as yours, or as a financial resource available to you. A good agreement deals with that directly. It identifies the structure, says how your interest in it is to be treated, and is drafted so that it fits with the trust deed, the company constitution and any shareholder or partnership agreement."}
+              {"When determining a property settlement, the Court may look beyond assets held in an individual's personal name. The nature of a person's interest in, control over and access to assets held within companies and trusts may be relevant in determining whether those assets constitute property or a financial resource."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Professional practices raise similar questions. A share in a medical, dental, accounting or legal practice may be valued in a way that partners and partnership agreements already dictate. Inherited wealth and gifts from parents, particularly money put towards a first home, are another common theme, along with how any growth in value during the relationship is to be shared."}
+              {"A carefully drafted Binding Financial Agreement should address these interests and provide clarity as to how they, and any future growth in their value, are to be treated in the event of separation."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Family trusts and companies"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Where family trusts or private companies are involved, it is important that the financial agreement takes into account the underlying legal and financial structures, including trust deeds, company constitutions and shareholder agreements. Consideration should also be given to the interests of other family members and stakeholders."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Business interests and professional practices"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"For business owners and professionals, a Binding Financial Agreement can provide greater certainty regarding the treatment of business interests, professional practices, goodwill and future growth in value. This is particularly important where business partners, shareholders or other third parties have an interest in the ongoing operation and ownership of the business."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Inheritances, gifts and intergenerational wealth"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Financial agreements can also address existing and anticipated inheritances, gifts from family members and financial contributions towards the acquisition of property. Establishing how these assets and any increase in their value are to be treated can help preserve family wealth and minimise the risk of future disputes."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"A coordinated approach to complex financial arrangements"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we have extensive experience advising clients whose financial affairs involve family companies, trusts, professional practices, superannuation interests and complex asset structures."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Where the wider family's structures are involved, their accountant or other advisers often need to be part of the conversation. Tash's work regularly involves family companies, trust structures and superannuation interests, which is why she leads agreements of this kind."}
+              {"Where appropriate, we work collaboratively with our clients' accountants, financial advisers, commercial lawyers and estate planning advisers to ensure that their financial agreements complement their broader business, financial and succession planning arrangements."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Our approach is tailored to the individual circumstances of each client, with a focus on protecting financial interests, preserving family wealth and providing long-term certainty."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -679,30 +821,35 @@ export function Content() {
                 {"If a trust, company or practice is part of the picture, the agreement needs to deal with control as well as ownership, and to fit the documents that already govern the structure."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the control test and \"financial resource\" wording; the practice examples."}</ReviewNote>
-            <ReviewNote>{"CHECK · Ben: \"regularly involves family companies, trust structures and superannuation interests\" follows her live profile (\"matters involving family companies, trust structures and superannuation interests\"). Confirm she leads BFAs, since the profile does not say so directly."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── Transfer duty ── */}
           <section id="duty" data-screen-label="Transfer duty" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Will we pay transfer duty if property changes hands later?"}
+              {"Will we pay stamp duty if property is transferred under a Binding Financial Agreement?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If an agreement is ever acted on, a property may need to move from joint names into one name, or from one partner to the other. In NSW, section 68 of the Duties Act 1997 can exempt that transfer from transfer duty, where it happens because a marriage or de facto relationship has broken down and is made under a binding financial agreement or court orders. Revenue NSW makes clear that the exemption is for relationship breakdown: an agreement made while the relationship is continuing does not itself attract it."}
+              {"One of the benefits of a Binding Financial Agreement is that property transfers made pursuant to the agreement following separation may be exempt from transfer duty (commonly known as stamp duty)."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Whether it applies to a particular transfer depends on the property, who it moves between, and the documents. Treat this as general information and check with Revenue NSW, or ask us to, when the time comes."}
+              {"In NSW, section 68 of the Duties Act 1997 provides an exemption from transfer duty for eligible property transfers following the breakdown of a marriage or de facto relationship. This may include the transfer of the family home or an investment property from joint names into one party's sole name, or from one party to the other."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement entered into before or during a relationship may facilitate access to this exemption if the relationship subsequently breaks down and the relevant statutory requirements are satisfied."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We can advise you on the potential duty implications of your proposed financial arrangements and, where appropriate, work with your accountant or other professional advisers to ensure these are considered when structuring your agreement."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Transfers between partners after a breakdown can be exempt from NSW transfer duty if they are made under a binding agreement or court orders. Confirm with Revenue NSW at the time."}
+                {"Property transfers between spouses or former partners following separation may be exempt from NSW transfer duty (stamp duty) where the relevant legislative requirements are satisfied. We can advise you on whether the exemption is likely to apply to your circumstances."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 68 (marriage, 68(1); de facto, 68(1A)); that an agreement under sections 90B to 90D or 90UB to 90UD qualifies only once the relationship has ended. Sources: Revenue NSW, \"Break-up of marriages and other relationships\" and \"Marriage or relationship break ups\"."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── What sits outside it ── */}
@@ -711,20 +858,26 @@ export function Content() {
               {"What sits outside a prenup?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"An agreement deals with money and property between the two of you. It cannot decide where children would live or how much time they would spend with each parent. Those arrangements are always worked out separately, according to the children's best interests at the time."}
+              {"A Binding Financial Agreement primarily deals with financial matters between you and your partner, including property, assets, liabilities and maintenance. It cannot determine parenting arrangements, including where children will live or how much time they will spend with each parent. These arrangements are dealt with separately, with the children's best interests as the paramount consideration when a court makes parenting orders."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Child support is also separate. It is assessed through Services Australia under the child support legislation, and an agreement cannot simply contract out of it. And if an agreement says one partner will never pay maintenance to the other, section 90F limits that promise: it does not prevent a court ordering maintenance if, when the time comes, the partner could not support themselves without an income-tested pension, allowance or benefit."}
+              {"Child support is also governed by separate legislation. While parents can enter into a Binding Child Support Agreement, a prenup cannot simply exclude their child support obligations."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement can include provisions limiting or excluding spousal or de facto partner maintenance. However, the Family Law Act places certain limitations on the enforceability of these provisions, particularly where a party is unable to support themselves without relying on an income-tested pension, allowance or benefit."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We can advise you on what can and cannot be included in your agreement and how best to structure it to protect your financial interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Prenups cover property, money and maintenance between partners. Children's arrangements and child support are dealt with on their own."}
+                {"A prenup can address property division, financial arrangements and maintenance between partners, subject to certain legal limitations. Parenting arrangements and child support are dealt with separately."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 90F wording; child support kept general."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Being handed one to sign ── */}
@@ -733,13 +886,19 @@ export function Content() {
               {"I've been given a prenup to sign. Where do I start?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Being presented with an agreement can feel like a verdict on the relationship. It usually isn't. Often it reflects a family business, a trust, or a parent's wishes more than any doubt about you."}
+              {"Being presented with a prenuptial agreement can raise questions about your relationship, your financial security and what the agreement may mean for your future. Taking the time to understand the proposed terms and obtain independent legal advice is an important first step."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Start by giving yourself time. The law requires you to have your own lawyer, at a different firm from your partner's, and that lawyer's job is to look after you. They will explain what you would be giving up and what you would receive, whether the terms are reasonable for someone in your position, and what you might ask to change. A first draft is rarely the final one, and a good agreement often improves when the receiving partner's lawyer asks the right questions."}
+              {"Australian law requires each party to receive independent legal advice before signing a Binding Financial Agreement. Your lawyer will explain the effect of the agreement on your rights, the advantages and disadvantages of entering into it, and the potential financial implications for you."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If you feel rushed, say so. As Thorne v Kennedy shows, pressure and deadlines weaken an agreement for both of you. Our Sydney team can act for you whether you are the partner proposing an agreement or the one asked to sign."}
+              {"You are not obliged to accept the agreement in the form in which it is presented. There may be provisions that require clarification, further financial disclosure or negotiation to better protect your interests."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"It is important that you have sufficient time to consider the agreement, obtain advice and make an informed decision without undue pressure."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we regularly assist clients who have been presented with a proposed Binding Financial Agreement. We provide clear, practical and independent advice, helping you understand your options and negotiate terms that take into account your individual circumstances and financial interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -749,7 +908,7 @@ export function Content() {
                 {"Take your time, get your own lawyer, and ask about anything you don't understand. Being asked to sign does not mean being asked to agree to everything."}
               </p>
             </div>
-            <ReviewNote>{"CHECK · Ben, with Tash: \"can act for you whether you are the partner proposing an agreement or the one asked to sign\" is a capability statement only. Strengthen to \"regularly\" only if Tash confirms it."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Tash gave no \"In short\" here; the existing one is kept."}</ReviewNote>
           </section>
 
           {/* ── What affects the cost ── */}
@@ -758,13 +917,35 @@ export function Content() {
               {"What affects the cost of a prenup?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Many people search for a price before anything else, and it is a fair question. The honest answer is that the cost depends on the work your agreement needs, and that is different for every couple."}
+              {"The cost of a Binding Financial Agreement depends on your individual circumstances, the complexity of your financial arrangements and the scope of legal work required."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The main things that shape it are how many assets and structures are involved, whether there are trusts, companies or overseas assets, how quickly each of you can pull your disclosure together, and how much negotiation there is between the two lawyers. A straightforward agreement about one property is a very different piece of work from one dealing with a family group of companies."}
+              {"Factors that may influence the cost include:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The nature, value and complexity of your assets and liabilities."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Interests in businesses, companies, family trusts or overseas assets."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The extent of financial disclosure required."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Whether we are preparing the agreement or reviewing and advising on an agreement prepared by another lawyer."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"The extent of negotiations and amendments required before the agreement is finalised."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we believe in transparency when it comes to legal costs. We explain our fee structure from the outset, provide a written estimate of anticipated legal costs before commencing work and keep you informed of any material changes as your matter progresses."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Our approach is clear costs from day one. We explain how our fees work in your first conversation and put an estimate in writing before work begins. Your partner's lawyer charges separately, because they must be independent of us. "}
+              {"As each party is required to obtain independent legal advice, your partner will incur separate legal fees."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
               <a href="#book" data-pick-topic="fees" style={{ fontWeight: "600" }}>
                 {"Talk to us about costs"}
               </a>
@@ -774,60 +955,87 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"The cost depends on how complex your finances are and how much negotiation is needed. We explain our fees in the first conversation and confirm an estimate in writing."}
+                {"The cost of a prenup depends on the complexity of your financial arrangements and the extent of legal work and negotiation required. We explain our fees from the outset and provide a Costs Agreement before commencing work."}
               </p>
             </div>
-            <ReviewNote>{"CHECK · Chad: this section is new. It answers about 3,000 impressions a year of cost searches (for example \"how much does a prenup cost in australia\") without any figures (D-02). \"Estimate in writing\" matches the property page's consultation CTA."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. The \"Talk to us about costs\" link opens the enquiry form with the Fees topic selected."}</ReviewNote>
           </section>
 
           {/* ── Working with us at Bligh Street ── */}
           <section id="process" data-screen-label="Working with us at Bligh Street" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"How does working with our Bligh Street office work?"}
+              {"What is the process for preparing a prenup with Nolan?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Every agreement follows its own path, but the stages are much the same."}
+              {"Every Binding Financial Agreement is tailored to the individual circumstances of the parties. While the complexity and scope of each agreement will differ, the process generally involves the following stages."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Initial consultation"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We begin with a confidential consultation at our Bligh Street office in the Sydney CBD or by video conference if that is more convenient for you. We take the time to understand your circumstances, financial arrangements, objectives and what you wish to protect. We explain your legal options and advise you on how the agreement can be structured to address your interests."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Financial disclosure"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Both parties should provide full and frank financial disclosure, including details of their assets, liabilities, income, superannuation, business interests and interests in trusts or other financial structures, together with relevant supporting documentation. Comprehensive financial disclosure is an important part of preparing a robust agreement and reducing the risk of a future challenge."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Drafting and negotiation"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We prepare a tailored Binding Financial Agreement that reflects your instructions and financial circumstances. The draft is then provided to your partner's independent legal representative for review and advice. We manage any subsequent negotiations and amendments on your behalf, with a view to reaching agreed terms."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Independent legal advice and signing"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Once the terms have been agreed, each party must receive independent legal advice before signing the agreement. We guide you through the execution process, including the required legal advice statements and associated documentation."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Timing and planning ahead"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The time required to finalise a Binding Financial Agreement will depend on the complexity of your financial arrangements, the availability of financial disclosure and the extent of negotiations required."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"We start with a confidential conversation, at our Bligh Street office in the city or by video if you are elsewhere in NSW or overseas. We talk about what you want to protect, why it matters, and what your partner is likely to need so that the agreement feels fair to them too. Your partner will need their own lawyer at another firm. If they don't have one, we can suggest that they look for an experienced family lawyer, but the choice must be theirs."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Then comes disclosure. Each of you sets out what you own and owe, your income, your superannuation, any interest in a trust or company, and anything you expect to receive, such as an inheritance. It does not have to be sworn. But leaving something out is one of the most common grounds for a later challenge, so we ask for full disclosure with documents to support it."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"We prepare a draft, and your partner's lawyer reviews it. There is usually some back and forth. When the terms are agreed, each of you receives independent advice, the advice statements are exchanged, and you both sign. We keep the original safely and make sure each of you has a copy. If your wills need updating, we deal with that at the same stage."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"We won't promise a timeframe, because so much depends on disclosure and on the other lawyer. What we can say is that it should be finished well before any wedding, not squeezed into its last weeks. If you have a date in mind, now is the right time to start."}
+              {"If you are planning to marry, we strongly recommend commencing the process well in advance of your wedding. Allowing sufficient time for drafting, negotiation and independent legal advice is important to reducing the risk of a future challenge to the agreement."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"A first conversation, full disclosure, a draft, review by your partner's lawyer, then advice and signing, with your wills updated alongside. Start months before a wedding."}
+                {"We guide you through each stage of preparing a Binding Financial Agreement, from your initial consultation and financial disclosure to drafting, negotiation, independent legal advice and signing. If you are planning to marry, we recommend commencing the process well in advance of your wedding."}
               </p>
             </div>
-            <ReviewNote>{"CHECK · Ben, with Tash: \"suggest that they look for an experienced family lawyer\" wording (the firm cannot refer in a way that compromises independence); whether the firm holds originals in safe custody."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── If it is ever challenged ── */}
           <section id="court" data-screen-label="If it is ever challenged" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Where would a challenge be heard in NSW?"}
+              {"Where would a prenup be challenged in NSW?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Very few agreements ever reach a court. If one is challenged in NSW, the case goes to the Federal Circuit and Family Court of Australia, which hears family law matters in Sydney at the Lionel Bowen Commonwealth Law Courts Building at 97 to 99 Goulburn Street, and at the Garfield Barwick Commonwealth Law Courts Building in Parramatta. An agreement made carefully, with full disclosure and plenty of time, is the best way never to go there. A family provision claim against an estate is different: it is heard by the Supreme Court of NSW."}
+              {"If a dispute arises about whether a Binding Financial Agreement is binding or whether it should be set aside, proceedings can be brought in the Federal Circuit and Family Court of Australia."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Careful drafting, comprehensive financial disclosure, independent legal advice and sufficient time for each party to consider the agreement are important steps in reducing the risk of a future challenge."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, we assist clients with both the preparation of Binding Financial Agreements and disputes concerning their validity and enforceability."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Challenges are heard by the federal family court in Sydney or Parramatta. Estate claims go to the NSW Supreme Court."}
+                {"Disputes concerning the validity or enforceability of a Binding Financial Agreement can be determined by the Federal Circuit and Family Court of Australia. Careful drafting, comprehensive financial disclosure and independent legal advice can help minimise the risk of a future challenge."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: registry wording, against the court's location pages (Lionel Bowen Building, 97 to 99 Goulburn Street; Garfield Barwick Commonwealth Law Courts Building, 1 to 3 George Street, Parramatta). Match the Sydney hub's wording if it names them."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec."}</ReviewNote>
           </section>
         </div>
       </div>
@@ -854,7 +1062,13 @@ export function Content() {
               {"Principal"}
             </div>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
-              {"Tash has practised for nearly 17 years. Before focusing on family law, her work covered property, commercial matters, wills and estates, which shapes how she approaches an agreement: as one part of a family's wider planning. Her family law work ranges from straightforward property matters to complex, high net-worth financial disputes involving family companies, trust structures and superannuation. She holds a Master of Applied Law in Family Law, is a Nationally Accredited Mediator, and is recognised in Doyle's Guide 2026 as a leading family lawyer for high net-worth and complex financial matters. The firm has been recognised by Doyle's Guide every year since 2023."}
+              {"With over 16 years of legal experience, Tash brings a broad commercial and legal perspective to her family law practice. Prior to focusing exclusively on family law, she practised in property law, commercial law, and wills and estates, giving her a comprehensive understanding of the broader financial, commercial and estate planning considerations that often underpin Binding Financial Agreements."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
+              {"Tash advises clients across all aspects of family law, from straightforward property settlements to complex, high-net-worth financial matters involving business interests, corporate entities, family trusts and superannuation. Her approach to preparing and negotiating Binding Financial Agreements extends beyond the immediate legal considerations, taking into account her clients' long-term financial interests, asset protection objectives and individual circumstances."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
+              {"Tash holds a Master of Applied Law in Family Law and is a Nationally Accredited Mediator. Both Tash and Nolan Family Law & Mediation have received consistent recognition each year in Doyle's Guide since 2023."}
             </p>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0" }}>
               <a href={url("profile:tash-nolan")} style={{ fontWeight: "600" }}>
@@ -867,7 +1081,7 @@ export function Content() {
             </p>
           </div>
         </div>
-        <ReviewNote>{"CHECK · Ben, Chad: all claims are taken from Tash's live profile (23 Nov). Her title is Principal (Ben, 23 Nov). Two things to settle at review: \"nearly 17 years\" (update if the profile changes); the \"before focusing on family law\" wording, which reads her profile's list of past work as a sequence. Also whether Jessica Swain or another Sydney lawyer appears here beside Tash."}</ReviewNote>
+        <ReviewNote>{"CHANGED · Copy from Tash's email of 11 Dec 2026 (\"Website feedback - Prenups & BFAs page\"), applied 13 Dec. Profile text is Tash's own. Her title stays Principal."}</ReviewNote>
       </div>
     </section>
 
