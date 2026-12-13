@@ -41,7 +41,6 @@ export const melbourne: CityHubConfig = {
   offers: [
     { name: 'Child custody and parenting arrangements', to: 'melbourneChildCustody' },
     { name: 'Property settlement', to: 'melbourneProperty' },
-    { name: 'Family law mediation', to: 'melbourneMediation' },
     { name: 'Prenuptial and binding financial agreements', to: 'melbournePrenups' },
     { name: 'Separation and divorce', to: 'melbourneHub', hash: 'divorce' },
     // The article is planned (D-28): listed once its page exists.
@@ -93,7 +92,7 @@ export const melbourne: CityHubConfig = {
   routingCards: [
     { title: 'Making arrangements for my children', text: "Considered advice on parenting arrangements that support your children's wellbeing and future.", to: 'melbourneChildCustody' },
     { title: 'Resolving my financial matters', text: 'Understand your financial entitlements and options for property settlement and superannuation division.', to: 'melbourneProperty' },
-    { title: 'Reaching an agreement without going to Court', text: 'Explore how negotiation and family law mediation can help you achieve a practical resolution.', to: 'melbourneMediation' },
+    { title: 'Reaching an agreement without going to Court', text: 'Explore how negotiation and family law mediation can help you achieve a practical resolution.', to: '#mediation' },
     { title: 'Navigating separation and divorce', text: 'Clear guidance on the separation and divorce process, your legal rights and the steps ahead.', to: '#separation' },
     { title: 'Protecting my financial interests', text: 'Tailored Binding Financial Agreements to help protect your assets and plan for your future.', to: 'melbournePrenups' },
     { title: "I'm not sure where to start", text: 'Speak confidentially with our Melbourne family lawyers about your circumstances and the options available to you.', to: '#book' },
@@ -205,7 +204,6 @@ export const melbourne: CityHubConfig = {
         'We recognise that mediation may not be appropriate in every situation, particularly where there are concerns about family violence, safety or an imbalance of power between the parties. We can help you determine the most appropriate approach for your circumstances.',
         'For parenting matters, there is generally a requirement to attempt family dispute resolution with an accredited Family Dispute Resolution Practitioner before applying to the Court for parenting orders, unless an exception applies.',
         'At Nolan Family Law & Mediation, our focus is on helping you achieve practical and lasting resolutions through agreement wherever possible, while providing strong representation when Court proceedings are necessary.',
-        <L to="melbourneMediation">Learn more about family law mediation in Melbourne</L>,
       ],
       inShort: 'Our Melbourne family lawyers can assist you in preparing for and navigating mediation, providing strategic legal advice and representation to help you resolve parenting and financial matters without contested Court proceedings wherever possible.',
     },

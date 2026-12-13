@@ -12,7 +12,7 @@ export interface NavItem { label: string; to: RouteKey }
  * Melbourne page; pages with no city get the Sydney links. Plain server-rendered links:
  * no location detection, no cookies, no redirects.
  */
-interface CityNavItem { label: string; sydney: RouteKey; melbourne: RouteKey }
+interface CityNavItem { label: string; sydney: RouteKey; melbourne: RouteKey | null }
 
 const cityNav: CityNavItem[] = [
   { label: 'Parenting & Children', sydney: 'sydneyChildCustody', melbourne: 'melbourneChildCustody' },
@@ -20,19 +20,23 @@ const cityNav: CityNavItem[] = [
   { label: 'Separation & Divorce', sydney: 'sydneyHub', melbourne: 'melbourneHub' },
   { label: 'Financial Agreements', sydney: 'sydneyPrenups', melbourne: 'melbournePrenups' },
   { label: 'Our People', sydney: 'team', melbourne: 'team' },
-  { label: 'Mediation', sydney: 'sydneyMediation', melbourne: 'melbourneMediation' },
+  // Mediation is Sydney only for now: no mediator in Melbourne (Tash, 13 Dec 2026), so Melbourne pages leave it out.
+  { label: 'Mediation', sydney: 'sydneyMediation', melbourne: null },
 ];
 
 /** The header and mobile menu links for a page in this city. */
 export function mainNavFor(city: City): NavItem[] {
-  return cityNav.map((i) => ({ label: i.label, to: city === 'melbourne' ? i.melbourne : i.sydney }));
+  return cityNav.flatMap((i) => {
+    const to = city === 'melbourne' ? i.melbourne : i.sydney;
+    return to ? [{ label: i.label, to }] : [];
+  });
 }
 
 /** Kept for anything that wants the city-less list (it is the Sydney one). */
 export const mainNav: NavItem[] = mainNavFor(null);
 
 /** Pages that exist in both cities. The city switch links each to the other (D-49). */
-const TWINS: Array<[RouteKey, RouteKey]> = cityNav.filter((i) => i.sydney !== i.melbourne).map((i) => [i.sydney, i.melbourne]);
+const TWINS: Array<[RouteKey, RouteKey]> = cityNav.flatMap((i) => (i.melbourne && i.sydney !== i.melbourne ? [[i.sydney, i.melbourne] as [RouteKey, RouteKey]] : []));
 
 /**
  * Where the city switch on a page points: the same service in the other city, or that

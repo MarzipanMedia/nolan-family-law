@@ -4,11 +4,123 @@
  * change wording only with Ben's sign-off. URLs come from the routes file and office details
  * from the office config, never from this file.
  */
+import type { ReactNode } from 'react';
 import { url } from '@/config/routes';
 import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
 import { ReviewNote } from '@/components/ReviewNote';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { faqItems } from './faq';
+
+// Shared styles for the guide sections, so Tash's 13 Dec copy (lists, sub-headings) matches the
+// page's existing paragraphs, sub-headings and "In short" boxes exactly (as on the Melbourne page).
+const pStyle = { fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" } as const;
+const P = ({ children, last, gap }: { children: ReactNode; last?: boolean; gap?: boolean }) => (
+  <p data-reveal="true" style={last ? { ...pStyle, margin: "0" } : gap ? { ...pStyle, margin: "0 0 28px" } : pStyle}>{children}</p>
+);
+const H3 = ({ children }: { children: ReactNode }) => (
+  <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>{children}</h3>
+);
+const B = ({ children }: { children: ReactNode }) => <span style={{ fontWeight: "600", color: "#1A2E40" }}>{children}</span>;
+function List({ items }: { items: ReactNode[] }) {
+  return (
+    <ul data-reveal="true" style={{ ...pStyle, paddingLeft: "1.3em" }}>
+      {items.map((item, i) => <li key={i} style={{ margin: "0 0 8px" }}>{item}</li>)}
+    </ul>
+  );
+}
+function InShort({ children }: { children: ReactNode }) {
+  return (
+    <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
+      <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
+        {"In short"}
+      </div>
+      <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+        {children}
+      </p>
+    </div>
+  );
+}
+const h2Style = { fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" } as const;
+const cardP = { fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 12px", maxWidth: "60ch" } as const;
+const cardList = { fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 12px", paddingLeft: "1.2em", maxWidth: "60ch" } as const;
+const CHANGED = "CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Property settlement lawyers in Sydney\"), applied 13 Dec.";
+
+// Tash (13 Dec): "break up the detail ... and include a table like the below that can be expanded upon".
+// Four cards from her screenshot; each opens to show her full copy for that stage.
+const considerations: Array<{ n: string; title: string; text: string; stage: string; body: ReactNode }> = [
+  {
+    n: "01", title: "Assets and liabilities", text: "Identifying and valuing property, superannuation, business interests and liabilities.",
+    stage: "Identifying and valuing assets and liabilities",
+    body: (
+      <>
+        <p style={cardP}>{"The first consideration is establishing a comprehensive understanding of your financial position."}</p>
+        <p style={cardP}>{"This involves identifying and valuing the parties' assets, liabilities and superannuation interests, including property held individually or jointly."}</p>
+        <p style={{ ...cardP, margin: "0" }}>{"Where more complex financial arrangements are involved, expert valuations may be required for businesses, professional practices, company interests, family trusts and self-managed superannuation funds."}</p>
+      </>
+    ),
+  },
+  {
+    n: "02", title: "Contributions", text: "Recognising financial and non-financial contributions before, during and after the relationship.",
+    stage: "Assessing financial and non-financial contributions",
+    body: (
+      <>
+        <p style={cardP}>{"The Court considers the contributions made by each person before, during and after the relationship."}</p>
+        <p style={cardP}>{"These may include:"}</p>
+        <ul style={cardList}>
+          <li>{"Assets and financial resources brought into the relationship."}</li>
+          <li>{"Income, savings and other financial contributions."}</li>
+          <li>{"Inheritances and financial gifts."}</li>
+          <li>{"Contributions towards acquiring, maintaining or improving property."}</li>
+          <li>{"Contributions as a homemaker or parent."}</li>
+          <li>{"Contributions towards the other person's career or business."}</li>
+        </ul>
+        <p style={cardP}>{"Financial and non-financial contributions are both recognised under Australian family law."}</p>
+        <p style={{ ...cardP, margin: "0" }}>{"The June 2025 reforms also expressly recognise the effect of family violence on a person's ability to contribute."}</p>
+      </>
+    ),
+  },
+  {
+    n: "03", title: "Current and future circumstances", text: "Considering financial resources, earning capacity, health, parenting responsibilities and other relevant circumstances.",
+    stage: "Considering current and future circumstances",
+    body: (
+      <>
+        <p style={cardP}>{"The Court considers each person's current and future circumstances, including:"}</p>
+        <ul style={cardList}>
+          <li>{"Age and health."}</li>
+          <li>{"Income, earning capacity and financial resources."}</li>
+          <li>{"Responsibilities for the care of children, including their housing needs."}</li>
+          <li>{"Existing financial commitments and liabilities."}</li>
+          <li>{"The economic impact of family violence."}</li>
+          <li>{"Any intentional or reckless material wastage of property or financial resources."}</li>
+        </ul>
+        <p style={{ ...cardP, margin: "0" }}>{"These considerations help determine whether an adjustment is appropriate to reflect the parties' respective circumstances."}</p>
+      </>
+    ),
+  },
+  {
+    n: "04", title: "A just and equitable outcome", text: "Considering whether the overall financial outcome is fair and appropriate in your individual circumstances.",
+    stage: "Achieving a just and equitable outcome",
+    body: (
+      <>
+        <p style={cardP}>{"The Court must be satisfied that making a property settlement order is just and equitable in all the circumstances."}</p>
+        <p style={cardP}>{"This requires consideration of the overall financial outcome, rather than simply applying a mathematical formula or predetermined percentage division."}</p>
+        <p style={{ ...cardP, margin: "0" }}>{"The same requirement applies when the Court considers an application for property settlement consent orders."}</p>
+      </>
+    ),
+  },
+];
+
+const bfaRows: Array<[string, string, string]> = [
+  ["Court involvement", "Court approval is required. Attendance is generally unnecessary.", "Court approval is not required."],
+  ["Independent legal advice", "Strongly recommended but not compulsory.", "Independent legal advice is required for each party, subject to limited statutory exceptions."],
+  ["Privacy", "Filed with the Court but not ordinarily accessible to the general public.", "Generally remains private and is not ordinarily filed with the Court."],
+  ["Timeframe", "Depends on the time required to reach agreement and obtain Court approval.", "Depends on the complexity of the agreement, negotiations and independent legal advice."],
+  ["Assessment of fairness", "The Court must be satisfied that the property settlement is just and equitable.", "There is no requirement for the Court to assess whether the agreement is just and equitable."],
+  ["When it takes effect", "When the Court makes the orders, subject to their terms.", "When the applicable legal requirements and any relevant conditions are satisfied."],
+  ["Can it be challenged?", "May be set aside or varied in limited circumstances prescribed by law.", "May be challenged or set aside on specified legal grounds."],
+  ["When it may be appropriate", "Where parties seek Court-approved, legally enforceable financial arrangements.", "Where parties seek greater flexibility in structuring their financial arrangements or prefer a private agreement."],
+];
 
 export function Content() {
   return (
@@ -25,14 +137,25 @@ export function Content() {
             {"Property settlement lawyers in Sydney"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0 0 20px", textWrap: "pretty" }}>
-            {"Separation means dividing what you built together, and most people have no clear idea where they stand."}
+            {"Separation can bring considerable uncertainty about your financial future. You may be concerned about retaining the family home, protecting your business interests, preserving an inheritance or understanding how your assets, liabilities and superannuation will be divided."}
           </p>
           <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0 0 38px", maxWidth: "56ch" }}>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"Left to drift, it gets harder rather than easier. Time limits run down, values move, and property you acquire in the meantime, including an inheritance or a redundancy payment, can still be drawn into the pool."}
+              {"At Nolan Family Law & Mediation, we understand that every relationship and financial situation is different. We take the time to understand your circumstances, identify your priorities and develop a considered legal strategy tailored to your financial objectives."}
             </p>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"We act for people across Sydney dividing homes, superannuation, businesses and debts, and we formalise it properly so it is actually final. Our Principal, Tash Nolan, is recognised in Doyle's Guide 2026 for high net-worth and complex financial matters."}
+              {"Our Sydney family lawyers have extensive experience across all aspects of property settlement, from straightforward financial arrangements to complex, high-net-worth matters involving businesses, corporate structures, family trusts, professional practices, investment portfolios and intergenerational wealth."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Our focus is on achieving practical and lasting financial resolutions through negotiation, mediation and collaborative family law wherever appropriate, while providing strong and strategic representation when Court proceedings are necessary."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Led by Principal Tash Nolan, who has been consistently recognised in Doyle's Guide since 2023, including recognition for High-Value & Complex Property Matters in 2026, our Sydney practice combines sophisticated legal expertise with the personalised service and accessibility of a boutique family law firm."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Based at "}
+              {offices.sydney.streetShort}
+              {" in the Sydney CBD, we are committed to helping you navigate your property settlement with clarity, confidence and a focus on your long-term financial security."}
             </p>
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
@@ -53,29 +176,31 @@ export function Content() {
           <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 100px), 1fr))", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden" }}>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Time limits apply"}
+                {"Complex financial expertise"}
               </div>
               <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"12 months, or 2 years de facto"}
+                {"Businesses, trusts and high-net-worth property settlements"}
               </div>
             </div>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Two ways to finalise"}
+                {"Recognised by our peers"}
               </div>
               <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"Consent orders or a BFA"}
+                {"Individual and firm recognition in Doyle's Guide"}
               </div>
             </div>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
+                {"Sydney CBD"}
+              </div>
+              <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
                 {offices.sydney.streetShort}
-              </div>
-              <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#4A5A66" }}>
-                {"Sydney CBD, or by video"}
+                {" or video consultations"}
               </div>
             </div>
           </div>
+          <ReviewNote>{CHANGED + " Banner under the photo replaced with Tash's three tiles (was: time limits, two ways to finalise, Bligh Street). The hero copy is hers and now states the Doyle's recognition in her words."}</ReviewNote>
         </div>
       </div>
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px 72px" }}>
@@ -105,11 +230,11 @@ export function Content() {
             <a href={url("profile:tash-nolan")} style={{ color: "#1A2E40", fontWeight: "600" }}>
               {"Tash Nolan"}
             </a>
-            {", Principal · Updated November 2026"}
+            {", Principal · Updated December 2026"}
           </span>
         </nav>
         <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(26px, 3.2vw, 36px)", lineHeight: "1.2", color: "#1A2E40", margin: "0 0 40px", maxWidth: "30ch", textWrap: "pretty" }}>
-          {"Property settlement after separation in NSW, and how to divide things fairly."}
+          {"Strategic legal advice to protect your financial interests and plan for your future."}
         </h2>
         <aside aria-labelledby="quick-answer" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px 56px", padding: "40px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
           <div>
@@ -120,12 +245,37 @@ export function Content() {
               {"What is a property settlement in NSW?"}
             </h3>
           </div>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"A property settlement is how separating couples divide their property, superannuation and debts. It applies to married and de facto couples in NSW, and it is separate from divorce. Married couples generally have 12 months from when a divorce order takes effect to apply to the court, and de facto couples 2 years from separation. Most settlements are made final by consent orders, which the Federal Circuit and Family Court of Australia approves without a hearing, or by a binding financial agreement, which stays private but requires each person to have their own lawyer. Nolan Family Law & Mediation advises on property settlements from "}
-            {offices.sydney.streetShort}
-            {", Sydney."}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "62ch" }}>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A property settlement addresses the division of assets, liabilities, superannuation and financial interests following the breakdown of a marriage or de facto relationship."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Property settlement is separate from divorce, and you do not need to wait until you are divorced to resolve your financial matters."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Different time limits apply depending on whether you were married or in a de facto relationship. Married couples generally have 12 months from the date their divorce becomes final to commence Court proceedings for property settlement, while de facto couples generally have two years from separation."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Financial arrangements can be formalised in two principal ways:"}
+            </p>
+            <ul style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", paddingLeft: "1.3em" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                <B>{"Consent orders:"}</B>
+                {" Agreed financial arrangements approved by the Federal Circuit and Family Court of Australia, generally without the need to attend Court."}
+              </li>
+              <li>
+                <B>{"Binding Financial Agreements:"}</B>
+                {" Private agreements that do not require Court approval but must satisfy specific legal requirements, including independent legal advice for each party."}
+              </li>
+            </ul>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Our Sydney family lawyers, based at "}
+              {offices.sydney.streetShort}
+              {" in the Sydney CBD, provide strategic and personalised advice across all aspects of property settlement, from straightforward financial arrangements to complex, high-net-worth matters involving businesses, companies, family trusts and significant investment portfolios."}
+            </p>
+          </div>
         </aside>
+        <ReviewNote>{CHANGED + " Quick answer body is Tash's; the question heading and its id are unchanged. Sub-heading above is Tash's new line (was \"Property settlement after separation in NSW, and how to divide things fairly.\", question for Ben)."}</ReviewNote>
       </div>
     </section>
 
@@ -166,69 +316,37 @@ export function Content() {
             {"How can we help you?"}
           </div>
           <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 20px", maxWidth: "24ch", textWrap: "pretty" }}>
-            {"People arrive at this point from different places. Start with yours."}
+            {"Whatever brought you here, start with what matters most."}
           </h2>
           <p style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0", textWrap: "pretty" }}>
-            {"Choose whichever is closest to your situation. Each one takes you to the part of this page that matters most right now."}
+            {"Every financial situation is different. Our Sydney family lawyers can help you understand your entitlements, protect your financial interests and plan for your future."}
           </p>
         </div>
-        <div data-route-cards="4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
-          <a href="#divide" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I do not know what I am entitled to"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"How the court works out what is fair"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <a href="#how" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"We mostly agree already"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Making it final by consent orders or a BFA"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <a href="#process" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"We cannot agree on anything"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"How we move a stuck matter forward"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <a href="#advice" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"Our finances are complicated"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Businesses, trusts, self managed super and overseas assets"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
-              {"→"}
-            </span>
-          </a>
+        <div data-route-cards="6" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
+          {([
+            ["#divide", "I'm unsure about my financial entitlements", "Understand how assets, liabilities, contributions and future circumstances are considered in a property settlement."],
+            ["#how", "We've reached an agreement and want to formalise it", "Achieve greater financial certainty through consent orders or a Binding Financial Agreement."],
+            ["#process", "We're having difficulty reaching an agreement", "Explore your options for negotiation, mediation, collaborative family law and Court representation."],
+            ["#advice", "My financial affairs are complex", "Strategic legal advice on businesses, companies, family trusts, self-managed superannuation funds and international assets."],
+            ["#home", "I'm unsure what will happen to the family home", "Explore your options for retaining, selling or transferring ownership of the family home."],
+            ["#included", "I want to protect my assets and financial interests", "Considered advice on inheritances, family gifts, established assets and intergenerational wealth."],
+          ] as const).map(([href, title, text]) => (
+            <a key={href} href={href} data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40", textDecoration: "none" }}>
+              <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
+                {title}
+              </span>
+              {" "}
+              <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
+                {text}
+              </span>
+              {" "}
+              <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "#3A6D8C" }}>
+                {"→"}
+              </span>
+            </a>
+          ))}
         </div>
+        <ReviewNote>{CHANGED + " Six cards from Tash's screenshot (was four). Each goes to the matching section: entitlements to #divide, formalising to #how, difficulty agreeing to #process, complex affairs to #advice, the home to #home, protecting assets to #included."}</ReviewNote>
       </div>
     </section>
 
@@ -366,44 +484,45 @@ export function Content() {
 
           {/* ── What it is ── */}
           <section id="what" data-screen-label="What it is" data-toc-section="true" style={{ padding: "72px 0" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
+            <h2 data-reveal="true" style={h2Style}>
               {"What is a property settlement, and how is it different from divorce?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A property settlement is how you divide what you own and what you owe after a relationship ends. It covers the home, savings, superannuation, businesses, vehicles and debts, and it applies to married couples and to de facto couples, including same sex couples."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Divorce and property settlement are two different things. A divorce ends a marriage and says nothing about money. A property settlement deals with the money and says nothing about your marital status. You do not need to be divorced to sort out your finances, and plenty of people deal with the property first."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"You can also be divorced with your finances still unresolved. That is the position worth avoiding, because a divorce starts a 12 month clock running on your right to apply to the court. If you are at the start of all this, our pages on "}
+            <P>{"A property settlement addresses the division of assets, liabilities, superannuation and financial interests following the breakdown of a marriage or de facto relationship."}</P>
+            <P>{"Depending on your circumstances, this may include the family home, investment properties, savings, business interests, companies, family trusts, inheritances and other financial resources."}</P>
+            <P>{"Divorce and property settlement are separate legal processes. A divorce formally ends your marriage but does not determine how your assets and liabilities will be divided."}</P>
+            <P>{"You do not need to wait until you are divorced to resolve your financial matters. In many circumstances, it may be preferable to negotiate and formalise your property settlement before applying for divorce."}</P>
+            <P>{"We recommend obtaining early legal advice to understand your financial entitlements, protect your interests and ensure that any applicable statutory time limits are considered."}</P>
+            <P>
+              {"For further information, explore our pages on "}
               <a href={url("sydneyHub")} style={{ fontWeight: "600" }}>
                 {"separation and divorce"}
               </a>
               {" and "}
               <a href={url("sydneyChildCustody")} style={{ fontWeight: "600" }}>
-                {"arrangements for children"}
-              </a>
-              {" cover the other two threads."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"Who can apply in NSW?"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If you were married, you can apply whatever the length of the marriage. If you were in a de facto relationship, you generally need to show that you lived together for at least two years, or that you have a child together, or that one of you made substantial contributions and it would be a serious injustice not to make orders, or that the relationship was registered. There is also a requirement connecting the relationship to NSW or another participating state. There is more on this below, under "}
-              <a href="#defacto" style={{ fontWeight: "600" }}>
-                {"de facto couples"}
+                {"parenting arrangements in Sydney"}
               </a>
               {"."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"A property settlement divides property, superannuation and debts after separation. It is separate from divorce, and you do not have to be divorced to do it. Married couples and eligible de facto couples in NSW can both apply."}
-              </p>
-            </div>
+            </P>
+            <H3>{"Who can apply for a property settlement in NSW?"}</H3>
+            <P>{"Property settlement is available to married couples and eligible de facto couples, including same-sex couples."}</P>
+            <P>{"There is no minimum duration of marriage required to seek a property settlement. For de facto couples, at least one of the following eligibility requirements must generally be satisfied:"}</P>
+            <List items={[
+              "Your relationship lasted for at least two years in total.",
+              "You have a child of the relationship.",
+              "You made substantial contributions and would otherwise suffer serious injustice if an order were not made.",
+              "Your relationship was registered under a prescribed State or Territory law.",
+            ]} />
+            <P>{"Additional geographical requirements apply to de facto couples."}</P>
+            <P>{"Our Sydney family lawyers can help you understand your eligibility, financial entitlements and obligations, and recommend a strategy tailored to your individual circumstances."}</P>
+            <P last>
+              {"For further information, read our section on "}
+              <a href="#defacto" style={{ fontWeight: "600" }}>
+                {"property settlements for de facto couples"}
+              </a>
+              {"."}
+            </P>
+            <InShort>{"Property settlement is separate from divorce and addresses the division of assets, liabilities and superannuation following separation. Married couples and eligible de facto couples can seek a property settlement."}</InShort>
+            <ReviewNote>{CHANGED + " H3 was \"Who can apply in NSW?\"; now Tash's fuller question."}</ReviewNote>
           </section>
 
           {/* ── What is in the pool ── */}
@@ -432,50 +551,39 @@ export function Content() {
                 </div>
               </div>
             </div>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"What about things you brought in?"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Property you owned before the relationship counts as an initial contribution. It does not automatically stay yours. How much weight it carries depends on how long you were together, whether it was used for the family, and what became of it. After a long marriage, what each of you brought in tends to matter much less than it would after a short relationship."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"What about an inheritance or a gift?"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"An inheritance or a substantial gift received during the relationship generally comes into the picture, and is usually treated as a contribution by the person who received it. An inheritance that arrives after you separate can still be taken into account if it comes before your settlement is finalised, either as part of the pool or as a resource weighed alongside it. We have written more about this in "}
+            <H3>{"What happens to assets acquired before the relationship?"}</H3>
+            <P>{"Assets you owned before commencing your relationship are generally recognised as initial financial contributions. However, they are not automatically excluded from a property settlement."}</P>
+            <P>{"The significance attributed to these contributions will depend on your individual circumstances, including the duration of the relationship, the nature and value of the assets, how they were used during the relationship and the subsequent contributions made by each party."}</P>
+            <P>{"This can be particularly relevant where one person entered the relationship with established wealth, investment properties, business interests or significant superannuation entitlements."}</P>
+            <H3>{"How are inheritances and gifts treated?"}</H3>
+            <P>{"Inheritances and significant financial gifts received before, during or after a relationship may be relevant to a property settlement."}</P>
+            <P>{"An inheritance or gift may be recognised as a contribution made on behalf of the person who received it. However, its treatment will depend on factors including the timing, value and intended recipient of the inheritance or gift, how it was used and the parties' broader financial circumstances."}</P>
+            <P>{"An inheritance received after separation but before your property settlement is finalised may also be taken into account."}</P>
+            <P>{"Our Sydney family lawyers can provide strategic advice on the treatment of inheritances, family gifts and intergenerational wealth within your property settlement."}</P>
+            <P>
               <a href={url("article:inheritances-in-family-law")} style={{ fontWeight: "600" }}>
-                {"inheritances in family law"}
+                {"Learn more about inheritances in family law"}
               </a>
-              {"."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"And anything that arrives after separation"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A bonus, a redundancy payment, a lottery win, a property bought with someone new. Until your settlement is formalised, these can still be brought into account. This is the single strongest practical reason not to leave things half done."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"There is also a newer point worth knowing. Since the Family Law Act was amended in 2025, the court expressly takes into account material wastage, meaning property or financial resources that one person has run down deliberately or recklessly. Significant gambling losses are the obvious example, though whether something is material depends on the size of the pool."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Dividing property can also carry tax and duty consequences that are easy to miss. Our articles on "}
-              <a href={url("article:taxation-issues-arising-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>
-                {"tax issues in property settlements"}
-              </a>
-              {" and "}
-              <a href={url("article:stamp-duty-exemptions-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>
-                {"stamp duty exemptions"}
-              </a>
-              {" explain where these usually arise."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"The pool includes everything each of you owns and owes, in either name: property, accounts, superannuation, businesses, vehicles and debts. Property brought into the relationship, inheritances and gifts all come into the picture as contributions rather than staying separate. Anything acquired after separation can still count until the settlement is final."}
-              </p>
-            </div>
+            </P>
+            <H3>{"What happens to assets acquired after separation?"}</H3>
+            <P>{"Separation does not necessarily establish the date at which your assets and liabilities are assessed for property settlement purposes."}</P>
+            <P>{"Assets acquired after separation, including employment bonuses, redundancy payments, inheritances, investment returns and newly acquired property, may still be relevant when determining an appropriate property settlement."}</P>
+            <P>{"Similarly, financial and non-financial contributions made after separation may also be taken into account."}</P>
+            <P>{"Obtaining early legal advice and formally resolving your financial arrangements can provide greater certainty and protection against future claims."}</P>
+            <H3>{"What happens if assets have been wasted or dissipated?"}</H3>
+            <P>{"Changes to Australian family law that came into effect on 10 June 2025 expressly recognise the intentional or reckless material wastage of property or financial resources as a relevant consideration in determining property settlements."}</P>
+            <P>{"This may include significant gambling losses or other conduct that has materially depleted available assets or financial resources."}</P>
+            <P>{"Whether such conduct affects the outcome of a property settlement will depend on the nature of the expenditure, its financial significance and the individual circumstances of the matter."}</P>
+            <H3>{"Taxation and stamp duty considerations"}</H3>
+            <P>{"Property settlements may also have important taxation and stamp duty implications, particularly where they involve investment properties, businesses, corporate structures or family trusts."}</P>
+            <P>{"Our Sydney family lawyers can work alongside your accountants, financial advisers and other professional advisers to ensure these considerations are appropriately addressed when structuring your property settlement."}</P>
+            <P>{"For further information, explore our articles on:"}</P>
+            <List items={[
+              <a key="tax" href={url("article:taxation-issues-arising-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>{"Taxation issues arising in family law property settlements"}</a>,
+              <a key="duty" href={url("article:stamp-duty-exemptions-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>{"Stamp duty exemptions in family law property settlements"}</a>,
+            ]} />
+            <InShort>{"Assets acquired before, during or after a relationship, including inheritances and gifts, may be relevant to your property settlement. Their treatment will depend on your contributions, financial circumstances and the individual facts of your matter."}</InShort>
+            <ReviewNote>{CHANGED + " Tash's copy starts at the first sub-heading, so the H2 \"What goes into the asset pool?\", its opening line and the two lists of property and debts above are unchanged (question for Ben)."}</ReviewNote>
           </section>
 
           {/* ── Time limits ── */}
@@ -504,91 +612,69 @@ export function Content() {
                 </div>
               </div>
             </div>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If you apply within the time limit, you simply apply. After it, you need the court's permission first, and that is not readily given. You would need to show hardship and explain why you did not come sooner."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"You can be separated while still living in the same house, which often surprises people. What matters is whether you have stopped living as a couple: separate finances, separate sleeping arrangements, no longer doing things for one another as partners, and having told the people close to you. That date is what sets your clock running, so it is worth getting advice about it early rather than guessing."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0", textWrap: "pretty" }}>
-              {"Waiting rarely helps. Records are harder to obtain, memories of who paid for what fade, values move, and new relationships complicate things. Meanwhile an informal arrangement, however carefully you wrote it down between yourselves, is not binding on either of you."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Married couples have 12 months from the day a divorce order takes effect. De facto couples have 2 years from separation. After that you need the court's permission, which is hard to get. You can be separated while living under one roof, and that date is what starts the clock."}
-              </p>
-            </div>
+            <P>{"If the applicable time limit has expired, you will generally need the Court's permission to commence proceedings out of time. Permission is not automatically granted, and the Court will consider the relevant circumstances, including whether refusing permission would result in hardship."}</P>
+            <H3>{"Establishing your date of separation"}</H3>
+            <P>{"It is possible to separate while continuing to live in the same home. This is known as separation under one roof and may occur for financial reasons, parenting considerations or other practical circumstances."}</P>
+            <P>{"Establishing your date of separation is particularly important for de facto couples, as it determines when the two-year limitation period commences. For married couples, the date of separation is relevant to eligibility for divorce, while the limitation period for property settlement generally commences once the divorce becomes final."}</P>
+            <H3>{"Why it is important to formalise your property settlement"}</H3>
+            <P>{"Delays in resolving financial matters can introduce additional complexities, including changes in asset values, difficulties obtaining financial records, further asset acquisitions and changes in personal or financial circumstances."}</P>
+            <P>{"While you may have reached an informal agreement with your former partner, it may not provide sufficient legal protection against future financial claims."}</P>
+            <P>{"Our Sydney family lawyers can help you understand the applicable time limits, negotiate an appropriate property settlement and formalise your financial arrangements through consent orders or a Binding Financial Agreement."}</P>
+            <P last>{"Obtaining early legal advice can help protect your financial interests and provide greater certainty as you plan for your future."}</P>
+            <InShort>{"Married couples generally have 12 months from divorce becoming final, and de facto couples two years from separation, to commence financial proceedings. Late applications generally require Court permission."}</InShort>
+            <ReviewNote>{CHANGED + " Tash's copy starts after the two time-limit panels, so the H2, its opening line and the panels are unchanged."}</ReviewNote>
           </section>
 
           {/* ── Making it final ── */}
           <section id="how" data-screen-label="Making it final" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
+            <h2 data-reveal="true" style={h2Style}>
               {"How is a property settlement made final?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"There are three routes, and the difference between them matters more than most people expect. An agreement that has not been formalised one of these ways is not binding, no matter how fair it feels or how clearly you have written it down."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 16px", textWrap: "pretty" }}>
-              {"Consent orders, which most people use"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Consent orders are your agreement turned into court orders. You reach agreement, between yourselves, through your lawyers or at mediation. We draft the application and the terms, you both sign, and it is filed with the Federal Circuit and Family Court of Australia. A registrar considers whether the orders are just and equitable, and if so, approves them. Neither of you attends court."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Once made, the orders are enforceable and the division is final. Most people choose this route because it gives certainty without a hearing, and because a registrar looking it over is a safeguard rather than an obstacle. Allow a couple of months for the court's part of it, on top of the time it takes to agree."}
-            </p>
-            <ReviewNote>LEGAL REVIEW · Tash (D-69): "allow a couple of months" for the court's review of consent orders is an unverified timeframe (the comparison table says the same). Confirm, soften or remove.</ReviewNote>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"A binding financial agreement, which stays private"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A binding financial agreement is a contract between the two of you rather than a court order. It is never filed, so nothing about your finances goes near a court file. The trade off is that there is no independent check on fairness, and the formal requirements are strict. Each of you must have your own lawyer, and each lawyer must certify that advice was given. Get any of that wrong and the agreement can be set aside later, as can an agreement obtained by pressure, fraud or incomplete disclosure."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The same kind of agreement can be made before a marriage or during one, which is what people usually mean by a prenup. Our "}
+            <P>{"Reaching an agreement about your financial arrangements is an important step following separation. However, an informal agreement may not provide the legal protection or financial certainty you require."}</P>
+            <P>{"Where agreement is reached, a property settlement can be formalised through consent orders or a Binding Financial Agreement. Where agreement cannot be reached, the Court can determine how your property is divided."}</P>
+            <H3>{"Consent orders"}</H3>
+            <P>{"Consent orders are agreed financial arrangements that are approved by the Federal Circuit and Family Court of Australia."}</P>
+            <P>{"Once an agreement has been reached, whether through direct negotiations, negotiations between lawyers, mediation or collaborative family law, we prepare the application and proposed orders setting out the agreed division of your assets, liabilities and superannuation."}</P>
+            <P>{"The Court must be satisfied that the proposed property settlement is just and equitable before making the orders. In most circumstances, you will not need to attend Court."}</P>
+            <P>{"Once made, consent orders are legally binding and enforceable, providing greater financial certainty and protection against future property settlement claims."}</P>
+            <H3>{"Binding Financial Agreements"}</H3>
+            <P>{"A Binding Financial Agreement allows you to formalise your financial arrangements without seeking Court approval."}</P>
+            <P>{"Unlike consent orders, a Binding Financial Agreement does not require the Court to assess whether the proposed property settlement is just and equitable. However, the agreement must satisfy specific legal requirements, including each party obtaining independent legal advice before signing."}</P>
+            <P>{"Comprehensive financial disclosure, careful drafting and sufficient time for advice and negotiation are important considerations in reducing the risk of a future challenge."}</P>
+            <P>{"Binding Financial Agreements can provide flexibility when structuring financial settlements and may be particularly appropriate in certain circumstances involving complex financial arrangements, business interests or established wealth."}</P>
+            <P>{"Financial agreements can also be entered into before or during a marriage or de facto relationship to establish how financial matters will be dealt with in the event of separation."}</P>
+            <P>
               <a href={url("sydneyPrenups")} style={{ fontWeight: "600" }}>
-                {"prenuptial agreements and BFAs"}
+                {"Learn more about prenuptial agreements and Binding Financial Agreements in Sydney"}
               </a>
-              {" page covers those."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"Court orders, when you genuinely cannot agree"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"If agreement is out of reach, either of you can apply for property orders and a judge will decide. It is slower, more expensive and more stressful than the alternatives, and the outcome is no longer in your hands. It is sometimes necessary, where one person will not engage, where disclosure is being withheld, or where assets are being moved."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"We work towards agreement first, and the court expects the same. Before a property application, you are generally expected to have made a genuine attempt to resolve things, which is one reason "}
+            </P>
+            <H3>{"Court-determined property settlements"}</H3>
+            <P>{"Where agreement cannot be reached, an application may be made to the Federal Circuit and Family Court of Australia to determine an appropriate property settlement."}</P>
+            <P>{"Court intervention may also be necessary where there are concerns about inadequate financial disclosure, the preservation of assets, significant financial disputes or circumstances requiring urgent legal protection."}</P>
+            <P>{"Before commencing property settlement proceedings, parties are generally required to make genuine efforts to resolve their financial disputes, unless an exception applies."}</P>
+            <P>{"Our Sydney family lawyers provide strategic advice and representation throughout negotiations, mediation, collaborative family law and Court proceedings."}</P>
+            <P>{"Opportunities to reach agreement continue throughout the Court process. While our focus remains on achieving practical and lasting resolutions through agreement wherever possible, we provide strong and experienced representation when Court intervention is necessary to protect your financial interests."}</P>
+            <P last>
               <a href={url("sydneyMediation")} style={{ fontWeight: "600" }}>
-                {"family law mediation"}
+                {"Learn more about family law mediation in Sydney"}
               </a>
-              {" is often the step that unlocks a settlement."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"A property settlement becomes binding in one of three ways: consent orders, which the court approves without a hearing and which most people use; a binding financial agreement, which stays private but requires each person to have their own lawyer; or court orders, if you cannot agree. An informal agreement is not binding on either of you."}
-              </p>
-            </div>
+            </P>
+            <InShort>{"Agreed property settlements can be formalised through consent orders or a Binding Financial Agreement. Where agreement cannot be reached, the Court can determine an appropriate property settlement. Formalising your financial arrangements provides greater certainty and protection against future claims."}</InShort>
+            <ReviewNote>{CHANGED + " The old \"allow a couple of months\" line, and its legal review note, went with the old copy."}</ReviewNote>
           </section>
 
           {/* ── Consent orders or a BFA ── */}
           <section id="consent-vs-bfa" data-screen-label="Consent orders or a BFA" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Consent orders or a binding financial agreement?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"Consent orders or a Binding Financial Agreement?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"This is the choice most people face once they have agreed in principle. Set side by side, the difference is mainly about privacy, oversight and how easily the arrangement could be unpicked later."}
-            </p>
+            <P>{"Once you have reached agreement on your property settlement, choosing the most appropriate way to formalise your financial arrangements is an important next step."}</P>
+            <P>{"Both consent orders and Binding Financial Agreements can provide financial certainty and legal protection, although they differ in their legal requirements, Court involvement, privacy and flexibility."}</P>
+            <P gap>{"The following comparison outlines the key differences to help you understand which approach may be most appropriate for your individual circumstances."}</P>
             <div data-reveal="true" style={{ overflowX: "auto", marginBottom: "28px", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
-              <table style={{ width: "100%", minWidth: "560px", borderCollapse: "collapse", fontSize: "16px", background: "#FEFDFB" }}>
+              <table style={{ width: "100%", minWidth: "640px", borderCollapse: "collapse", fontSize: "16px", background: "#FEFDFB" }}>
                 <caption style={{ captionSide: "top", textAlign: "left", padding: "18px 22px 0", fontSize: "14px", color: "#4A5A66" }}>
-                  {"Consent orders compared with a binding financial agreement"}
+                  {"Consent orders and Binding Financial Agreements: understanding your options"}
                 </caption>
                 <thead>
                   <tr>
@@ -597,492 +683,376 @@ export function Content() {
                       {"Consent orders"}
                     </th>
                     <th scope="col" style={{ textAlign: "left", padding: "16px 22px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", textTransform: "uppercase", color: "#3A6D8C", borderBottom: "1px solid #E8E4DC" }}>
-                      {"Binding financial agreement"}
+                      {"Binding Financial Agreement"}
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"The court's role"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Approved by a registrar, with no hearing"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"None at all"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Legal advice"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Strongly advisable, not compulsory"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Compulsory, and each of you needs your own lawyer"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Privacy"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Filed with the court"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Entirely private"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"How long it takes"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"A couple of months for the court's review"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Effective as soon as it is properly signed"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Fairness check"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Yes, the registrar considers whether the orders are just and equitable"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"No, you each accept the terms on your own advice"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Risk of challenge"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Low, on limited grounds"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Higher, including for technical defects"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", verticalAlign: "top" }}>
-                      {"Tends to suit"}
-                    </th>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"Most separating couples"}
-                    </td>
-                    <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"People for whom privacy is the priority, and some complex structures"}
-                    </td>
-                  </tr>
+                  {bfaRows.map(([label, consent, bfa], i) => {
+                    const line = i < bfaRows.length - 1 ? { borderBottom: "1px solid #E8E4DC" } : {};
+                    return (
+                      <tr key={label}>
+                        <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", verticalAlign: "top", ...line }}>
+                          {label}
+                        </th>
+                        <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top", ...line }}>
+                          {consent}
+                        </td>
+                        <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top", ...line }}>
+                          {bfa}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"In practice, most people in Sydney finalise by consent orders. The oversight and the difficulty of unpicking them afterwards are usually what people want once they understand the choice. A binding financial agreement comes into its own where privacy genuinely matters, or where the arrangement needs to do something a court order cannot."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0", textWrap: "pretty" }}>
-              {"Which one suits you depends on your circumstances, and it is one of the first things we will talk through. If you are looking for parenting consent orders rather than property, that is covered on our "}
+            <P>{"Both consent orders and Binding Financial Agreements can provide financial certainty and legal protection following separation. Each has distinct advantages and legal requirements, and the most appropriate option will depend on your individual circumstances, the nature and complexity of your financial arrangements and your long-term objectives."}</P>
+            <P>{"Our Sydney family lawyers have extensive experience in preparing both consent orders and Binding Financial Agreements. We will explain the advantages and limitations of each approach and provide a considered recommendation tailored to your financial interests."}</P>
+            <P last>
+              {"If you are seeking to formalise arrangements concerning your children, our page on "}
               <a href={url("sydneyChildCustody")} style={{ fontWeight: "600" }}>
-                {"child custody and parenting arrangements"}
+                {"parenting arrangements in Sydney"}
               </a>
-              {" page."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Consent orders are approved by the court, carry a fairness check and are hard to challenge. A binding financial agreement is private and needs no approval, but each person must have their own lawyer and it is easier to attack if the formalities are not right. Most separating couples use consent orders."}
-              </p>
-            </div>
+              {" explains parenting consent orders in greater detail."}
+            </P>
+            <InShort>{"Consent orders require Court approval, while Binding Financial Agreements require independent legal advice and compliance with specific legal requirements. Both can provide financial certainty and protection against future claims."}</InShort>
+            <ReviewNote>{CHANGED + " Table rows from Tash's screenshot (8 rows, was 7); the em dash in her table title is a colon here (the build rejects em dashes). SEO · #consent-vs-bfa kept exactly (possible /consent-orders/ target, Q-3). The table scrolls inside its own container on phones."}</ReviewNote>
           </section>
 
           {/* ── How the court decides ── */}
           <section id="divide" data-screen-label="How the court decides" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"How does the court decide what is fair?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"How does the Court determine a property settlement?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The same framework applies whether a judge decides your matter or you settle it between yourselves, because any agreement still has to be one a court would approve. It sits in section 79 of the Family Law Act for married couples and section 90SM for de facto couples."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"Those provisions were restructured on 10 June 2025, so a good deal of the guidance still circulating online, including material that refers to the old \"section 75(2) factors\", no longer describes the law accurately. The Act does not prescribe an order of steps, but in practice the court still works through four stages."}
-            </p>
-            <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", marginBottom: "28px" }}>
-              <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "26px 28px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Stage one"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 10px" }}>
-                  {"What is there to divide"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"The court identifies what each of you owns and what each of you owes, and puts a value on it. Superannuation is included. Debts now sit in this first stage explicitly, which is one of the 2025 changes."}
-                </p>
+            <P>{"There is no prescribed formula for dividing property following separation. Each property settlement is determined by reference to the individual circumstances of the relationship, the parties' financial arrangements, their respective contributions and their current and future circumstances."}</P>
+            <P>{"Changes to Australian family law that came into effect on 10 June 2025 provide a clearer legislative framework for determining property settlements for both married and de facto couples."}</P>
+            <P gap>{"While the Court is not required to follow a fixed sequence, the following four considerations provide a useful overview of how property settlements are assessed."}</P>
+            <div data-reveal="true" style={{ marginBottom: "28px" }}>
+              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "10px" }}>
+                {"Understanding your property settlement"}
               </div>
-              <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "26px 28px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Stage two"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 10px" }}>
-                  {"What each of you contributed"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Money is only part of this. Raising children, running the household, renovating, and supporting the other person's career or business all count, and in long relationships contributions are often assessed as equal or close to it. The Act now also recognises, expressly, the effect family violence has had on a person's ability to contribute."}
-                </p>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 10px", textWrap: "pretty" }}>
+                {"Four key considerations."}
+              </h3>
+              <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#4A5A66", margin: "0 0 20px", maxWidth: "62ch" }}>
+                {"Every financial situation is different. These considerations help determine an appropriate property settlement."}
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "16px", alignItems: "start" }}>
+                {considerations.map((c) => (
+                  <details key={c.n} style={{ background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
+                    <summary style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 26px" }}>
+                      <span style={{ fontFamily: "var(--font-serif)", fontSize: "26px", lineHeight: "1.1", color: "#3A6D8C" }}>
+                        {c.n}
+                      </span>
+                      <h4 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0" }}>
+                        {c.title}
+                      </h4>
+                      <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
+                        {c.text}
+                      </span>
+                      <span data-faq-plus="true" aria-hidden="true" style={{ alignSelf: "flex-start", fontSize: "22px", lineHeight: "1", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
+                        {"+"}
+                      </span>
+                    </summary>
+                    <div style={{ padding: "0 26px 24px" }}>
+                      <p style={{ ...cardP, fontWeight: "600", color: "#1A2E40" }}>{c.stage}</p>
+                      {c.body}
+                    </div>
+                  </details>
+                ))}
               </div>
-              <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "26px 28px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Stage three"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 10px" }}>
-                  {"Your current and future circumstances"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Age, health, income and earning capacity, and who is caring for any children under 18, including what that person needs in order to house them. This stage now also takes in the debts each of you will carry, the effect of family violence on the other person's circumstances, and property one of you has wasted deliberately or recklessly. These considerations used to be cross-referenced from the spousal maintenance provisions. Since June 2025 they sit in section 79 itself."}
-                </p>
-              </div>
-              <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "26px 28px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Stage four"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "24px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 10px" }}>
-                  {"Whether the result is just and equitable"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Finally the court stands back and asks whether the overall division is fair in your particular circumstances. If it is not, the figures are adjusted. This is also the question a registrar is considering when reviewing consent orders."}
-                </p>
-              </div>
+              <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "20px 0 0", paddingTop: "20px", borderTop: "1px solid #E8E4DC", maxWidth: "62ch" }}>
+                {"There is no prescribed formula or automatic entitlement to an equal division of property."}
+              </p>
             </div>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"Is a 50/50 split the starting point?"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"No, and this is the most common misunderstanding we meet. There is no presumption of equality and no formula. An equal division is a frequent outcome after a long relationship where contributions were similar, but the court arrives there rather than starting there. We have written about this at more length in "}
+            <H3>{"Is a 50/50 division the starting point?"}</H3>
+            <P>{"No. There is no presumption of an equal division of property under Australian family law."}</P>
+            <P>{"The duration of your relationship, the nature and extent of your contributions, assets acquired before the relationship, inheritances and your current and future circumstances may all influence the outcome. No single factor determines how your property will be divided."}</P>
+            <P>{"Our Sydney family lawyers can assess your individual circumstances, advise you on the range of potential outcomes and develop a negotiation strategy tailored to your financial interests."}</P>
+            <P>
               <a href={url("article:family-law-property-settlements-is-a-50-50-split-the-starting-point")} style={{ fontWeight: "600" }}>
-                {"is a 50/50 split the starting point?"}
+                {"Learn more about whether a 50/50 division is the starting point in a property settlement"}
               </a>
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"What we can do, once we understand your finances and your history together, is tell you the range a court would be likely to see as reasonable. That range is what sensible negotiation happens inside."}
-            </p>
-            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
-              {"If there has been family violence"}
-            </h3>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"This is one of the clearest changes in the 2025 amendments, and it is worth saying plainly: family violence is now expressly relevant to a property settlement, not only to arrangements for children. It can be relevant to what you were able to contribute, and to the circumstances you are left in. The definition in the Act also now expressly covers economic and financial abuse, and coercive or controlling behaviour, so matters such as being kept away from money, or debts taken out in your name without your agreement, are squarely within it."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 24px", textWrap: "pretty" }}>
-              {"What matters legally is the effect it had, rather than the conduct in isolation. If any of this is part of your situation, please tell us early. It changes how we approach the matter, and it may change the outcome."}
+            </P>
+            <H3>{"How does family violence affect a property settlement?"}</H3>
+            <P>{"Family violence can have significant and lasting financial consequences."}</P>
+            <P>{"The June 2025 family law reforms expressly recognise the economic impact of family violence when determining property settlements, including its effect on:"}</P>
+            <List items={[
+              "A person's ability to make financial and non-financial contributions.",
+              "Their current and future financial circumstances.",
+            ]} />
+            <P>{"Family violence extends beyond physical violence and may include coercive and controlling behaviour and financial abuse, such as restricting access to money, preventing a partner from working or incurring debts in another person's name without their consent."}</P>
+            <P>{"The relevance of family violence to a property settlement will depend on its impact and the individual circumstances of the matter."}</P>
+            <p data-reveal="true" style={{ ...pStyle, margin: "0 0 24px" }}>
+              {"Our Sydney family lawyers provide confidential, sensitive and considered advice to help you understand how family violence may affect your financial entitlements and the legal protections available to you."}
             </p>
             <aside data-reveal="true" style={{ padding: "26px 28px", background: "#FEFDFB", border: "1px solid #3A6D8C", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "10px" }}>
-                {"If you are not safe"}
+                {"Your safety comes first"}
               </div>
-              <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0" }}>
-                {"In an emergency, call "}
+              <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 10px" }}>
+                {"If you or your children are in immediate danger, call "}
                 <a href="tel:000" style={{ fontWeight: "600" }}>
                   {"000"}
                 </a>
-                {". For confidential counselling and support at any hour, 1800RESPECT is available on "}
+                {"."}
+              </p>
+              <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0" }}>
+                {"Confidential counselling, information and support are also available through 1800RESPECT on "}
                 <a href="tel:1800737732" style={{ fontWeight: "600" }}>
                   {"1800 737 732"}
                 </a>
-                {". Your safety comes before any question about property."}
+                {"."}
               </p>
             </aside>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"The court identifies the property and debts, assesses what each of you contributed, considers your current and future circumstances, then checks the overall result is just and equitable. There is no presumption of a 50/50 split. Since June 2025 the considerations sit in section 79 itself rather than being drawn from the maintenance provisions, and family violence and deliberate wastage are expressly relevant."}
-              </p>
-            </div>
+            <InShort>{"There is no automatic 50/50 division of property. Your assets, liabilities, contributions and current and future circumstances are considered in determining a just and equitable settlement, including the economic impact of family violence and intentional or reckless material wastage of assets."}</InShort>
+            <ReviewNote>{CHANGED + " Tash asked for the four stages to be broken up into a table that can be expanded: four cards from her screenshot, each opening to her full copy for that stage (stage titles kept as the first line). Her \"s-word valuations\" in stage one reads \"expert valuations\" (D-05, the build rejects the word). SEO · H2 was \"How does the court decide what is fair?\"."}</ReviewNote>
           </section>
 
           {/* ── Superannuation ── */}
           <section id="super" data-screen-label="Superannuation" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What happens to superannuation?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"What happens to superannuation following separation?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Superannuation is often the second largest asset after the home, and it is the one most often misunderstood. Under the Family Law Act it is treated as property, which means it can be divided, even though neither of you can usually touch it for years."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"Super built up before the relationship, during it and after separation can all come into the pool. It is valued at its splittable amount rather than what you would receive if you could cash it in today."}
-            </p>
+            <P>{"Superannuation can represent a significant proportion of your accumulated wealth and is an important consideration when determining an appropriate property settlement."}</P>
+            <P>{"Under Australian family law, superannuation is treated as property, notwithstanding that access to these funds is generally restricted until retirement or another condition of release is satisfied."}</P>
+            <P>{"Superannuation accumulated before, during and after the relationship may be relevant to your property settlement. Its treatment will depend on your individual circumstances, contributions and broader financial arrangements."}</P>
+            <P gap>{"There are several ways superannuation can be dealt with as part of a property settlement."}</P>
             <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", marginBottom: "28px" }}>
               <div style={{ background: "#FEFDFB", padding: "24px 28px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"Split it"}
+                  {"Superannuation splitting"}
                 </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"An agreed share moves across, giving the other person their own interest, either in the same fund or rolled into theirs. This keeps retirement savings intact for both of you, and tends to suit where the balances are significant and neither of you is near retirement."}
-                </p>
+                <p style={cardP}>{"A portion of one person's superannuation entitlement can be allocated to the other through consent orders, Court orders or a Binding Financial Agreement."}</p>
+                <p style={{ ...cardP, margin: "0" }}>{"A superannuation split does not ordinarily allow immediate access to the funds, as the usual superannuation preservation requirements continue to apply."}</p>
               </div>
               <div style={{ background: "#FEFDFB", padding: "24px 28px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"Offset it"}
+                  {"Retaining existing superannuation entitlements"}
                 </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"One of you keeps your super untouched, and the other takes a larger share of the rest, often equity in the home. This helps where someone needs money they can actually use now, for a deposit or to re-establish themselves. There is no automatic discount for super being locked away, though it can be part of the negotiation."}
-                </p>
+                <p style={cardP}>{"Each party may retain their existing superannuation entitlements, with the division of other assets adjusted as part of the overall property settlement."}</p>
+                <p style={cardP}>{"This approach may be appropriate where one person requires greater access to available capital, for example to retain the family home or establish alternative living arrangements."}</p>
+                <p style={{ ...cardP, margin: "0" }}>{"There is no prescribed formula or automatic discount when comparing superannuation with other assets. Consideration should be given to the nature of the assets, accessibility of funds and each person's current and future financial circumstances."}</p>
               </div>
               <div style={{ background: "#FEFDFB", padding: "24px 28px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"Flag it"}
+                  {"Superannuation flagging"}
                 </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"The interest is flagged so it cannot be paid out until the flag is lifted. This is uncommon, and used where the value cannot sensibly be settled yet."}
-                </p>
+                <p style={{ ...cardP, margin: "0" }}>{"In certain circumstances, a flagging arrangement may be used to prevent the payment of a superannuation benefit until the flag is lifted and the treatment of that interest is resolved."}</p>
               </div>
             </div>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Two situations need particular care. Defined benefit schemes, which many people in the NSW public sector hold, often need an actuarial valuation before anyone can say what the interest is really worth. Self managed funds raise their own problems, especially where the fund owns the family home or business premises, or where you are both trustees."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Three things we are asked often, and the short answers. No, super is not simply yours because you earned it. Yes, it can be split now rather than at retirement. And no, there is no rule that converts a super balance into a lower cash figure. Our article on "}
+            <H3>{"Complex superannuation arrangements"}</H3>
+            <P>{"Certain superannuation interests require more specialised legal and financial consideration, including:"}</P>
+            <List items={[
+              "Defined benefit superannuation schemes.",
+              "Self-managed superannuation funds (SMSFs).",
+              "Superannuation funds holding commercial or residential investment property.",
+              "Superannuation interests in the pension phase.",
+              "Funds involving complex investment or taxation arrangements.",
+            ]} />
+            <P>{"These arrangements may require expert valuations, actuarial advice, taxation advice and careful consideration of the applicable superannuation legislation and fund requirements."}</P>
+            <P>{"Our Sydney family lawyers have experience advising on complex superannuation arrangements and can work alongside your accountants, financial advisers, actuaries and other experts where required."}</P>
+            <P>{"Our focus is on structuring your property settlement to reflect both your immediate financial needs and your long-term financial security."}</P>
+            <P last>
               <a href={url("article:what-happens-to-your-super-when-you-separate")} style={{ fontWeight: "600" }}>
-                {"what happens to your super when you separate"}
+                {"Learn more about what happens to your superannuation following separation"}
               </a>
-              {" goes further into the mechanics."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Superannuation is property under the Family Law Act and can be divided even though it cannot be accessed until retirement. Super from before, during and after the relationship can be included. It can be split, offset against other property, or in rare cases flagged. Defined benefit schemes and self managed funds usually need expert valuation."}
-              </p>
-            </div>
+            </P>
+            <InShort>{"Superannuation forms part of your property settlement and can be split or retained as part of your overall financial arrangements. Complex superannuation interests may require expert valuation and advice."}</InShort>
+            <ReviewNote>{CHANGED + " The three option cards keep their design with Tash's headings and copy; \"Complex superannuation arrangements\" follows as a sub-heading. D-05 (the build rejects the word): \"s-word valuations\" reads \"expert valuations\" (body and In short), \"other s-words\" reads \"other experts\"."}</ReviewNote>
           </section>
 
           {/* ── The family home ── */}
           <section id="home" data-screen-label="The family home" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What happens to the family home?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"What happens to the family home following separation?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"For most people in Sydney this is both the largest number on the page and the hardest part of the conversation. It is rarely a simple question of selling."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"There are usually four possibilities. One of you refinances and buys out the other's share. The home is transferred to one of you as part of the wider settlement, balanced by superannuation or other property. It is sold and the proceeds divided. Or a sale is deferred for a defined period, sometimes until the children finish school, with the terms written into the orders."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"What decides it is often not the law but the bank. Whether a lender will refinance the mortgage on one income is the practical constraint, and it is worth finding that out early rather than negotiating towards something that cannot be funded."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Where there are children under 18, the 2025 amendments made the position clearer: the court expressly considers what the person caring for them needs in order to house them. That does not guarantee anyone keeps the house, but it is now a stated consideration rather than something argued by implication."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0", textWrap: "pretty" }}>
-              {"A transfer between separating partners may attract a "}
-              <a href={url("article:stamp-duty-exemptions-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>
-                {"stamp duty exemption"}
-              </a>
-              {" if it is done properly, and there can be "}
-              <a href={url("article:taxation-issues-arising-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>
-                {"capital gains tax consequences"}
-              </a>
-              {" for an investment property. Both are worth addressing before the orders are drafted rather than afterwards."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"You do not necessarily have to sell. One person can refinance and buy the other out, the home can be transferred as part of the overall settlement, it can be sold and divided, or a sale can be deferred. Whether a lender will refinance is usually the real constraint, and the housing needs of children under 18 are now an express consideration."}
-              </p>
-            </div>
+            <P>{"The family home often holds considerable financial and emotional significance. You may be concerned about maintaining stability for your children, remaining in familiar surroundings or whether you can afford to retain the property following separation."}</P>
+            <P>{"There is no requirement for the family home to be sold as part of a property settlement. Depending on your individual circumstances, several options may be available:"}</P>
+            <List items={[
+              <><B>{"Retaining the family home:"}</B>{" One person retains the property and refinances the existing mortgage, where required, to facilitate the agreed financial settlement."}</>,
+              <><B>{"Transferring ownership:"}</B>{" The property is transferred to one person as part of a broader division of assets, liabilities and superannuation."}</>,
+              <><B>{"Selling the property:"}</B>{" The property is sold and the net proceeds are distributed in accordance with the agreed property settlement or Court orders."}</>,
+              <><B>{"Deferring the sale:"}</B>{" In appropriate circumstances, the sale or transfer of the property may be deferred for an agreed period."}</>,
+            ]} />
+            <H3>{"Can I afford to retain the family home?"}</H3>
+            <P>{"Your ability to retain the family home will depend on your financial circumstances, borrowing capacity, ongoing affordability and the terms of your overall property settlement."}</P>
+            <P>{"Where refinancing is required, we recommend establishing your borrowing capacity early in the negotiation process. It is also important to ensure that any transfer of ownership addresses the parties' existing mortgage obligations."}</P>
+            <H3>{"How are children's housing needs considered?"}</H3>
+            <P>{"Changes to Australian family law that came into effect on 10 June 2025 expressly recognise the need to provide appropriate housing for children under 18 when assessing the current and future circumstances of the parties."}</P>
+            <P>{"While this does not automatically entitle either parent to retain the family home, it is an important consideration when determining an appropriate property settlement."}</P>
+            <H3>{"Stamp duty and taxation considerations"}</H3>
+            <P>{"In NSW, eligible property transfers arising from the breakdown of a marriage or de facto relationship may be exempt from stamp duty, provided the relevant legislative requirements are satisfied."}</P>
+            <P>{"Property transfers may also have capital gains tax implications, particularly where investment properties are involved. These considerations should be addressed when structuring your property settlement."}</P>
+            <P>{"Our Sydney family lawyers can work alongside your accountants, financial advisers and lenders where appropriate, helping you assess your options and achieve a property settlement that reflects both your immediate housing needs and long-term financial security."}</P>
+            <P>{"For further information, explore our articles on:"}</P>
+            <List items={[
+              <a key="duty" href={url("article:stamp-duty-exemptions-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>{"Stamp duty exemptions in family law property settlements"}</a>,
+              <a key="tax" href={url("article:taxation-issues-arising-in-family-law-property-settlements")} style={{ fontWeight: "600" }}>{"Taxation issues arising in family law property settlements"}</a>,
+            ]} />
+            <InShort>{"The family home does not necessarily need to be sold. Your options depend on your financial circumstances, borrowing capacity and overall property settlement, including your children's housing needs."}</InShort>
+            <ReviewNote>{CHANGED + " No duty figure is given, deliberately (D-02)."}</ReviewNote>
           </section>
 
           {/* ── De facto couples ── */}
           <section id="defacto" data-screen-label="De facto couples" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
+            <h2 data-reveal="true" style={h2Style}>
               {"Property settlement for de facto couples in NSW"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Once you are through the gate, the law divides property the same way whether you were married or not. The differences are at the gate itself, and in the deadline."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A married person simply applies. A de facto applicant has to establish that there was a de facto relationship, and usually when it began and when it ended. If your former partner disputes either date, that can matter a great deal, because your two year deadline runs from separation."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"In deciding whether a relationship was de facto, the court looks at the whole picture rather than any single thing: how long you were together, how you lived, whether your finances were intertwined, how you owned and used property, the degree of mutual commitment, the care of any children, how you divided the household, and how the relationship appeared to the people around you. You do not need to tick every box."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The evidence that tends to help is ordinary and unglamorous: joint accounts and shared expenses, a lease or title in both names, bills and correspondence at the same address, photographs and travel, a child's birth certificate, and statements from friends and family. If you think a dispute about dates is coming, start gathering it now. There is more on our "}
+            <P>{"Eligible de facto couples have similar financial rights and obligations to married couples under Australian family law. The same property settlement principles generally apply, although there are additional eligibility requirements and different statutory time limits."}</P>
+            <P>{"In some circumstances, the existence or duration of a de facto relationship may be disputed. Establishing when the relationship commenced and ended can be particularly important when determining eligibility to seek a property settlement and whether the applicable two-year time limit has expired."}</P>
+            <H3>{"How is a de facto relationship established?"}</H3>
+            <P>{"When determining whether a de facto relationship existed, the Court considers the relationship as a whole, including:"}</P>
+            <List items={[
+              "The duration of the relationship.",
+              "The nature and extent of your shared living arrangements.",
+              "Your financial dependence or interdependence.",
+              "The ownership, use and acquisition of property.",
+              "Your degree of mutual commitment to a shared life.",
+              "The care and support of children.",
+              "Whether your relationship was registered.",
+              "How your relationship was presented to family, friends and the wider community.",
+            ]} />
+            <P>{"No single factor determines whether a de facto relationship existed, and not all of these circumstances need to be present."}</P>
+            <H3>{"What evidence may be relevant?"}</H3>
+            <P>{"Where the existence or duration of a relationship is disputed, relevant supporting information may include financial records, property ownership documents, tenancy agreements, shared household expenses, correspondence and evidence from family members or friends."}</P>
+            <P>{"Our Sydney family lawyers can assist you in understanding your legal position, establishing whether the relevant eligibility requirements are satisfied and protecting your financial interests."}</P>
+            <P>{"Whether you are seeking a property settlement, responding to a financial claim or disputing the existence or duration of a de facto relationship, we provide strategic and personalised advice tailored to your circumstances."}</P>
+            <P last>
               <a href={url("sydneyDeFacto")} style={{ fontWeight: "600" }}>
-                {"de facto relationships"}
+                {"Learn more about de facto relationships in NSW"}
               </a>
-              {" page."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"De facto couples in NSW divide property under the same framework as married couples, but must first establish the relationship and generally apply within two years of separation. The court weighs the whole picture of how you lived rather than one factor, so the dates and the everyday evidence matter."}
-              </p>
-            </div>
+            </P>
+            <InShort>{"Eligible de facto couples have similar property settlement rights to married couples. Establishing the existence and duration of the relationship is important, particularly given the two-year time limit that generally applies from separation."}</InShort>
+            <ReviewNote>{CHANGED}</ReviewNote>
           </section>
 
           {/* ── Pets ── */}
           <section id="pets" data-screen-label="Pets" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Who keeps the pets?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"Who keeps the family pets following separation?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"People are sometimes embarrassed to raise this. They should not be. For many households it is one of the most painful parts of separating, and since 2025 the law has something specific to say about it."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The Family Law Act now deals with pets as companion animals, separately from other property. If you cannot agree, the court can decide that one of you keeps the animal, or that it be sold. In reaching that decision it considers matters such as who has cared for and paid for the animal, the relationship between the animal and each of you and any children, whether there has been family violence, and whether anyone has treated the animal cruelly."}
-            </p>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0", textWrap: "pretty" }}>
-              {"In practice almost everyone resolves this between themselves, and whatever you agree can be written into your consent orders so it is not revisited later. If an animal has been used to pressure or control you, that is relevant and you should tell us."}
-            </p>
-            <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Since the 2025 changes, pets are treated as companion animals under the Family Law Act. If you cannot agree, the court can decide who keeps a pet or order that it be sold, considering who has cared for it, the bond with each person, any family violence and any cruelty. Most people agree it themselves and record it in their consent orders."}
-              </p>
-            </div>
+            <P>{"Family pets often hold considerable emotional significance, and determining who will care for them following separation can be a difficult decision."}</P>
+            <P>{"Changes to Australian family law that came into effect on 10 June 2025 introduced specific provisions concerning family pets, referred to under the legislation as companion animals."}</P>
+            <P>{"Where agreement cannot be reached, the Court can determine who will retain ownership of a companion animal or, in certain circumstances, order its transfer to another consenting person or its sale."}</P>
+            <P>{"When determining ownership of a companion animal, the Court considers matters including:"}</P>
+            <List items={[
+              "The circumstances in which the animal was acquired.",
+              "Who has cared for and financially supported the animal.",
+              "The attachment each person and any children have to the animal.",
+              "Each person's ability to care for the animal in the future.",
+              "Any history of family violence.",
+              "Any actual or threatened cruelty or abuse towards the animal.",
+            ]} />
+            <P last>{"While the Court cannot make orders providing for shared ownership or ongoing shared care of a companion animal, parties may reach their own arrangements by agreement."}</P>
+            <InShort>{"Family pets are subject to specific considerations under Australian family law. Where agreement cannot be reached, the Court can determine ownership, taking into account the animal's care, emotional attachments and any history of family violence or animal abuse."}</InShort>
+            <ReviewNote>{CHANGED + " H2 was \"Who keeps the pets?\"."}</ReviewNote>
           </section>
 
           {/* ── Working with us ── */}
           <section id="process" data-screen-label="Working with us" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What working with us actually involves"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"How we guide you through your property settlement"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"Most property settlements follow the same path. Knowing the shape of it in advance makes the whole thing less daunting."}
-            </p>
+            <P gap>{"Every property settlement is different. Our Sydney family lawyers provide personalised advice and strategic guidance throughout the process, helping you understand your options, protect your financial interests and make informed decisions about your future."}</P>
             <ol data-reveal="true" style={{ listStyle: "none", margin: "0 0 28px", padding: "0", display: "flex", flexDirection: "column", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", counterReset: "step" }}>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"One"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"We listen, then tell you where you stand"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"You tell us about the relationship and the finances as you understand them. We explain the range a court would be likely to consider reasonable, the routes to getting there, and what each would involve. You leave with a plan rather than a lecture."}
-                </p>
-              </li>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Two"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"Both sides put everything on the table"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"You each have a duty to disclose your financial position fully: accounts, tax returns, superannuation, loans, business records. It feels laborious, and it is the foundation for everything after it. Orders made on an incomplete picture can be set aside years later."}
-                </p>
-              </li>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Three"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"We establish what things are worth"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Property valuations where needed, a business valuation if there is one, and an actuarial figure for a defined benefit superannuation interest. Then the net pool is clear and the argument narrows to how it is shared."}
-                </p>
-              </li>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Four"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"We negotiate"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Usually between solicitors, often at a round table, and frequently at "}
-                  <a href={url("sydneyMediation")} style={{ fontWeight: "600" }}>
-                    {"mediation"}
-                  </a>
-                  {", which resolves a great many matters that felt stuck. The aim is a settlement you can live with, reached without a hearing."}
-                </p>
-              </li>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Five"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"We make it binding"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Consent orders drafted, signed and filed, or a binding financial agreement prepared with the certificates it requires. This is the step that turns an understanding into something neither of you can walk away from."}
-                </p>
-              </li>
-              <li style={{ background: "#FEFDFB", padding: "24px 28px" }}>
-                <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
-                  {"Six"}
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
-                  {"We see it through"}
-                </h3>
-                <p style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "60ch" }}>
-                  {"Titles transferred, superannuation split, mortgages refinanced, accounts closed and payments made. We also suggest you update your will, which people routinely forget at exactly the moment it matters most."}
-                </p>
-              </li>
+              {([
+                ["01", "Understanding your circumstances and objectives", [
+                  "We begin by taking the time to understand your relationship, financial circumstances, priorities and long-term objectives.",
+                  "We explain your legal entitlements and obligations, advise you on the range of potential settlement outcomes and develop a strategy tailored to your individual circumstances.",
+                ]],
+                ["02", "Financial disclosure", [
+                  "Both parties are required to provide full and frank financial disclosure, including relevant information and documentation concerning their assets, liabilities, income, superannuation, business interests and other financial resources.",
+                  "We guide you through this process, review the information provided and identify any areas requiring further investigation or disclosure.",
+                ]],
+                ["03", "Identifying and valuing your assets", [
+                  "Establishing an accurate understanding of your financial position is fundamental to achieving an appropriate property settlement.",
+                  "Where necessary, we work alongside independent property valuers, business valuers, forensic accountants, actuaries and other experts to assess the value of assets and complex financial interests.",
+                ]],
+                ["04", "Negotiation and dispute resolution", [
+                  "We develop a negotiation strategy tailored to your circumstances and financial objectives.",
+                  "Our focus is on achieving practical and lasting resolutions through negotiation, mediation or collaborative family law wherever appropriate, while providing strong and strategic representation when Court proceedings are necessary.",
+                  <><a href={url("sydneyMediation")} style={{ fontWeight: "600" }}>{"Learn more about family law mediation in Sydney"}</a>{"."}</>,
+                ]],
+                ["05", "Formalising your property settlement", [
+                  "Once agreement is reached, we advise you on the most appropriate way to formalise your financial arrangements, whether through consent orders or a Binding Financial Agreement.",
+                  "We prepare carefully drafted documentation that reflects the agreed terms, with a focus on providing financial certainty and protecting your interests.",
+                ]],
+                ["06", "Implementing your settlement", [
+                  "Our role extends beyond reaching an agreement. We assist with the implementation of your property settlement, including property transfers, refinancing arrangements, superannuation splitting and settlement payments.",
+                  "Where appropriate, we work alongside your accountants, financial advisers, lenders and other professional advisers to facilitate the implementation of your settlement.",
+                  "We also recommend reviewing your broader financial and estate planning arrangements to ensure they reflect your changed circumstances.",
+                ]],
+              ] as Array<[string, string, ReactNode[]]>).map(([n, title, paras]) => (
+                <li key={n} style={{ background: "#FEFDFB", padding: "24px 28px" }}>
+                  <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "8px" }}>
+                    {n}
+                  </div>
+                  <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 8px" }}>
+                    {title}
+                  </h3>
+                  {paras.map((para, i) => (
+                    <p key={i} style={{ ...cardP, margin: i === paras.length - 1 ? "0" : "0 0 12px" }}>
+                      {para}
+                    </p>
+                  ))}
+                </li>
+              ))}
             </ol>
-            <div data-reveal="true" style={{ padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"A property settlement runs through six stages: advice on where you stand, full financial disclosure on both sides, valuing what is there, negotiation or mediation, formalising by consent orders or a binding financial agreement, then putting it into effect. Where both people engage, it usually takes a few months rather than years."}
-              </p>
-            </div>
+            <InShort>{"From your initial consultation through to the implementation of your property settlement, we provide strategic, personalised legal advice focused on protecting your financial interests and achieving greater certainty for your future."}</InShort>
+            <ReviewNote>{CHANGED + " Steps numbered 01 to 06 as in Tash's copy. Step 03's \"other s-words\" reads \"other experts\" (D-05). SEO · H2 was \"What working with us actually involves\"."}</ReviewNote>
           </section>
 
           {/* ── When to get advice ── */}
           <section id="advice" data-screen-label="When to get advice" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
-            <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"When should you get a lawyer involved?"}
+            <h2 data-reveal="true" style={h2Style}>
+              {"When should you seek legal advice?"}
             </h2>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 28px", textWrap: "pretty" }}>
-              {"Not every separation needs a lawyer at every turn. Some situations, though, are expensive to get wrong, and the cost of fixing them later is almost always greater than the cost of advice at the start."}
-            </p>
+            <P gap>{"Obtaining legal advice early can help you understand your financial entitlements, identify potential risks and make informed decisions about your future. The level of legal assistance you require will depend on your individual circumstances."}</P>
             <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", marginBottom: "28px" }}>
               <div style={{ background: "#FEFDFB", padding: "24px 26px" }}>
                 <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "12px" }}>
-                  {"Get advice early if"}
+                  {"Complex financial matters"}
                 </div>
-                <div style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50" }}>
-                  {"Your finances involve a company, a family or discretionary trust, a partnership, a self managed super fund, several properties or assets overseas. There is a business to value. One of you held the money and the other does not know what exists. You suspect something is being hidden or moved. You were in a de facto relationship and the dates are contested, or you are approaching the two year limit. There has been family violence or coercion, including about money. An inheritance or a substantial initial contribution is in play, or there is already a financial agreement."}
-                </div>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 12px" }}>
+                  {"When early advice is particularly important"}
+                </h3>
+                <p style={cardP}>{"Early strategic advice is particularly valuable where your circumstances involve:"}</p>
+                <ul style={{ ...cardList, margin: "0" }}>
+                  <li>{"Businesses, companies, partnerships or family trusts."}</li>
+                  <li>{"Significant property portfolios or international assets."}</li>
+                  <li>{"Self-managed superannuation funds."}</li>
+                  <li>{"Inheritances, family gifts or substantial initial contributions."}</li>
+                  <li>{"Concerns about financial disclosure or the disposal of assets."}</li>
+                  <li>{"Financial abuse or coercive control."}</li>
+                  <li>{"Disputed de facto relationships or approaching statutory deadlines."}</li>
+                  <li>{"Existing Binding Financial Agreements."}</li>
+                </ul>
               </div>
               <div style={{ background: "#FEFDFB", padding: "24px 26px" }}>
                 <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "12px" }}>
-                  {"You may need less than you think if"}
+                  {"Agreed financial arrangements"}
                 </div>
-                <div style={{ fontSize: "16.5px", lineHeight: "1.7", color: "#2C3E50" }}>
-                  {"The relationship was short, there is little to divide, there is no property and no superannuation of consequence, you both agree, and there are no children. Even then, one advice appointment and a look over your documents is worth it, so that you know what you are signing away and the paperwork does not come back from the court."}
-                </div>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40", margin: "0 0 12px" }}>
+                  {"When you have already reached agreement"}
+                </h3>
+                <p style={cardP}>{"Even where you and your former partner have reached agreement, obtaining independent legal advice can help you:"}</p>
+                <ul style={cardList}>
+                  <li>{"Understand your financial entitlements and obligations."}</li>
+                  <li>{"Assess the implications of your proposed settlement."}</li>
+                  <li>{"Identify potential taxation, stamp duty and superannuation considerations."}</li>
+                  <li>{"Determine whether consent orders or a Binding Financial Agreement are appropriate."}</li>
+                  <li>{"Ensure your financial arrangements are carefully documented and appropriately formalised."}</li>
+                </ul>
+                <p style={{ ...cardP, margin: "0" }}>{"Our approach is tailored to your circumstances, ensuring the legal assistance we provide is proportionate to your needs."}</p>
               </div>
             </div>
-            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"The reason to use experienced family lawyers for this, rather than a general practice or a template, is that property settlements sit at the junction of several areas at once: the Family Law Act, the NSW rules for de facto couples, superannuation law, valuation practice, capital gains tax and stamp duty, and the court's own procedural requirements. A missed superannuation splitting clause or an overlooked duty exemption is costly and tedious to put right afterwards."}
-            </p>
-            <div data-reveal="true" style={{ padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
-              <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
-                {"In short"}
-              </div>
-              <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Get advice early where the finances are complex, where a business, trust or self managed fund is involved, where one person controlled the money, where disclosure is doubted, where there has been family violence, or where you are a de facto couple near the two year limit. Even a straightforward matter benefits from one advice appointment and a document review."}
-              </p>
-            </div>
+            <P>{"Property settlements often involve considerations extending beyond family law, including corporate and trust structures, superannuation legislation, asset valuations, capital gains tax and stamp duty."}</P>
+            <P>{"Our Sydney family lawyers understand these complexities and take a comprehensive approach to negotiating and structuring your property settlement. Where appropriate, we work alongside your accountants, financial advisers and other experts to ensure the broader financial and commercial implications of your settlement are carefully considered."}</P>
+            <P last>{"Our focus is on protecting your financial interests, providing greater certainty and achieving an outcome that reflects your long-term objectives."}</P>
+            <InShort>{"Early legal advice can help protect your financial interests, particularly where complex financial structures, significant contributions or disputed assets are involved. Even agreed settlements benefit from careful legal review and appropriate formalisation."}</InShort>
+            <ReviewNote>{CHANGED + " Two cards from Tash's screenshot. \"other s-words\" reads \"other experts\" (D-05). SEO · H2 was \"When should you get a lawyer involved?\"."}</ReviewNote>
           </section>
         </div>
       </div>
@@ -1099,49 +1069,36 @@ export function Content() {
             {"What does a property settlement cost?"}
           </h2>
           <p style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0 0 16px", textWrap: "pretty" }}>
-            {"We do not publish a price list, because the honest answer depends on things we cannot know before we have spoken to you."}
+            {"Every property settlement is different. Your legal costs will depend on your individual circumstances, the complexity of your financial arrangements and the scope of legal work required."}
+          </p>
+          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", maxWidth: "58ch", margin: "0 0 16px" }}>
+            {"From your initial consultation, we explain how our fees are calculated, provide a written estimate of anticipated legal costs and keep you informed of any material changes as your matter progresses."}
           </p>
           <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", maxWidth: "58ch", margin: "0" }}>
-            {"What we will do is explain how our fees work at the first meeting, put an estimate in writing once we understand your matter, and keep you updated as it moves. If something is going to cost more than we expected, you hear it from us before the work is done, not afterwards."}
+            {"Our focus is on ensuring that legal costs remain proportionate to the issues involved, while protecting your financial interests and maintaining the quality of our advice."}
           </p>
         </div>
         <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden", marginBottom: "36px", maxWidth: "900px" }}>
-          <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "22px 26px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-            <div style={{ fontSize: "17px", fontWeight: "600", color: "#1A2E40", marginBottom: "4px" }}>
-              {"Whether the two of you can agree"}
+          {([
+            ["The ability to reach agreement", "Resolving financial matters through negotiation, mediation or collaborative family law can reduce the time and costs associated with contested Court proceedings."],
+            ["The complexity of your financial arrangements", "Matters involving businesses, companies, family trusts, self-managed superannuation funds, significant investment portfolios or overseas assets may require more extensive legal work and expert advice."],
+            ["Expert advice and valuations", "Where independent valuations or expert financial advice are required, we explain their purpose, anticipated costs and relevance to your property settlement."],
+            ["Court proceedings", "Where Court proceedings are necessary, legal costs will depend on the issues in dispute, the complexity of your matter and the stages of proceedings required. We continue to explore opportunities for resolution wherever appropriate."],
+          ] as const).map(([title, text]) => (
+            <div key={title} data-fee-row="true" style={{ background: "#FEFDFB", padding: "22px 26px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
+              <div style={{ fontSize: "17px", fontWeight: "600", color: "#1A2E40", marginBottom: "4px" }}>
+                {title}
+              </div>
+              <div style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", maxWidth: "62ch" }}>
+                {text}
+              </div>
             </div>
-            <div style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", maxWidth: "62ch" }}>
-              {"By far the biggest factor. A negotiated settlement formalised by consent orders costs a fraction of a contested hearing."}
-            </div>
-          </div>
-          <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "22px 26px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-            <div style={{ fontSize: "17px", fontWeight: "600", color: "#1A2E40", marginBottom: "4px" }}>
-              {"How complicated the finances are"}
-            </div>
-            <div style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", maxWidth: "62ch" }}>
-              {"A home, a mortgage and two superannuation accounts is straightforward. Companies, trusts, a self managed fund or assets overseas take longer to work through."}
-            </div>
-          </div>
-          <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "22px 26px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-            <div style={{ fontSize: "17px", fontWeight: "600", color: "#1A2E40", marginBottom: "4px" }}>
-              {"Whether valuations are needed"}
-            </div>
-            <div style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", maxWidth: "62ch" }}>
-              {"Property valuers, business valuers and actuaries charge their own fees. We tell you when one is genuinely necessary and when it is not."}
-            </div>
-          </div>
-          <div data-fee-row="true" style={{ background: "#FEFDFB", padding: "22px 26px", transition: "transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)" }}>
-            <div style={{ fontSize: "17px", fontWeight: "600", color: "#1A2E40", marginBottom: "4px" }}>
-              {"Whether anyone has to go to court"}
-            </div>
-            <div style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", maxWidth: "62ch" }}>
-              {"Court is the expensive path and we treat it as the last one. Most of our property matters never get there."}
-            </div>
-          </div>
+          ))}
         </div>
         <a href="#book" data-pick-topic="fees" data-press="true" data-reveal="true" style={{ display: "inline-block", background: "#B4552F", color: "#FFFFFF", fontSize: "16px", fontWeight: "600", letterSpacing: "0.02em", padding: "18px 34px", borderRadius: "2px", textDecoration: "none" }}>
           {"Talk to us about costs"}
         </a>
+        <ReviewNote>{CHANGED + " Copy and the four factors from Tash's screenshot. Two \"s-word advice\" phrases read \"expert advice\" (D-05). No figures (D-02)."}</ReviewNote>
       </div>
     </section>
 
@@ -1313,145 +1270,39 @@ export function Content() {
           </h2>
         </div>
         <div style={{ maxWidth: "860px", borderTop: "1px solid #E8E4DC" }}>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"How long does a property settlement take in Sydney?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Where both people cooperate and disclose their finances promptly, a negotiated settlement formalised by consent orders usually takes about three to six months, including the time the court takes to review the application. Matters involving a business valuation, a defined benefit superannuation scheme or a dispute about what the pool contains take longer. Contested court proceedings can run well beyond a year."}
-            </p>
-            <ReviewNote>LEGAL REVIEW · Tash (D-69): "about three to six months" is an unverified timeframe. Confirm, soften or remove.</ReviewNote>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"How much does a property settlement cost in Sydney?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"It depends on what your matter needs, so we do not publish a price list. Cost is driven by whether you and your former partner can agree, how complex your finances are, and whether valuations or court proceedings are required. We explain how our fees work at the first meeting and put an estimate in writing, and we keep you updated as the matter moves. "}
-              <a href="#book" data-pick-topic="fees" style={{ fontWeight: "600" }}>
-                {"Talk to us about costs"}
-              </a>
-              {"."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Can I get more than half of the property?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Yes. There is no rule that property is divided equally. The court looks at what each of you contributed, financially and otherwise, then at your current and future circumstances, including the care and housing of any children under 18, your earning capacity, your health and your age. The result has to be just and equitable in your particular circumstances."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Is a 50/50 split the starting point in a property settlement?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"No. Equal division is a common outcome in long relationships where contributions were similar, but it is not the starting point and it is not a presumption. The court begins by working out what the property and liabilities are, not by assuming a percentage."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"What happens to superannuation in a property settlement?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Superannuation is treated as property under the Family Law Act and can be divided, even though neither of you can usually access it until retirement. Super built up before, during and after the relationship can form part of the pool. It can be split so the other person receives their own interest, offset so one person keeps their super and the other receives more of the remaining property, or in rare cases flagged for later. Defined benefit schemes and self managed funds usually need expert valuation."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Can my former partner claim my inheritance?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Possibly. An inheritance received during the relationship generally forms part of the picture, and is usually treated as a contribution by the person who received it. An inheritance received after separation can still be taken into account if it arrives before your settlement is finalised, either as part of the pool or as a resource considered alongside it. Finalising promptly is the way to put later windfalls beyond reach."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Do I have to sell the family home?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Not necessarily. One person may be able to refinance and buy out the other's share, the home may be transferred to one person as part of the wider settlement, it may be sold and the proceeds divided, or a sale may be deferred for a period. What is possible usually comes down to whether a lender will refinance, and the housing needs of any children."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"What if my former partner is hiding assets?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Both of you have a duty to disclose your financial position fully and honestly. If we are concerned that something is missing, we can press for documents, issue subpoenas to banks and other institutions, involve a forensic accountant, and ask the court to make orders. Non-disclosure is taken seriously, and orders made on an incomplete picture can be set aside years later."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"We have already divided everything ourselves. Is that enough?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"An informal agreement, even a written one, is not binding. Until your settlement is formalised by consent orders or a binding financial agreement, either of you can change your mind, and property you acquire afterwards can still be brought into account. Formalising it is what makes the division final."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Do I need a lawyer for consent orders?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"You can prepare an application yourself, but it is worth getting advice first. Applications are regularly returned for technical problems, and orders that leave out a superannuation splitting clause or overlook capital gains tax or stamp duty consequences can be expensive to put right. A registrar also has to be satisfied the orders are just and equitable before approving them."}
-            </p>
-            <ReviewNote>CHECK · Tash (D-69): "Applications are regularly returned for technical problems" is an unverified claim. Confirm or soften.</ReviewNote>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Can de facto couples apply for a property settlement in NSW?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Yes, where the relationship meets the criteria in the Family Law Act. Generally that means you lived together for at least two years, or you have a child together, or one of you made substantial contributions and it would be a serious injustice not to make orders, or the relationship was registered. There is also a geographic requirement connecting the relationship to NSW or another participating state. De facto applications must be made within two years of separation."}
-            </p>
-          </details>
-          <details data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
-              {"Who keeps the pets after separation?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 24px", maxWidth: "62ch" }}>
-              {"Since the 2025 changes to the Family Law Act, pets are dealt with as companion animals and the court can decide who keeps one, or order that it be sold. In doing so it considers matters such as who has cared for and paid for the animal, the relationship between the animal and each person, any family violence, and any history of cruelty towards the animal."}
-            </p>
-          </details>
+          {faqItems.map((f) => (
+            <details key={f.q} data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
+              <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0", fontSize: "18px", fontWeight: "600", color: "#1A2E40" }}>
+                {f.q}
+                <span data-faq-plus="true" aria-hidden="true" style={{ flex: "none", fontSize: "22px", color: "#3A6D8C", transition: "transform 200ms cubic-bezier(0.23,1,0.32,1)" }}>
+                  {"+"}
+                </span>
+              </summary>
+              <div style={{ margin: "0 0 24px" }}>
+                {f.paras.map((p, i) => {
+                  const last = i === f.paras.length - 1 && !f.costsLink;
+                  const style = { fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: last ? "0" : "0 0 14px", maxWidth: "62ch" } as const;
+                  return Array.isArray(p) ? (
+                    <ul key={i} style={{ ...style, paddingLeft: "1.3em" }}>
+                      {p.map((item) => <li key={item} style={{ margin: "0 0 6px" }}>{item}</li>)}
+                    </ul>
+                  ) : (
+                    <p key={i} style={style}>{p}</p>
+                  );
+                })}
+                {f.costsLink ? (
+                  <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch" }}>
+                    <a href="#book" data-pick-topic="fees" style={{ fontWeight: "600" }}>
+                      {"Talk to us about costs"}
+                    </a>
+                    {"."}
+                  </p>
+                ) : null}
+              </div>
+            </details>
+          ))}
         </div>
+        <ReviewNote>{CHANGED + " All 12 answers are Tash's (questions unchanged). The two D-69 notes are cleared: the timeframe is now her own (3 to 6 months negotiated, 18 months to 2 years contested) and the \"regularly returned\" claim is gone. \"s-word forensic accounting advice\" reads \"expert forensic accounting advice\" and \"s-word valuation\" reads \"expert valuation\" (D-05). SEO · All 12 questions are in FAQPage schema, read from the same data as the visible answers (faq.ts)."}</ReviewNote>
       </div>
     </section>
 

@@ -20,7 +20,7 @@ export const sydneyProperty: PageModule = {
   menuCta: 'Talk to us about your settlement',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-10', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
       serviceNode(key, {

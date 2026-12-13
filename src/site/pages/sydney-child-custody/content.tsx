@@ -12,6 +12,17 @@ import { Reviews } from '@/components/Reviews';
 import { ReviewNote } from '@/components/ReviewNote';
 import { Picture } from '@/components/Picture';
 import { images } from '@/site/images';
+import { faqItems } from './faq';
+
+/** "How can we help you?" cards (Tash, 13 Dec). href "call" keeps the safety card as a call to the Sydney office. */
+const ROUTES: Array<{ title: string; body: string; href: string }> = [
+  { title: "We've reached an agreement and want to formalise it", body: "Understand how parenting plans and consent orders can provide greater certainty for your family.", href: "#options" },
+  { title: "We're having difficulty agreeing on parenting arrangements", body: "Explore your options for negotiation, mediation and collaborative family law.", href: "#process" },
+  { title: "I'm concerned about my safety or my children's safety", body: "Understand the legal protections and options available to you and your children. In an emergency, call 000.", href: "call" },
+  { title: "One of us is considering relocating", body: "Understand your rights and obligations when considering a move within NSW, interstate or overseas.", href: "#faq-relocation" },
+  { title: "Our circumstances have changed since parenting orders were made", body: "Understand when existing parenting orders may be reviewed or varied.", href: "#faq-changing-orders" },
+  { title: "I'm involved in parenting proceedings", body: "Experienced legal advice and strategic representation throughout the Court process.", href: "#process" },
+];
 
 export function Content() {
   return (
@@ -28,15 +39,21 @@ export function Content() {
             {"Child custody lawyer Sydney & parenting agreements"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0px 0px 20px", textWrap: "pretty" }}>
-            {"Separating from your partner is difficult enough. When children are involved, the stakes can feel impossibly high."}
+            {"Considered advice for the decisions that matter most to your family."}
           </p>
           <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0px 0px 38px", maxWidth: "56ch" }}>
-            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0px", textWrap: "pretty" }}>
-              {"You might be worried about how often you will see your children, whether you will reach an agreement, or what happens if you cannot. These concerns are valid, and you do not have to work through them alone."}
-            </p>
-            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0px", textWrap: "pretty" }}>
-              {"We help Sydney families reach parenting arrangements that put children's wellbeing first. No false promises, just clear guidance on what to expect and how to move forward."}
-            </p>
+            {[
+              "Following separation, decisions about your children can be among the most important and emotionally challenging decisions you face. You may be concerned about where your children will live, how much time they will spend with each parent, how important decisions will be made and how to maintain stability in their lives.",
+              "At Nolan Family Law & Mediation, we understand that every family is different. We take the time to understand your circumstances, your concerns and your children's individual needs, providing clear and personalised legal advice to help you navigate the decisions ahead.",
+              "Our Sydney family lawyers have experience across all aspects of parenting matters, from negotiating and formalising agreed parenting arrangements to resolving complex parenting disputes, including relocation, family violence and matters involving concerns about children's safety and wellbeing.",
+              "Our focus is on achieving practical and sustainable parenting arrangements through negotiation, mediation and collaborative family law wherever appropriate, while providing strong and strategic representation when Court proceedings are necessary.",
+              `Led by Principal Tash Nolan and based at ${offices.sydney.streetShort} in the Sydney CBD, our team combines extensive family law experience with the understanding, accessibility and personalised service of a boutique practice.`,
+              "Throughout the process, your children's best interests remain at the forefront of our advice.",
+            ].map((t) => (
+              <p key={t} style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0px", textWrap: "pretty" }}>
+                {t}
+              </p>
+            ))}
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
             <a href="#book" data-press="true" style={{ background: "var(--cta)", color: "#FFFFFF", fontSize: "16px", fontWeight: "600", letterSpacing: "0.02em", padding: "18px 34px", borderRadius: "2px" }}>
@@ -95,13 +112,38 @@ export function Content() {
               {"Quick answer"}
             </div>
             <h2 id="quick-answer" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0px", textWrap: "pretty" }}>
-              {"What does a child custody lawyer in Sydney do?"}
+              {"What does a child custody lawyer do in NSW?"}
             </h2>
           </div>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"A child custody lawyer helps parents set up parenting arrangements after separation: where children live, how much time they spend with each parent, and who makes major decisions. In NSW this usually means a parenting plan or consent orders approved by the Federal Circuit and Family Court of Australia. Parents must attempt Family Dispute Resolution before applying to court, except where there is family violence, a risk of abuse or genuine urgency."}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", minWidth: "0px" }}>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
+              {"A child custody lawyer, also referred to as a parenting lawyer, provides legal advice and representation to help you navigate decisions concerning your children following separation."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
+              {"This may include establishing where your children live, the time they spend with each parent and how important decisions about their upbringing are made."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
+              {"Our Sydney family lawyers can assist you with:"}
+            </p>
+            <ul style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", paddingLeft: "24px", display: "flex", flexDirection: "column", gap: "6px" }}>
+              {[
+                "Negotiating and formalising parenting arrangements through parenting plans or consent orders",
+                "Preparing for and representing your interests throughout mediation",
+                "Resolving disputes concerning parental responsibility and decision-making",
+                "Advising on relocation, family violence and concerns about children's safety and wellbeing",
+                "Reviewing or varying existing parenting orders",
+                "Providing strategic representation in Court proceedings",
+              ].map((t) => <li key={t} style={{ textWrap: "pretty" }}>{t}</li>)}
+            </ul>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
+              {"Before applying to the Court for parenting orders, parents are generally required to participate in family dispute resolution, unless an exception applies."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0px", maxWidth: "62ch", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, our focus is on achieving practical and sustainable parenting arrangements that reflect your children's best interests, through agreement wherever possible and strong representation when necessary."}
+            </p>
+          </div>
         </aside>
+        <ReviewNote>{"CHECK · Ben: Quick answer is Tash's copy (13 Dec), with her heading \"What does a child custody lawyer do in NSW?\" (the old one said Sydney). The H1 is unchanged: hers read \"Child custody and parenting lawyers in Sydney\"."}</ReviewNote>
       </div>
     </section>
 
@@ -142,83 +184,41 @@ export function Content() {
             {"How can we help you?"}
           </div>
           <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0px 0px 20px", maxWidth: "24ch", textWrap: "pretty" }}>
-            {"Every family arrives somewhere different. Start with where things are up to."}
+            {"Whatever brought you here, start with what matters most."}
           </h2>
           <p style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0px", textWrap: "pretty" }}>
-            {"Choose the situation closest to yours. Each one takes you to the part of this page that matters most right now."}
+            {"Every family is different. Our Sydney family lawyers can help you understand your options and establish parenting arrangements that reflect your children's individual needs and best interests."}
           </p>
         </div>
-        <div data-route-cards="5" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "24px" }}>
-          <a href="#options" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"We mostly agree and want it in writing"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Parenting plans and consent orders"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <a href="#process" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"We are struggling to agree"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Mediation and negotiation through solicitors"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <PhoneLink office="sydney" location="body" position="body" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I am worried about my children's safety"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Call us today to talk through urgent options. In an emergency, call 000."}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
-              {"→"}
-            </span>
-          </PhoneLink>
-          {" "}
-          <a href="#process" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"Court papers have been filed"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"What happens in parenting proceedings"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
-              {"→"}
-            </span>
-          </a>
-          {" "}
-          <a href="#faq-grandparents" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
-              {"I am a grandparent or carer"}
-            </span>
-            {" "}
-            <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
-              {"Staying part of a child's life after separation"}
-            </span>
-            {" "}
-            <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
-              {"→"}
-            </span>
-          </a>
+        <div data-route-cards="6" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "24px" }}>
+          {ROUTES.map((r) => {
+            const inner = (
+              <>
+                <span style={{ fontFamily: "var(--font-serif)", fontSize: "22px", lineHeight: "1.3", color: "#1A2E40" }}>
+                  {r.title}
+                </span>
+                {" "}
+                <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#4A5A66" }}>
+                  {r.body}
+                </span>
+                {" "}
+                <span data-arrow="true" aria-hidden="true" style={{ marginTop: "auto", paddingTop: "8px", fontSize: "18px", color: "var(--accent)" }}>
+                  {"→"}
+                </span>
+              </>
+            );
+            return r.href === "call" ? (
+              <PhoneLink key={r.title} office="sydney" location="body" position="body" data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
+                {inner}
+              </PhoneLink>
+            ) : (
+              <a key={r.title} href={r.href} data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "12px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "34px", color: "#1A2E40" }}>
+                {inner}
+              </a>
+            );
+          })}
         </div>
+        <ReviewNote>{"CHECK · Ben: cards as Tash wrote them (13 Dec). The grandparents card is gone (its FAQ is gone too). The safety card still calls the office, as before; the relocation and changed-orders cards open their FAQs."}</ReviewNote>
       </div>
     </section>
 
@@ -400,15 +400,15 @@ export function Content() {
             <div role="list" aria-label="Comparing parenting arrangement options" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "16px", marginBottom: "36px" }}>
               <div role="listitem" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "16px", padding: "26px 24px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <div style={{ fontSize: "13px", fontWeight: "600", color: "#4A5A66" }}>
-                  {"1"}
+                  {"01"}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#1A2E40", margin: "0px" }}>
-                  {"Informal arrangement"}
+                  {"Informal arrangements"}
                 </h3>
                 <dl style={{ margin: "0px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", lineHeight: "1.5" }}>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Enforceable"}
+                      {"Legally enforceable"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"No"}
@@ -416,7 +416,7 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Involves the court"}
+                      {"Court involvement"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"No"}
@@ -424,25 +424,25 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Suits parents who"}
+                      {"May be appropriate for parents who"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Cooperate closely and rarely disagree"}
+                      {"Prefer flexibility and are able to manage parenting arrangements cooperatively."}
                     </dd>
                   </div>
                 </dl>
               </div>
               <div role="listitem" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "16px", padding: "26px 24px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <div style={{ fontSize: "13px", fontWeight: "600", color: "#4A5A66" }}>
-                  {"2"}
+                  {"02"}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#1A2E40", margin: "0px" }}>
-                  {"Parenting plan"}
+                  {"Parenting plans"}
                 </h3>
                 <dl style={{ margin: "0px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", lineHeight: "1.5" }}>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Enforceable"}
+                      {"Legally enforceable"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"No"}
@@ -450,7 +450,7 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Involves the court"}
+                      {"Court involvement"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"No"}
@@ -458,22 +458,17 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Suits parents who"}
+                      {"May be appropriate for parents who"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Work well together and want flexibility"}
+                      {"Want to document their agreed parenting arrangements while retaining flexibility."}
                     </dd>
                   </div>
                 </dl>
               </div>
-              <div role="listitem" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "16px", padding: "26px 24px", background: "#FEFDFB", border: "1px solid var(--accent)", borderRadius: "3px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                  <span style={{ fontSize: "13px", fontWeight: "600", color: "#4A5A66" }}>
-                    {"3"}
-                  </span>
-                  <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#1A2E40", background: "var(--tint)", padding: "4px 8px", borderRadius: "2px" }}>
-                    {"Most common"}
-                  </span>
+              <div role="listitem" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "16px", padding: "26px 24px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
+                <div style={{ fontSize: "13px", fontWeight: "600", color: "#4A5A66" }}>
+                  {"03"}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#1A2E40", margin: "0px" }}>
                   {"Consent orders"}
@@ -481,7 +476,7 @@ export function Content() {
                 <dl style={{ margin: "0px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", lineHeight: "1.5" }}>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Enforceable"}
+                      {"Legally enforceable"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"Yes"}
@@ -489,33 +484,33 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Involves the court"}
+                      {"Court involvement"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Approval only, no hearing"}
+                      {"Court approval required. Attendance is generally unnecessary."}
                     </dd>
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Suits parents who"}
+                      {"May be appropriate for parents who"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Have agreed and want certainty"}
+                      {"Have reached agreement and want legally enforceable parenting arrangements."}
                     </dd>
                   </div>
                 </dl>
               </div>
               <div role="listitem" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "16px", padding: "26px 24px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <div style={{ fontSize: "13px", fontWeight: "600", color: "#4A5A66" }}>
-                  {"4"}
+                  {"04"}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "22px", lineHeight: "1.25", color: "#1A2E40", margin: "0px" }}>
-                  {"Parenting orders"}
+                  {"Contested parenting orders"}
                 </h3>
                 <dl style={{ margin: "0px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", lineHeight: "1.5" }}>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Enforceable"}
+                      {"Legally enforceable"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
                       {"Yes"}
@@ -523,18 +518,18 @@ export function Content() {
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Involves the court"}
+                      {"Court involvement"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Yes, decided by a judge"}
+                      {"Determined by the Court."}
                     </dd>
                   </div>
                   <div>
                     <dt style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5A66" }}>
-                      {"Suits parents who"}
+                      {"May be appropriate for parents who"}
                     </dt>
                     <dd style={{ margin: "2px 0px 0px", color: "#1A2E40" }}>
-                      {"Cannot agree despite genuine effort"}
+                      {"Require a Court determination where agreement cannot be reached or legal intervention is necessary."}
                     </dd>
                   </div>
                 </dl>
@@ -597,7 +592,7 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0px", textWrap: "pretty" }}>
-                {"In NSW, parents can formalise parenting arrangements through a parenting plan (a signed written agreement that is not enforceable), consent orders (an agreement approved by the court and legally binding) or parenting orders (made by the court after a contested hearing). Consent orders are the most common, giving legal certainty without litigation. Every arrangement must be in the child's best interests under section 60CC of the Family Law Act 1975."}
+                {"Parenting arrangements can be recorded in a parenting plan or formalised through legally enforceable consent orders. Where agreement cannot be reached, the Court can determine parenting arrangements, with your children's best interests as the paramount consideration."}
               </p>
             </div>
           </section>
@@ -974,7 +969,7 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0px", textWrap: "pretty" }}>
-                {"In Sydney, parents must attempt Family Dispute Resolution before filing for parenting orders, except in urgent matters or those involving family violence or abuse. An agreement can then be formalised as consent orders (legally binding) or a parenting plan (not enforceable). If mediation fails, a section 60I certificate allows an application to the Federal Circuit and Family Court of Australia. Most matters settle through mediation or negotiation rather than a contested hearing."}
+                {"Family dispute resolution is generally required before applying for parenting orders, unless an exception applies. Agreements can be recorded in a parenting plan or formalised through legally enforceable consent orders. Where agreement cannot be reached, our Sydney family lawyers can advise you on the next steps, including Court proceedings."}
               </p>
             </div>
           </section>
@@ -1041,14 +1036,17 @@ export function Content() {
               </div>
             </div>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 32px", textWrap: "pretty" }}>
-              {"For Aboriginal and Torres Strait Islander children, the court must also consider the child's right to enjoy their culture. Courts do not favour mothers or fathers, and there is no presumption of 50/50 care. Every case turns on its own circumstances."}
+              {"For Aboriginal and Torres Strait Islander children, the Court must also consider their right to enjoy their culture and maintain connections with their family, community, culture and Country."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 32px", textWrap: "pretty" }}>
+              {"Australian family law does not favour either parent on the basis of gender, and there is no presumption of equal time. Parenting arrangements are determined by reference to each child's individual needs and circumstances."}
             </p>
             <div data-reveal="true" style={{ maxWidth: "720px", padding: "28px 30px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0px", textWrap: "pretty" }}>
-                {"Courts decide parenting arrangements on the best interests of the child under section 60CC of the Family Law Act 1975. They consider the child's safety, the child's views, their developmental, emotional and cultural needs, each parent's capacity to meet them, and the benefit of relationships with parents and others where safe. There is no presumption in favour of equal time or either parent."}
+                {"Your children's best interests are the paramount consideration when determining parenting arrangements. There is no presumption in favour of either parent or automatic entitlement to equal time. The focus is on your children's safety, wellbeing and individual needs."}
               </p>
             </div>
           </section>
@@ -1059,12 +1057,18 @@ export function Content() {
               {"06 · Children at the centre"}
             </div>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0px 0px 24px", maxWidth: "24ch", textWrap: "pretty" }}>
-              {"How does the law keep children at the centre?"}
+              {"How does family law keep children at the centre?"}
             </h2>
-            <ReviewNote>LEGAL REVIEW (Tash): the new section 60B objects as paraphrased; section 60CC(2) and (3); section 68LA(5A), including when an Independent Children&apos;s Lawyer meets a child and the exceptions.</ReviewNote>
-            <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 36px", textWrap: "pretty" }}>
-              {"Parenting cases are decided around the child, not as a contest between adults. Since May 2024 the Family Law Act has said so more plainly: its stated aims are to meet children's best interests, including keeping them safe, and to give effect to the United Nations Convention on the Rights of the Child."}
+            <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 20px", textWrap: "pretty" }}>
+              {"Australian family law places children's best interests at the centre of parenting decisions, recognising the importance of their safety, wellbeing and individual needs."}
             </p>
+            <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 20px", textWrap: "pretty" }}>
+              {"The family law reforms introduced on 6 May 2024 reinforce this approach, with the objectives of protecting children's best interests, including ensuring their safety, and giving effect to the United Nations Convention on the Rights of the Child."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0px 0px 36px", textWrap: "pretty" }}>
+              {"The focus is on understanding each child's circumstances, recognising their individual needs and supporting meaningful relationships with the important people in their lives, where it is safe to do so."}
+            </p>
+            <ReviewNote>{"CHECK · Tash: heading, intro and In short are your copy (13 Dec). The five cards below are unchanged; the third still says an Independent Children's Lawyer will generally meet a child aged five or over. Keep, edit or remove?"}</ReviewNote>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "16px", marginBottom: "36px" }}>
               <div data-reveal="true" style={{ padding: "26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "20px", lineHeight: "1.3", color: "#1A2E40", margin: "0px 0px 8px" }}>
@@ -1112,7 +1116,7 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0px", textWrap: "pretty" }}>
-                {"The Family Law Act's aims are to meet children's best interests, including their safety, and to give effect to the UN Convention on the Rights of the Child. Courts weigh safety, the child's views and needs, and relationships with parents and others where safe. In complex NSW matters an Independent Children's Lawyer can be appointed, and will generally meet with a child aged five or over, unless the child does not want to or there are exceptional circumstances."}
+                {"Children's best interests, safety and wellbeing are central to parenting decisions. In appropriate circumstances, an Independent Children's Lawyer may be appointed to independently represent their best interests and provide an opportunity for their views to be heard."}
               </p>
             </div>
           </section>
@@ -1255,8 +1259,14 @@ export function Content() {
           <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.16", color: "#1A2E40", margin: "0px 0px 22px", textWrap: "pretty" }}>
             {"Clear costs from day one."}
           </h2>
+          <p style={{ fontSize: "18px", lineHeight: "1.7", color: "#3A4A56", maxWidth: "52ch", margin: "0px 0px 18px", textWrap: "pretty" }}>
+            {"We understand that managing legal costs is an important consideration, particularly when navigating decisions about your children."}
+          </p>
+          <p style={{ fontSize: "18px", lineHeight: "1.7", color: "#3A4A56", maxWidth: "52ch", margin: "0px 0px 18px", textWrap: "pretty" }}>
+            {"From your initial consultation, we explain how our fees are calculated, provide a written estimate of anticipated legal costs once the scope of your matter is understood, and keep you informed as your matter progresses."}
+          </p>
           <p style={{ fontSize: "18px", lineHeight: "1.7", color: "#3A4A56", maxWidth: "52ch", margin: "0px 0px 30px", textWrap: "pretty" }}>
-            {"Parenting matters vary enormously, so a published price list would mislead more than it helped. Instead we talk openly about cost from the very first conversation, and give you a written estimate for your situation before any work begins."}
+            {"Our focus is on achieving practical and sustainable parenting arrangements while ensuring that legal costs remain proportionate to the issues involved."}
           </p>
           <a href="#book" data-pick-topic="costs" style={{ fontSize: "16px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
             {"Talk to us about costs "}
@@ -1306,126 +1316,31 @@ export function Content() {
           </h2>
         </div>
         <div data-reveal="true" style={{ borderBottom: "1px solid #E8E4DC" }}>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"How long does the child custody process take in Sydney?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"If you reach agreement through mediation or negotiation, consent orders can often be approved within two to four months. Contested court cases commonly take 12 to 18 months from filing to final hearing, though urgent matters can be heard sooner. Most matters settle before a final hearing."}
-            </p>
-            <ReviewNote>LEGAL REVIEW · Tash (D-66): "two to four months" for consent orders and "12 to 18 months" from filing to final hearing are unverified timeframes. Confirm, soften or remove.</ReviewNote>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Do courts favour mothers in child custody cases in NSW?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"No. The law does not favour either parent because of gender. The court looks only at the child's best interests, and many fathers in Sydney have equal or primary care of their children."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Can I stop my ex-partner from seeing our children?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"Only in limited circumstances where there are serious safety concerns. The law recognises the benefit to children of a relationship with each parent, where that is safe. To limit or supervise the other parent's time, you would generally need evidence of family violence, abuse, substance misuse or another serious risk. If you are worried right now, call us and we will talk you through the options."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"What if my ex-partner will not follow our parenting agreement?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"If you have consent orders or parenting orders, you can apply to the court. Options include make-up time, fines, costs orders or, in serious cases, changes to the orders. A parenting plan on its own is not enforceable, so you would need to apply for consent orders or parenting orders."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"How much does a child custody lawyer cost in Sydney?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <div style={{ margin: "0px 0px 26px" }}>
-              <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 14px", maxWidth: "62ch" }}>
-                {"It depends mostly on how your matter is resolved. An agreement reached through mediation or negotiation costs far less than contested court proceedings, and every family's circumstances differ. We explain how we charge at your first consultation and give you a written estimate for your situation before any work begins."}
-              </p>
-              <a href="#book" data-pick-topic="costs" style={{ fontSize: "16px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                {"Talk to us about costs "}
-                <span data-arrow="true">
-                  {"→"}
+          {faqItems.map((f) => (
+            <details key={f.q} id={f.id} style={{ borderTop: "1px solid #E8E4DC" }}>
+              <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
+                {f.q}
+                <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
+                  {"+"}
                 </span>
-              </a>
-            </div>
-          </details>
-          <details id="faq-grandparents" style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Can grandparents apply to see their grandchildren in NSW?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"Yes. Grandparents and other people significant to a child can apply for parenting orders under the Family Law Act, provided spending time with them is in the child's best interests. We regularly help Sydney grandparents stay part of their grandchildren's lives after a family separates."}
-            </p>
-            <ReviewNote>CHECK · Tash (D-66): "We regularly help Sydney grandparents" is an unverified claim. Confirm or soften.</ReviewNote>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"At what age can a child decide which parent to live with in NSW?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"There is no set age. Courts consider children's views and weigh them according to maturity and understanding, so a teenager's views generally carry more weight than a young child's. Even so, the court makes the decision based on best interests, not preference alone."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Do I need to go to mediation before going to court in Sydney?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"In most cases, yes. You must attend Family Dispute Resolution and make a genuine effort to resolve things before filing for parenting orders. Exceptions include family violence, child abuse, urgency, or where one of you cannot take part effectively."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Can I move away with my children after separating?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"If a move would make it harder for your children to spend time with their other parent, you need that parent's agreement or a court order first. Moving without either can lead to an order for the children's return. Speak to us before you make firm plans."}
-            </p>
-          </details>
-          <details style={{ borderTop: "1px solid #E8E4DC" }}>
-            <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", padding: "24px 0px", fontFamily: "var(--font-serif)", fontSize: "21px", color: "#1A2E40" }}>
-              {"Do I need a lawyer for consent orders?"}
-              <span data-faq-plus="true" aria-hidden="true" style={{ flex: "0 0 auto", fontFamily: "var(--font-sans)", fontSize: "24px", color: "var(--accent)", transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-                {"+"}
-              </span>
-            </summary>
-            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: "0px 0px 26px", maxWidth: "62ch" }}>
-              {"You can apply without one, but the court must be satisfied the orders are in your children's best interests, and vague orders are hard to rely on later. We draft orders that are clear, practical and still work when circumstances change."}
-            </p>
-          </details>
+              </summary>
+              <div style={{ margin: "0px 0px 26px" }}>
+                {f.paras.map((t, i) => (
+                  <p key={i} style={{ fontSize: "17px", lineHeight: "1.7", color: "#4A5A66", margin: i === f.paras.length - 1 && !f.costsLink ? "0px" : "0px 0px 14px", maxWidth: "62ch" }}>
+                    {t}
+                  </p>
+                ))}
+                {f.costsLink ? (
+                  <a href="#book" data-pick-topic="costs" style={{ fontSize: "16px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                    {"Talk to us about costs "}
+                    <span data-arrow="true">
+                      {"→"}
+                    </span>
+                  </a>
+                ) : null}
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </section>
