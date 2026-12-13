@@ -118,7 +118,17 @@ for (const a of imported.articles as ImportedEntry[]) {
   const city: City = /melbourne|victoria/.test(a.slug) ? 'melbourne' : null;
   importedRoutes[`article:${a.slug}`] = { label: a.title, a: a.path, b: a.path, kind: 'article', city, indexable: true, status: 'live' };
 }
+/**
+ * People no longer at the firm (D-72). Their imported profiles are not served; each old URL
+ * 301s to Our people (export/REDIRECT-MAP.csv). The Our people page lists the nine who stay.
+ */
+export const RETIRED_PROFILES = new Set([
+  'anthony-saba', 'ashleigh-moran', 'bree-staines', 'jacinta-serafin', 'kate-frost-riskalla',
+  'kim-ford', 'kimia-degani', 'kristina-askew', 'melanie-morrow', 'nicole-jirathammakul',
+  'philip-kilazoglou', 'rebecca-belzer', 'samantha-lewis', 'sasha-ahmed', 'thomas-hobson',
+]);
 for (const p of imported.profiles as ImportedEntry[]) {
+  if (RETIRED_PROFILES.has(p.slug)) continue;
   importedRoutes[`profile:${p.slug}`] = { label: p.title, a: p.path, b: p.path, kind: 'profile', city: p.city ?? null, indexable: true, status: 'live' };
 }
 

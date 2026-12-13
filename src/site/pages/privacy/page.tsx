@@ -5,12 +5,12 @@
  * Built in the generic inner-page template (D-22), in the same style as the Disclaimer page.
  * The copy is Tash's (email "Website feedback - Disclaimer page", 13 Dec 2026) and replaces the
  * policy carried over from WordPress. Office addresses and phone numbers come from the office
- * config. Her "Email:" line for the Privacy Officer is left out until Ben confirms the address.
+ * config. The Privacy Officer email is the firm's general inbox (firmEmail), as Ben confirmed on 14 Dec 2026.
  */
 import type { ReactNode } from 'react';
 import type { PageModule } from '@/site/types';
 import { url, type RouteKey } from '@/config/routes';
-import { offices, type OfficeKey } from '@/config/offices';
+import { offices, firmEmail, type OfficeKey } from '@/config/offices';
 import { graph, webPageNode, breadcrumbNode } from '@/lib/schema';
 import { PageHero, Breadcrumb, Body, type CrumbItem } from '@/components/InnerPage';
 import { CtaBand } from '@/components/CtaBand';
@@ -225,7 +225,8 @@ function Content() {
         <p style={p}>If you have any questions about this Privacy Policy, wish to access or correct your personal information, or would like to raise a privacy concern, please contact:</p>
         <p style={block}>
           <span style={bold}>Privacy Officer</span><br />
-          Nolan Family Law &amp; Mediation
+          Nolan Family Law &amp; Mediation<br />
+          Email: <a href={`mailto:${firmEmail}`} style={bold}>{firmEmail}</a>
         </p>
         <Office office="sydney" />
         <Office office="melbourne" />

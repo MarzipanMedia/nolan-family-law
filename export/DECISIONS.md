@@ -436,6 +436,15 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Also answered (Q-6):* the firm offers shuttle mediation, and it cannot act for parties it has conducted a mediation for (Tash, 13 Dec). The Sydney mediation page says both.
 *Still open:* Tash's own Melbourne copy (hub mediation section) still says the Melbourne practice offers mediation in person or by video; Ben to check with Tash.
 
+### D-72 · 14 Dec 2026 · Ben · Decided
+**Four launch calls on Tash's 13 Dec amends.**
+1. *Privacy Officer email:* the firm's general inbox, info@nolanlawyers.com.au, held once as `firmEmail` in `src/config/offices.ts` and shown in the Privacy Policy's contact section.
+2. *People no longer at the firm:* the 15 imported profiles not on Tash's Our people list are not served (`RETIRED_PROFILES` in `routes.ts`), and each old URL 301s to `/our-team/` in both URL modes. A page about someone who has left would mislead callers, and the old URLs earn little (anthony-saba was the highest, 743 impressions in 12 months).
+3. *Sydney child custody H1:* Tash's "Child custody and parenting lawyers in Sydney". The title tag still leads with "Child Custody Lawyer Sydney".
+4. *"Accredited Specialist":* left off the Our people titles, in line with D-05. The imported profile pages for Sandra Banjamin and Christopher Kissoglou still list the accreditation in their body copy (as does Anastasia Simes's page, of the firm); unchanged here.
+*Evidence:* Ben, 14 Dec, "Yes, all four".
+*Watch:* Search Console "Not found" and redirect reports for the 15 profile URLs after launch (as D-18).
+
 ---
 
 ## Open questions (become decisions when answered)

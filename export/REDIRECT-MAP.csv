@@ -24,31 +24,31 @@ old_path,type,status_today,redirects_to_today,gsc_clicks_12m,gsc_impressions_12m
 /consent-orders/,page,200,,1,2653,KEEP,/consent-orders/,301,/sydney/consent-orders/,
 /how-to-prepare-for-mediation/,article,200,,7,1170,KEEP,/how-to-prepare-for-mediation/,KEEP,/how-to-prepare-for-mediation/,
 /prenuptial-agreement-melbourne/,page,301,/melbourne-family-law/prenuptial-agreement-melbourne/,3,858,301,/melbourne-family-law/prenuptial-agreement-melbourne/,301,/melbourne/prenuptial-agreements/,Existing redirect: recreate on the new platform
-/our-team/anthony-saba/,profile,200,,4,743,KEEP,/our-team/anthony-saba/,KEEP,/our-team/anthony-saba/,
-/samantha-lewis/,profile,200,,8,589,KEEP,/samantha-lewis/,KEEP,/samantha-lewis/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/our-team/anthony-saba/,profile,200,,4,743,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
+/samantha-lewis/,profile,200,,8,589,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /collaborative-family-lawyer-sydney/,page,200,,1,406,KEEP,/collaborative-family-lawyer-sydney/,301,/sydney/collaborative-family-law/,
 /your-essential-checklist-when-getting-a-divorce/,article,200,,1,388,KEEP,/your-essential-checklist-when-getting-a-divorce/,KEEP,/your-essential-checklist-when-getting-a-divorce/,
 /melbourne-family-law/child-custody-lawyer-melbourne/,page,200,,0,330,KEEP,/melbourne-family-law/child-custody-lawyer-melbourne/,301,/melbourne/child-custody-lawyer/,
-/our-team/melanie-morrow/,profile,200,,0,265,KEEP,/our-team/melanie-morrow/,KEEP,/our-team/melanie-morrow/,
+/our-team/melanie-morrow/,profile,200,,0,265,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /property-settlements/,page,301,/property-settlement/,0,172,301,/property-settlement/,301,/sydney/property-settlement/,Existing redirect: recreate on the new platform
 /inheritances-in-family-law/,article,200,,0,166,KEEP,/inheritances-in-family-law/,KEEP,/inheritances-in-family-law/,
-/our-team/ashleigh-moran/,profile,200,,0,165,KEEP,/our-team/ashleigh-moran/,KEEP,/our-team/ashleigh-moran/,
+/our-team/ashleigh-moran/,profile,200,,0,165,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /our-team/jessica-swain/,profile,200,,2,135,KEEP,/our-team/jessica-swain/,KEEP,/our-team/jessica-swain/,
-/our-team/thomas-hobson/,profile,200,,1,130,KEEP,/our-team/thomas-hobson/,KEEP,/our-team/thomas-hobson/,
+/our-team/thomas-hobson/,profile,200,,1,130,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /our-team/our-team/,profile,301,/our-team/ashleigh-moran/,2,123,301,/our-team/,301,/our-team/,BUG today: redirects to Ashleigh Moran's profile. Fix to /our-team/
 /our-team/christopher-kissoglou/,profile,200,,3,98,KEEP,/our-team/christopher-kissoglou/,KEEP,/our-team/christopher-kissoglou/,
-/kate-frost-riskalla/,profile,200,,2,96,KEEP,/kate-frost-riskalla/,KEEP,/kate-frost-riskalla/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/kate-frost-riskalla/,profile,200,,2,96,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /our-team/sandra-banjamin/,profile,200,,0,90,KEEP,/our-team/sandra-banjamin/,KEEP,/our-team/sandra-banjamin/,
-/kim-ford/,profile,200,,0,67,KEEP,/kim-ford/,KEEP,/kim-ford/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/kim-ford/,profile,200,,0,67,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /stamp-duty-exemptions-in-family-law-property-settlements/,article,200,,0,65,KEEP,/stamp-duty-exemptions-in-family-law-property-settlements/,KEEP,/stamp-duty-exemptions-in-family-law-property-settlements/,
 /thats-not-fair-the-truth-about-dividing-your-assets-during-a-separation/,article,200,,0,61,KEEP,/thats-not-fair-the-truth-about-dividing-your-assets-during-a-separation/,KEEP,/thats-not-fair-the-truth-about-dividing-your-assets-during-a-separation/,
 /wp-content/uploads/2023/10/The-Ultimate-Divorce-Checklist-A-Step-By-Step-Guide-To-Divorce.pdf,file,404,,1,33,301,/your-essential-checklist-when-getting-a-divorce/,301,/your-essential-checklist-when-getting-a-divorce/,404 today. Better: restore the PDF (lead magnet) and keep this path
 /separation-checklist-melbourne/,article,200,,0,32,KEEP,/separation-checklist-melbourne/,KEEP,/separation-checklist-melbourne/,
 /our-team/chad-zarif/,profile,200,,0,32,KEEP,/our-team/chad-zarif/,KEEP,/our-team/chad-zarif/,
 /property-settlement/,page,200,,0,31,KEEP,/property-settlement/,301,/sydney/property-settlement/,
-/kristina-askew/,profile,200,,1,30,KEEP,/kristina-askew/,KEEP,/kristina-askew/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/kristina-askew/,profile,200,,1,30,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /do-i-have-to-pay-spousal-maintenance/,article,200,,0,30,KEEP,/do-i-have-to-pay-spousal-maintenance/,KEEP,/do-i-have-to-pay-spousal-maintenance/,
-/sasha-ahmed/,profile,200,,0,30,KEEP,/sasha-ahmed/,KEEP,/sasha-ahmed/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/sasha-ahmed/,profile,200,,0,30,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /our-team/anastasia-simes/,profile,200,,0,30,KEEP,/our-team/anastasia-simes/,KEEP,/our-team/anastasia-simes/,
 /child-support-the-fundamentals/,article,200,,,,KEEP,/child-support-the-fundamentals/,KEEP,/child-support-the-fundamentals/,
 /how-do-private-child-support-agreements-work-for-separated-parents/,article,200,,,,KEEP,/how-do-private-child-support-agreements-work-for-separated-parents/,KEEP,/how-do-private-child-support-agreements-work-for-separated-parents/,
@@ -56,14 +56,14 @@ old_path,type,status_today,redirects_to_today,gsc_clicks_12m,gsc_impressions_12m
 /family-law-property-settlements-is-a-50-50-split-the-starting-point/,article,200,,,,KEEP,/family-law-property-settlements-is-a-50-50-split-the-starting-point/,KEEP,/family-law-property-settlements-is-a-50-50-split-the-starting-point/,
 /mothers-day-for-separated-mums/,article,200,,,,KEEP,/mothers-day-for-separated-mums/,KEEP,/mothers-day-for-separated-mums/,
 /things-to-consider-when-partners-separate/,article,200,,,,KEEP,/things-to-consider-when-partners-separate/,KEEP,/things-to-consider-when-partners-separate/,
-/rebecca-belzer/,profile,200,,,,KEEP,/rebecca-belzer/,KEEP,/rebecca-belzer/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
-/our-team/bree-staines/,profile,200,,,,KEEP,/our-team/bree-staines/,KEEP,/our-team/bree-staines/,
+/rebecca-belzer/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
+/our-team/bree-staines/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /our-work-grid-2/,theme demo,200,,,,410,,410,,WordPress theme demo page with placeholder text. Remove from sitemap
 /overseas-child-abduction/,article,200,,,,KEEP,/overseas-child-abduction/,KEEP,/overseas-child-abduction/,
 /what-happens-to-your-super-when-you-separate/,article,200,,,,KEEP,/what-happens-to-your-super-when-you-separate/,KEEP,/what-happens-to-your-super-when-you-separate/,
 /domestic-violence/,page,200,,,,KEEP,/domestic-violence/,301,/sydney/domestic-violence/,
 /co-parenting-at-christmas-your-options-for-a-stress-free-holiday-season/,article,200,,,,KEEP,/co-parenting-at-christmas-your-options-for-a-stress-free-holiday-season/,KEEP,/co-parenting-at-christmas-your-options-for-a-stress-free-holiday-season/,
-/philip-kilazoglou/,profile,200,,,,KEEP,/philip-kilazoglou/,KEEP,/philip-kilazoglou/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/philip-kilazoglou/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /negotiating-parenting-arrangements-without-going-to-court/,article,200,,,,KEEP,/negotiating-parenting-arrangements-without-going-to-court/,KEEP,/negotiating-parenting-arrangements-without-going-to-court/,
 /about-us/doyles-recommended/,page,200,,,,KEEP,/about-us/doyles-recommended/,KEEP,/about-us/doyles-recommended/,
 /divorce/,article,301,/divorce-lawyer/,,,301,/divorce-lawyer/,301,/sydney/divorce-lawyer/,Existing redirect: recreate on the new platform
@@ -86,13 +86,13 @@ old_path,type,status_today,redirects_to_today,gsc_clicks_12m,gsc_impressions_12m
 /the-divorce-process-explained/,article,200,,,,KEEP,/the-divorce-process-explained/,KEEP,/the-divorce-process-explained/,
 /grandparents-your-rights-to-see-your-grandchildren/,article,200,,,,KEEP,/grandparents-your-rights-to-see-your-grandchildren/,KEEP,/grandparents-your-rights-to-see-your-grandchildren/,
 /fees/,page,404,,,,NEW PAGE,/fees/,KEEP,/fees/,New page in the rebuild
-/our-team/kimia-degani/,profile,200,,,,KEEP,/our-team/kimia-degani/,KEEP,/our-team/kimia-degani/,
+/our-team/kimia-degani/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /privacy-policy/,page,200,,,,KEEP,/privacy-policy/,KEEP,/privacy-policy/,
 /parenting-arrangements-post-separation/,article,200,,,,KEEP,/parenting-arrangements-post-separation/,KEEP,/parenting-arrangements-post-separation/,
-/jacinta-serafin/,profile,200,,,,KEEP,/jacinta-serafin/,KEEP,/jacinta-serafin/,Profile stays at its root-level URL under both options (profiles earn about a third of clicks; tidying the path is not worth the risk)
+/jacinta-serafin/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /parenting-agreements/,page,301,/child-custody-lawyer-sydney/,,,301,/child-custody-lawyer-sydney/,301,/sydney/child-custody-lawyer/,Existing redirect: recreate on the new platform
 /mediation/,page,404,,,,301,/sydney-family-law-mediation/,301,/sydney/mediation/,Safety net: the homepage and child custody prototypes link here
-/our-team/nicole-jirathammakul/,profile,200,,,,KEEP,/our-team/nicole-jirathammakul/,KEEP,/our-team/nicole-jirathammakul/,
+/our-team/nicole-jirathammakul/,profile,200,,,,301,/our-team/,301,/our-team/,No longer at the firm (D-72): 301 to Our people
 /binding-financial-agreements-are-they-worth-the-paper-theyre-written-on/,article,200,,,,KEEP,/binding-financial-agreements-are-they-worth-the-paper-theyre-written-on/,KEEP,/binding-financial-agreements-are-they-worth-the-paper-theyre-written-on/,
 /our-team/thomas-hughes/,profile,200,,,,KEEP,/our-team/thomas-hughes/,KEEP,/our-team/thomas-hughes/,
 /our-team/amy-sultana/,profile,200,,,,KEEP,/our-team/amy-sultana/,KEEP,/our-team/amy-sultana/,
