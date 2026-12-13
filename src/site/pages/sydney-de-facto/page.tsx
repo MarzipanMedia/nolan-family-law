@@ -27,7 +27,7 @@ export const sydneyDeFacto: PageModule = {
   menuCta: 'Talk to us',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-27', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
       {
@@ -44,8 +44,6 @@ export const sydneyDeFacto: PageModule = {
       personNode('tash', {
         knowsAbout: ['De facto relationships', 'Property settlement', 'Spousal maintenance', 'Parenting arrangements', 'Binding financial agreements', 'Family law mediation'],
       }),
-      // The node from the Sydney mediation page, unchanged.
-      personNode('jessica'),
       // Read off the visible FAQ, so the schema is worded exactly as the page (D-47).
       faqNode(key, faq),
     ),

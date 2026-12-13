@@ -28,14 +28,25 @@ export function Content() {
             {"Prenups and binding financial agreements in Melbourne"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0 0 20px", textWrap: "pretty" }}>
-            {"You are planning a life together, and somewhere between the venue and the guest list one of you has raised the question of a prenup. Perhaps there is a home you bought on your own, a share in a family business, or an inheritance your parents would like kept in the family."}
+            {"Entering into a new relationship, planning a marriage or building a life together can be an opportunity to establish clarity around your financial arrangements and future expectations."}
           </p>
           <div data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0 0 38px", maxWidth: "56ch" }}>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"It is an awkward conversation, and it is easy to put off. Yet leaving it late is exactly what puts an agreement at risk, and leaving it out altogether means that, if the relationship ever ends, the Family Law Act and possibly a court decide what happens to everything you have built."}
+              {"Whether you wish to protect assets acquired before your relationship, preserve an inheritance, safeguard business interests or establish greater financial certainty for both parties, a Binding Financial Agreement can form an important part of your broader financial planning."}
             </p>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"A binding financial agreement lets the two of you decide those questions now, on your own terms. Our Melbourne office helps couples put agreements in place properly, with enough time, clear advice and a document built to hold."}
+              {"Commonly referred to as a prenup, a Binding Financial Agreement can be entered into before, during or after a marriage or de facto relationship. It allows you to establish how property and financial matters will be dealt with, subject to certain legal requirements."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"At Nolan Family Law & Mediation, our Melbourne family lawyers provide considered, strategic advice on the preparation, review and negotiation of Binding Financial Agreements. We advise clients with a broad range of financial circumstances, including complex business interests, corporate structures, family trusts and intergenerational wealth."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Led by Partner Anastasia Simes and based at "}
+              {offices.melbourne.streetShort}
+              {" in the Melbourne CBD, our Melbourne team provides personalised legal advice tailored to your individual circumstances, financial objectives and long-term interests."}
+            </p>
+            <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
+              {"Our approach is to help you establish financial clarity and certainty through careful planning, comprehensive advice and considered drafting."}
             </p>
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
@@ -47,6 +58,7 @@ export function Content() {
               {offices.melbourne.phoneDisplay}
             </PhoneLink>
           </div>
+          <ReviewNote>{"SEO · H1, title tag and meta description unchanged: Tash's heading line matches the H1 word for word. CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Hero copy is Tash's intro; her line \"Protecting your financial interests. Planning for your future with confidence.\" is the strapline under the byline, as on the Sydney page. The three points under Anastasia's photo are Tash's new banner."}</ReviewNote>
         </div>
         <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
           <div data-clip="true" style={{ position: "relative", overflow: "hidden", borderRadius: "3px", aspectRatio: "4 / 4.2", maxHeight: "560px", background: "linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)" }}>
@@ -63,17 +75,17 @@ export function Content() {
           <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 100px), 1fr))", gap: "1px", background: "#E8E4DC", border: "1px solid #E8E4DC", borderRadius: "3px", overflow: "hidden" }}>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Before or after the wedding"}
+                {"Asset protection and financial certainty"}
               </div>
             </div>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"De facto couples too"}
+                {"Tailored agreements and independent legal advice"}
               </div>
             </div>
             <div style={{ background: "#FEFDFB", padding: "16px 18px" }}>
               <div style={{ fontSize: "14px", fontWeight: "600", color: "#1A2E40" }}>
-                {"Bourke Street or by video"}
+                {"Melbourne CBD or video consultations"}
               </div>
             </div>
           </div>
@@ -110,22 +122,40 @@ export function Content() {
             <a href={url("profile:tash-nolan")} style={{ color: "#1A2E40", fontWeight: "600" }}>
               {"Tash Nolan"}
             </a>
-            {", Principal · Updated November 2026"}
+            {", Principal · Updated December 2026"}
           </span>
         </nav>
         <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(26px, 3.2vw, 36px)", lineHeight: "1.2", color: "#1A2E40", margin: "0 0 40px", maxWidth: "30ch", textWrap: "pretty" }}>
-          {"Agreeing now, calmly, on what happens to your property if things change."}
+          {"Protecting your financial interests. Planning for your future with confidence."}
         </h2>
-        <aside aria-labelledby="quick-answer" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px 56px", padding: "40px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
+        <aside aria-labelledby="quick-answer" data-screen-label="Quick Answer" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px 56px", padding: "40px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
           <div>
-            <div id="quick-answer" style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "14px" }}>
+            <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "14px" }}>
               {"Quick answer"}
             </div>
+            <h3 id="quick-answer" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "0", textWrap: "pretty" }}>
+              {"What is a prenup, and is it binding?"}
+            </h3>
           </div>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"In Victoria, a prenup is a binding financial agreement made under the federal Family Law Act 1975. It records how property, money and superannuation will be divided if a marriage or de facto relationship ends. It is binding only if both partners receive independent legal advice from separate lawyers before signing and the other formal requirements of the Act are met. Signing well before a wedding, with full financial disclosure, makes an agreement far harder to challenge. A prenup does not cover parenting arrangements and it does not take the place of a will."}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "62ch" }}>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A prenuptial agreement, commonly referred to as a prenup, is a type of Binding Financial Agreement made under the Family Law Act 1975."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement allows you to establish how your assets, liabilities, superannuation and maintenance will be dealt with in the event of separation. Agreements can be entered into before, during or after a marriage or de facto relationship."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"For an agreement to be binding, specific legal requirements must be satisfied, including the requirement for each party to obtain independent legal advice before signing."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"Comprehensive financial disclosure, careful drafting and allowing sufficient time for negotiation and independent legal advice are important considerations in reducing the risk of a future challenge."}
+            </p>
+            <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement does not determine parenting arrangements or replace a will, but it can form an important part of your broader financial and estate planning arrangements."}
+            </p>
+          </div>
         </aside>
+        <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Tash asked for a question in this box and rewrote the answer. CHECK · Ben: the question \"What is a prenup, and is it binding?\" is ours, worded as on the Sydney page (Tash gave none)."}</ReviewNote>
       </div>
     </section>
 
@@ -408,7 +438,7 @@ export function Content() {
             <div data-reveal="true" style={{ overflowX: "auto", marginBottom: "28px", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <table style={{ width: "100%", minWidth: "560px", borderCollapse: "collapse", fontSize: "16px", background: "#FEFDFB" }}>
                 <caption style={{ captionSide: "top", textAlign: "left", padding: "18px 22px 0", fontSize: "14px", color: "#4A5A66" }}>
-                  {"When a financial agreement can be made, and the section of the Family Law Act that applies"}
+                  {"When a Binding Financial Agreement can be made"}
                 </caption>
                 <thead>
                   <tr>
@@ -426,7 +456,7 @@ export function Content() {
                 <tbody>
                   <tr>
                     <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
-                      {"Before the relationship formally begins"}
+                      {"Before marriage or commencing a de facto relationship"}
                     </th>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
                       {"Section 90B"}
@@ -447,14 +477,25 @@ export function Content() {
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", verticalAlign: "top" }}>
+                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
                       {"After separation"}
                     </th>
+                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
+                      {"Section 90C (before divorce becomes final)"}
+                    </td>
+                    <td style={{ padding: "15px 22px", color: "#2C3E50", borderBottom: "1px solid #E8E4DC", verticalAlign: "top" }}>
+                      {"Section 90UD"}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" style={{ textAlign: "left", padding: "15px 22px", fontWeight: "600", color: "#1A2E40", verticalAlign: "top" }}>
+                      {"After divorce"}
+                    </th>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"Section 90D (after a divorce order)"}
+                      {"Section 90D"}
                     </td>
                     <td style={{ padding: "15px 22px", color: "#2C3E50", verticalAlign: "top" }}>
-                      {"Section 90UD"}
+                      {"Not applicable"}
                     </td>
                   </tr>
                 </tbody>
@@ -471,95 +512,146 @@ export function Content() {
                 {"A prenup is a federal financial agreement that can be signed before, during or after a marriage or de facto relationship. Victorian law matters for what surrounds it."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the six sections and how the table frames them (90D after a divorce order; 90C also covers after separation but before divorce); superannuation splitting under an agreement."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Table updated to Tash's version: section 90C covers agreements made after separation but before divorce becomes final, and section 90D after divorce. The sentence above the table (\"four points\") now matches its four rows. Tash gave no other changes to this section. LEGAL REVIEW · Tash: superannuation splitting under an agreement (paragraph below the table)."}</ReviewNote>
           </section>
 
           {/* ── What makes it binding ── */}
           <section id="binding" data-screen-label="What makes it binding" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What makes a prenup binding, and what gets one set aside?"}
+              {"What makes a prenup legally binding, and can it be challenged?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"An agreement only binds you if the Family Law Act's formal steps are followed exactly. Under section 90G, both of you must sign it. Before signing, each of you must receive independent legal advice from your own lawyer about how the agreement affects your rights and its advantages and disadvantages to you at that time. Each lawyer gives their client a signed statement confirming that advice was given, and a copy of each statement goes to the other partner or their lawyer. After signing, each of you receives the original or a copy. The Act does not require the agreement to be witnessed, and it is not filed with a court."}
+              {"A Binding Financial Agreement must satisfy specific legal requirements under Australian family law."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Even an agreement that ticks every box can be set aside in the circumstances listed in section 90K. They include fraud, which covers failing to disclose something material about your finances; an agreement made under duress, undue influence or through unconscionable conduct; an agreement that has become impracticable to carry out; and a material change relating to the care of a child that would cause hardship if the agreement stood."}
+              {"Importantly, each party must obtain independent legal advice before signing the agreement. This advice must address the effect of the agreement on their legal rights and the advantages and disadvantages of entering into it at that time."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Both parties must sign the agreement, and the required legal advice statements must be provided."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Can a Binding Financial Agreement be set aside?"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Even where the formal requirements have been satisfied, a Binding Financial Agreement may be set aside by the Court in certain circumstances, including:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Fraud, including the non-disclosure of material financial information."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Duress, undue influence or unconscionable conduct."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Circumstances arising after the agreement was made that make it impracticable to carry out."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"A material change in circumstances relating to the care, welfare or development of a child that would result in hardship if the agreement remained in effect."}
+              </li>
+            </ul>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Why timing and preparation matter"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The High Court decision in "}
+              <a href="https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/thorne-v-kennedy" target="_blank" rel="noopener" style={{ fontWeight: "600" }}>
+                <em>{"Thorne v Kennedy"}</em>
+                {" [2017] HCA 49"}
+              </a>
+              {" highlights the importance of allowing sufficient time for each party to consider the agreement, obtain independent legal advice and make an informed decision without undue pressure."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Careful drafting, comprehensive financial disclosure and allowing adequate time for advice and negotiation are important steps in reducing the risk of a future challenge."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"The case that shapes how we time agreements is "}
-              <span style={{ fontWeight: "600", color: "#1A2E40" }}>
-                {"Thorne v Kennedy [2017] HCA 49"}
-              </span>
-              {". The High Court set aside agreements that one partner signed in the days around her wedding, after her own lawyer had advised her not to, because of the pressure she was under at the time. The lesson is simple: an agreement signed under the weight of a looming wedding date is vulnerable, however carefully it is drafted."}
+              {"Our Melbourne family lawyers take a considered and thorough approach to preparing, reviewing and negotiating Binding Financial Agreements, with a focus on protecting your financial interests and achieving greater long-term certainty."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Separate lawyers, signed advice statements, full disclosure and time without pressure are what make an agreement hold. Thorne v Kennedy is why the week before a wedding is never enough."}
+                {"Independent legal advice, comprehensive financial disclosure, careful drafting and sufficient time to consider an agreement without undue pressure are important safeguards in reducing the risk of a future challenge."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 90G elements, including 90G(1)(ca); \"not witnessed\" and \"not filed with a court\" wording; the section 90K grounds as listed; the Thorne v Kennedy summary (timing, independent advice against signing, undue influence and unconscionable conduct)."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Thorne v Kennedy links to the High Court judgment page, as on the Sydney page (Tash's copy gives the case name without a link)."}</ReviewNote>
           </section>
 
           {/* ── De facto and registered relationships ── */}
           <section id="defacto" data-screen-label="De facto and registered relationships" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Do de facto couples in Victoria need a prenup?"}
+              {"Should de facto couples in Victoria consider a Binding Financial Agreement?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Many people searching for a prenup in Melbourne are not planning to marry. They are moving in together, buying a first home, or have been together for years without seeing the need for a wedding."}
+              {"You do not need to be planning a marriage to benefit from a Binding Financial Agreement."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Victoria referred its powers over de facto property matters to the Commonwealth, so de facto couples who separated on or after 1 March 2009 are covered by the Family Law Act in much the same way as married couples. A de facto couple makes a financial agreement under Part VIIIAB of the Act, not under a state law, and the requirements for it to be binding are in section 90UJ, which mirrors section 90G."}
+              {"Whether you are moving in together, purchasing property jointly or have been in an established de facto relationship for several years, a Binding Financial Agreement can help protect your financial interests and establish greater certainty about your future."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Under Australian family law, eligible de facto couples have similar financial rights and obligations to married couples following separation. Financial agreements for de facto couples are subject to similar legal requirements, including the requirement for each party to obtain independent legal advice before signing."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"In Victoria, couples can also register their relationship under the Relationships Act 2008. Registration may have important legal implications, including eligibility to seek a property settlement even where the relationship has lasted less than two years."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Whether or not you choose to register your relationship, a Binding Financial Agreement can be a valuable part of your broader financial planning."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"Victoria also allows couples to register their relationship under the Relationships Act 2008. Registration matters more than many people realise. Ordinarily, a de facto partner can apply for a property order only if the relationship lasted at least two years, or another condition applies, such as having a child together. A relationship registered under a state law like Victoria's can meet that threshold on its own. If you are registering, it is a natural moment to think about an agreement as well."}
+              {"Our Melbourne family lawyers can advise you on the legal implications of entering into a de facto relationship and prepare a tailored agreement that reflects your financial circumstances, objectives and long-term interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"De facto couples in Victoria use the same federal agreements as married couples. Registering your relationship can bring you within the Family Law Act sooner, so plan both together."}
+                {"Binding Financial Agreements are available to de facto couples as well as married couples. They can help protect your financial interests and provide greater certainty, regardless of whether your relationship is registered."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the 1 March 2009 wording (matches the hub); Part VIIIAB and section 90UJ; section 90SB and whether Victorian registration satisfies it; whether to name Births, Deaths and Marriages Victoria."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── Your will and estate ── */}
           <section id="wills" data-screen-label="Your will and estate" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"Does a prenup affect my will in Victoria?"}
+              {"How does a prenup affect my will in Victoria?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"This is the part of the picture couples most often miss."}
+              {"A Binding Financial Agreement and a will serve different purposes, but both can form important parts of your broader financial and estate planning arrangements."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"The effect of marriage and divorce on your will"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"In Victoria, marriage generally revokes an existing will, subject to certain exceptions, including where the will was made in contemplation of that marriage."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <span style={{ fontWeight: "600", color: "#1A2E40" }}>
-                {"Marriage can cancel your will."}
-              </span>
-              {" Under section 13 of the Wills Act 1997 (Vic), a will made before a marriage is generally revoked by that marriage, unless it was made in contemplation of it. If you have a will that leaves your home or business to your children from an earlier relationship and you then marry, that will may no longer stand. Divorce has its own effect: it generally revokes gifts to a former spouse and their appointment as executor, unless the will shows a different intention."}
+              {"Divorce also has legal implications for your will, generally revoking provisions benefiting your former spouse and their appointment as executor. Separation alone does not have the same effect."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              <span style={{ fontWeight: "600", color: "#1A2E40" }}>
-                {"An agreement deals with separation, not with death."}
-              </span>
-              {" A financial agreement sets out what happens if the relationship ends. The Family Law Act provides that an agreement continues to operate if one of you dies, but it does not stop a family provision claim under Part IV of the Administration and Probate Act 1958 (Vic), a separate system that lets certain people ask the Supreme Court for a share of an estate. What you have agreed may be relevant to such a claim, but it does not decide it."}
+              {"Reviewing your will is particularly important if you are entering a second marriage, have children from a previous relationship or wish to preserve established assets or intergenerational wealth."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"How a Binding Financial Agreement works alongside your will"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement primarily addresses financial arrangements in the event of separation. While an agreement can continue to operate following the death of a party, it does not replace a will or prevent an eligible person from making a family provision claim against an estate in Victoria."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Careful consideration should therefore be given to how your Binding Financial Agreement and estate planning arrangements work together to reflect your long-term financial objectives and wishes."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"The practical answer is to treat the agreement and your wills as one piece of planning. Anastasia drafts wills as well as financial agreements, so the two can be looked at side by side, with each of you still taking your own independent advice on the agreement."}
+              {"Anastasia Simes, Partner of our Melbourne practice, has experience in both Binding Financial Agreements and wills. This broader legal perspective allows us to consider your financial arrangements in the context of your wider estate planning objectives, particularly where complex financial structures, blended families or intergenerational wealth are involved."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"In Victoria, getting married can revoke your existing will, and a prenup does not prevent an estate claim. Update your wills when you sign your agreement."}
+                {"A Binding Financial Agreement complements, rather than replaces, your will. We recommend reviewing both as part of your broader financial and estate planning arrangements."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 13 and the \"in contemplation\" exception; the divorce effect (section 14); section 90H; how far an agreement can bear on a Part IV claim. CHECK · Ben: Anastasia is happy to be named for wills."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Tash's copy names Anastasia for wills, which closes the earlier check."}</ReviewNote>
           </section>
 
           {/* ── Mid-page prompt ── (shared with the hubs, D-31) */}
@@ -568,23 +660,58 @@ export function Content() {
           {/* ── Property and duty ── */}
           <section id="property" data-screen-label="Property and duty" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"How does a prenup deal with property, and is duty payable?"}
+              {"How does a prenup deal with property, and is stamp duty payable?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Most agreements centre on property: a home owned before the relationship, a property bought together, a family business, or land that has been in one family for generations. A good agreement says plainly who keeps what, how any increase in value is treated, and what happens if one of you contributes to a property the other owns. Where a family trust or company is involved, the agreement needs to deal with your interest in it carefully, and the wider family's advisers may need to be involved."}
+              {"A Binding Financial Agreement can provide greater certainty about how property and financial interests will be dealt with in the event of separation."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"An agreement can be tailored to address a range of financial arrangements, including:"}
+            </p>
+            <ul data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", paddingLeft: "1.3em", textWrap: "pretty" }}>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Property and assets acquired before the relationship."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Property purchased jointly during the relationship."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Business interests, companies and family trusts."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Inheritances, family gifts and intergenerational wealth."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Increases in the value of assets during the relationship."}
+              </li>
+              <li style={{ margin: "0 0 8px" }}>
+                {"Financial contributions made towards property owned by the other partner."}
+              </li>
+            </ul>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Where complex financial structures are involved, careful drafting is particularly important. We can work alongside your accountants, financial advisers and other professional advisers to ensure your agreement takes into account your broader financial and commercial arrangements."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Stamp duty on property transfers in Victoria"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"If a Binding Financial Agreement is implemented following separation, it may involve transferring ownership of property between the parties."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"In Victoria, eligible property transfers arising from the breakdown of a marriage or de facto relationship may be exempt from land transfer duty, commonly known as stamp duty. This exemption may extend to the family home, investment properties and other real estate, provided the relevant legislative requirements are satisfied."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"If an agreement is ever carried out, property may need to change hands. In Victoria, a transfer made solely because a marriage or domestic relationship has broken down can be exempt from land transfer duty. The State Revenue Office explains that the exemption covers transfers to either partner, to dependent children, or to a trustee for any of them, where no-one else takes an interest. Whether it applies to your transfer depends on the facts, so treat this as general information and confirm it with the State Revenue Office at the time."}
+              {"Our Melbourne family lawyers can advise you on the potential duty implications of your proposed financial arrangements and ensure these are considered when structuring your agreement, obtaining expert advice where appropriate."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Your agreement should be clear about each property and business interest. If property later changes hands because the relationship has ended, Victorian duty may not apply, but check with the State Revenue Office."}
+                {"A Binding Financial Agreement can help protect property, business interests and family wealth. Eligible property transfers following separation may also be exempt from Victorian stamp duty."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: Duties Act 2000 (Vic) section 44, and that a transfer under a financial agreement (not only court orders) can qualify; the trust and company sentence."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. CHECK · Ben: the last sentence before the In short box reads \"obtaining expert advice\"; Tash's word there is the one the site does not use (D-05), changed as \"expert valuation\" was elsewhere."}</ReviewNote>
           </section>
 
           {/* ── What it can't do ── */}
@@ -593,20 +720,41 @@ export function Content() {
               {"What can't a prenup do?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"A financial agreement can't decide where your children live or how much time they spend with each of you. Parenting arrangements are always worked out separately, based on the children's best interests at the time."}
+              {"While a Binding Financial Agreement can provide greater certainty about your financial arrangements, there are certain matters it cannot determine."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Parenting arrangements"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement cannot determine where your children will live, how much time they will spend with each parent or how decisions about their upbringing will be made."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Parenting arrangements are dealt with separately, with the children's best interests as the priority."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Child support"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Child support is governed by separate legislation and cannot simply be excluded through a Binding Financial Agreement. Parents may, however, formalise their child support arrangements through a separate Binding Child Support Agreement."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Spousal and de facto partner maintenance"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"A Binding Financial Agreement can include provisions limiting or excluding maintenance. However, Australian family law places certain restrictions on the effectiveness of these provisions, particularly where a party is unable to support themselves without relying on an income-tested government benefit."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"Child support is also dealt with separately from a financial agreement, through Services Australia and the child support legislation. And an agreement that tries to rule out spousal maintenance has a limit built into the Act: such a provision has no effect if, when it comes into play, the partner concerned could not support themselves without an income-tested government payment."}
+              {"Our Melbourne family lawyers can advise you on the scope and limitations of a Binding Financial Agreement and how best to structure it to protect your financial interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Prenups cover money and property between the two of you. Children's arrangements and child support sit outside them."}
+                {"A Binding Financial Agreement addresses financial matters between partners. Parenting arrangements and child support are dealt with separately, and provisions excluding maintenance are subject to legal limitations."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: section 90F wording; child support kept to \"dealt with separately\"."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec."}</ReviewNote>
           </section>
 
           {/* ── If you've been asked to sign one ── */}
@@ -615,44 +763,85 @@ export function Content() {
               {"My partner has asked me to sign a prenup. What should I do?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Being handed an agreement can feel unsettling, especially if a wedding is close. You are not expected to sign anything you do not understand, and the law requires you to have your own lawyer, at a different firm from your partner's, before you sign."}
+              {"Being presented with a Binding Financial Agreement can raise questions about your financial security and what the proposed agreement may mean for your future. Taking the time to understand its terms and obtain independent legal advice is an important first step."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Your lawyer will explain how the agreement affects your legal rights, the advantages and disadvantages of entering into it, and the potential financial implications for you."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"You are not obliged to accept the agreement in the form in which it is presented. There may be provisions that require clarification, further financial disclosure or negotiation to better protect your interests."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"It is important that you have sufficient time to consider the agreement, obtain advice and make an informed decision without undue pressure."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"Your lawyer's job is to explain what the agreement means for you, whether it is fair to you, and what you might ask to change. Many agreements are improved by that conversation. If you feel rushed or pressured, say so: time is one of the things that protects you both. Our Melbourne team regularly acts for the partner who receives an agreement, as well as the one who proposes it."}
+              {"Our Melbourne family lawyers regularly assist clients who have been presented with a proposed Binding Financial Agreement. We provide considered, independent advice and assist you in negotiating terms that reflect your individual circumstances and financial interests."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Take your time, get your own lawyer, and ask questions. A fair agreement is one you both understand."}
+                {"Obtain independent legal advice before signing a prenup. Take the time to understand its implications and negotiate its terms where appropriate."}
               </p>
             </div>
-            <ReviewNote>{"CHECK · Ben: confirm the last sentence (\"regularly acts for the partner who receives an agreement\") with Anastasia, or soften to \"can act for\"."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Tash's own wording (\"regularly assist clients who have been presented with\" an agreement) closes the earlier check."}</ReviewNote>
           </section>
 
           {/* ── How it works with us ── */}
           <section id="process" data-screen-label="How it works with us" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"How does the process work with our Melbourne office?"}
+              {"What is the process for preparing a prenup with our Melbourne team?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Every agreement is different, but the stages are much the same."}
+              {"Every Binding Financial Agreement is tailored to your individual circumstances, financial arrangements and long-term objectives. While the complexity of each agreement will differ, the process generally involves the following stages."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Initial consultation"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We begin with a confidential consultation at our Bourke Street office in the Melbourne CBD or by video conference. We take the time to understand your financial circumstances, what you wish to protect and your objectives for the agreement. We explain your legal options and recommend an approach tailored to your needs."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Financial disclosure"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Both parties should provide full and frank financial disclosure, including details of their assets, liabilities, income, superannuation, business interests and other financial resources, together with relevant supporting documentation."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"It starts with a confidential first conversation, at Bourke Street or by video if you are elsewhere in Victoria. We talk through what you want to protect and why, and what your partner is likely to need to feel the agreement is fair to them. Your partner will need their own lawyer at a different firm. That is a legal requirement, and it is also what protects you both."}
+              {"Comprehensive financial disclosure is an important part of preparing a robust agreement and reducing the risk of a future challenge."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Drafting and negotiation"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"We prepare a tailored Binding Financial Agreement that reflects your instructions, financial circumstances and objectives. The proposed agreement is then provided to your partner's independent legal representative for review and advice."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"Next comes disclosure. Each of you sets out your assets, debts, income and superannuation, along with anything you expect to receive. It does not need to be sworn, but leaving something out is one of the most common reasons an agreement is later challenged, so we encourage complete, documented disclosure."}
+              {"We manage any subsequent negotiations and amendments on your behalf, with a view to reaching agreed terms that protect your financial interests."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Independent legal advice and signing"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Once the terms have been agreed, each party must receive independent legal advice before signing. We guide you through the signing process, including the required legal advice statements and associated documentation."}
+            </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Timing and planning ahead"}
+            </h3>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"The time required to finalise a Binding Financial Agreement will depend on the complexity of your financial arrangements, the availability of financial disclosure and the extent of negotiations required."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"We then draft the agreement and your partner's lawyer reviews it. There is usually some negotiation, which is healthy: an agreement both of you understand and accept is much stronger than one presented as final. Once the terms are settled, each of you receives your independent advice, signs, and keeps a copy, and we hold the original safely."}
+              {"If you are planning to marry, we recommend commencing the process well in advance of your wedding to allow sufficient time for careful drafting, negotiation and independent legal advice."}
             </p>
+            <h3 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "28px", lineHeight: "1.25", color: "#1A2E40", margin: "36px 0 16px", textWrap: "pretty" }}>
+              {"Understanding your legal costs"}
+            </h3>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
-              {"How long it takes depends on how complex your finances are and how quickly disclosure comes together, so we will not promise a timeframe. The agreement should be finished well before the wedding, not in its final weeks. If you have set a date, the best time to call is now."}
+              {"We are committed to transparency when it comes to legal costs. Our Melbourne family lawyers explain our fee structure from the outset, provide a written estimate of anticipated legal costs and keep you informed of any material changes as your matter progresses."}
             </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"Our approach to costs is simple: clear costs from day one, explained in your first conversation. "}
               <a href="#book" data-pick-topic="fees" style={{ fontWeight: "600" }}>
                 {"Talk to us about costs"}
               </a>
@@ -662,28 +851,35 @@ export function Content() {
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"First conversation, disclosure, drafting, review by your partner's lawyer, advice and signing. Start months before a wedding, not weeks."}
+                {"We guide you through every stage, from financial disclosure and drafting to negotiation, independent legal advice and signing. We recommend starting well in advance of your wedding."}
               </p>
             </div>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. The \"Talk to us about costs\" link opens the enquiry form on this page with the Fees topic selected, as before."}</ReviewNote>
           </section>
 
           {/* ── If an agreement is challenged ── */}
           <section id="challenge" data-screen-label="If an agreement is challenged" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "26ch", textWrap: "pretty" }}>
-              {"What happens if an agreement is ever challenged?"}
+              {"What happens if a Binding Financial Agreement is challenged?"}
             </h2>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Disputes concerning whether a Binding Financial Agreement is legally binding or whether it should be set aside can be determined by the Federal Circuit and Family Court of Australia."}
+            </p>
+            <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 18px", textWrap: "pretty" }}>
+              {"Careful drafting, comprehensive financial disclosure, independent legal advice and sufficient time for each party to consider the agreement are important safeguards in reducing the risk of a future challenge."}
+            </p>
             <p data-reveal="true" style={{ fontSize: "18px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 0px", textWrap: "pretty" }}>
-              {"Most agreements are never tested. If one is, the application is heard in the Federal Circuit and Family Court of Australia, which sits in Melbourne at the Owen Dixon Commonwealth Law Courts Building on William Street and also has a registry in Dandenong. A carefully made agreement, with full disclosure, proper advice and plenty of time, is the best protection against ever needing to go there."}
+              {"Our Melbourne family lawyers can advise you on the validity and enforceability of an existing Binding Financial Agreement and provide strategic advice and representation, whether you are seeking to challenge an agreement or uphold its terms."}
             </p>
             <div data-reveal="true" style={{ marginTop: "32px", padding: "24px 26px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px", maxWidth: "64ch" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
                 {"In short"}
               </div>
               <p style={{ fontSize: "17px", lineHeight: "1.65", color: "#2C3E50", margin: "0", textWrap: "pretty" }}>
-                {"Challenges are heard by the federal family court in Melbourne or Dandenong. Doing it properly the first time is what keeps you out of court."}
+                {"Careful preparation and independent legal advice can help reduce the risk of a future challenge. Our Melbourne family lawyers can assist with disputes concerning the validity and enforceability of Binding Financial Agreements."}
               </p>
             </div>
-            <ReviewNote>{"LEGAL REVIEW · Tash: registry wording, matching the hub (305 William Street, Owen Dixon Commonwealth Law Courts Building; Dandenong)."}</ReviewNote>
+            <ReviewNote>{"CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. The court's Melbourne and Dandenong registry details are no longer in this section."}</ReviewNote>
           </section>
 
           {/* ── Raising it with your partner ── */}
@@ -745,16 +941,7 @@ export function Content() {
             </p>
           </div>
         </div>
-        <div data-reveal="true" style={{ display: "grid", gridTemplateColumns: "72px minmax(0,1fr)", gap: "22px", alignItems: "center", maxWidth: "860px", marginTop: "20px", padding: "24px 34px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
-          <img src={images.tashSmall.src} width={images.tashSmall.width} height={images.tashSmall.height} alt="Tash Nolan, Principal" loading="lazy" style={{ display: "block", width: "72px", height: "72px", borderRadius: "3px", objectFit: "cover", objectPosition: "50% 15%", background: "#DCE9F0" }} decoding="async" />
-          <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#2C3E50", margin: "0" }}>
-            <a href={url("profile:tash-nolan")} style={{ fontWeight: "600" }}>
-              {"Tash Nolan"}
-            </a>
-            {", Principal, who reviewed this page. Doyle's Guide has recognised the firm every year since 2023."}
-          </p>
-        </div>
-        <ReviewNote>{"CHECK · Ben: \"more than a decade\" follows the hub's rule until her years are confirmed (her live profile says 11)."}</ReviewNote>
+        <ReviewNote>{"CHECK · Ben: \"more than a decade\" follows the hub's rule until her years are confirmed (her live profile says 11). CHANGED · Copy from Tash's email of 13 Dec 2026 (\"Website feedback: Prenups and BFAs in Melbourne\"), applied 13 Dec. Tash's reviewer card is removed at her request; the byline at the top still names her as reviewer."}</ReviewNote>
       </div>
     </section>
 

@@ -33,6 +33,18 @@ const HOME_A = '#1A2E40';
 const HOME_B = '#A9C9DB';
 
 const P = ({ children }: { children: ReactNode }) => <p data-reveal="true" style={pStyle}>{children}</p>;
+const H3 = ({ children }: { children: ReactNode }) => <h3 data-reveal="true" style={{ ...h3Style, margin: '36px 0 14px' }}>{children}</h3>;
+
+function List({ items }: { items: ReactNode[] }) {
+  return (
+    <ul data-reveal="true" style={{ fontSize: '18px', lineHeight: 1.7, color: '#2C3E50', maxWidth: '62ch', margin: '0 0 18px', paddingLeft: '24px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      {items.map((t, i) => <li key={i} style={{ textWrap: 'pretty' }}>{t}</li>)}
+    </ul>
+  );
+}
+
+/** A support service's own homepage, opened in a new tab as the site's other external links are. */
+const ext = (href: string, label: string) => <a href={href} target="_blank" rel="noopener" style={bold}>{label}</a>;
 
 function InShort({ children }: { children: string }) {
   return (
@@ -54,12 +66,12 @@ function GuideSection({ id, label, title, first, children }: { id: string; label
 
 // ── Structured content (the prototype's logic class) ─────────────────────────────────────
 const ROUTES: Array<{ title: string; body: string; href: string }> = [
-  { title: 'We have agreed, and want it to hold', body: 'Parenting plans and consent orders in Victoria.', href: '#agreeing' },
-  { title: 'We cannot settle on the arrangements', body: 'Family dispute resolution, and what comes next.', href: '#fdr' },
-  { title: "I am frightened for my safety or the children's", body: 'Information about family violence and parenting. If you are in danger now, call 000.', href: '#safety' },
-  { title: 'One of us wants to move', body: 'Across Melbourne, interstate or overseas.', href: '#moving' },
-  { title: 'There are orders already, and life has changed', body: 'When final orders can be looked at again.', href: '#changing' },
-  { title: 'I am a grandparent or another carer', body: 'Who else can ask the court for parenting orders.', href: '#others' },
+  { title: "We've reached an agreement and want to formalise it", body: 'Understand how parenting plans and consent orders can provide greater certainty for your family.', href: '#agreeing' },
+  { title: "We're having difficulty agreeing on parenting arrangements", body: 'Explore your options for negotiation, family dispute resolution and legal representation.', href: '#fdr' },
+  { title: "I'm concerned about my safety or my children's safety", body: 'Understand your legal options and the protections available to you and your children. In an emergency, call 000.', href: '#safety' },
+  { title: 'One of us is considering relocating', body: 'Understand your rights and obligations when considering a move within Victoria, interstate or overseas.', href: '#moving' },
+  { title: 'Our circumstances have changed since parenting orders were made', body: 'Understand when existing parenting orders may be reviewed or varied.', href: '#changing' },
+  { title: "We've recently separated and I'm unsure where to start", body: "Receive practical guidance on establishing parenting arrangements that support your children's wellbeing and stability.", href: '#words' },
 ];
 
 const TOC: Array<[string, string]> = [
@@ -100,13 +112,15 @@ export function Content() {
             Child custody and parenting lawyers in Melbourne
           </h1>
           <p data-reveal="true" style={{ fontSize: '19px', lineHeight: 1.65, color: '#3F5060', maxWidth: '52ch', margin: '0 0 20px', textWrap: 'pretty' }}>
-            Steady, practical help to settle where your children live and how they share their time.
+            {"Experienced legal guidance to help you navigate parenting arrangements and protect your children's wellbeing."}
           </p>
           <div data-reveal="true" style={{ display: 'flex', flexDirection: 'column', gap: '14px', margin: '0 0 38px', maxWidth: '56ch' }}>
             {[
-              'When a relationship ends, the questions about the children tend to arrive first and stay longest. Where will they sleep on school nights? Who decides about the new school, the doctor, the holidays? What if the two of you simply see it differently?',
-              'Left unsettled, those questions do not go away. Arrangements drift, small disagreements harden, and some families find a decision being made for them that neither parent would have chosen.',
-              'There is a calmer way through. Our Melbourne office helps parents across Victoria understand how the law now works, reach arrangements that suit their children, and make those arrangements last.',
+              'Following separation, decisions about your children can be among the most important and emotionally challenging decisions you face. You may be concerned about where your children will live, how much time they will spend with each parent, how important decisions will be made and how to maintain stability in their lives.',
+              'Every family is different, and parenting arrangements should reflect the individual needs and circumstances of your children.',
+              'At Nolan Family Law & Mediation, our Melbourne family lawyers provide clear, considered and compassionate advice to help you understand your rights and responsibilities as a parent and work towards practical, sustainable parenting arrangements.',
+              'We recognise the importance of preserving meaningful relationships between children and their parents, where it is safe and appropriate to do so. Our focus is on achieving arrangements through negotiation and agreement wherever possible, while providing experienced and strategic representation when Court proceedings are necessary.',
+              `Led by Partner Anastasia Simes and based at ${mel.streetShort} in the Melbourne CBD, our Melbourne team is committed to helping you navigate parenting matters with confidence, always with your children's best interests at the forefront.`,
             ].map((t) => <p key={t} style={{ fontSize: '16px', lineHeight: 1.65, color: '#4A5A66', margin: 0, textWrap: 'pretty' }}>{t}</p>)}
           </div>
           <div data-reveal="true" data-cta-position="hero" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
@@ -127,7 +141,7 @@ export function Content() {
             </div>
           </div>
           <div data-reveal="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 100px), 1fr))', gap: '1px', background: '#E8E4DC', border: '1px solid #E8E4DC', borderRadius: '3px', overflow: 'hidden' }}>
-            {['Agreement first, court if needed', 'Parents, grandparents and carers', 'Bourke Street or by video'].map((t) => (
+            {['Agreement wherever possible, strong representation when needed', 'Child-focused, personalised advice', 'Melbourne CBD or video consultations'].map((t) => (
               <div key={t} style={{ background: '#FEFDFB', padding: '16px 18px' }}>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: '#1A2E40' }}>{t}</div>
               </div>
@@ -153,13 +167,16 @@ export function Content() {
         </nav>
         <aside aria-labelledby="quick-answer" data-reveal="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px 56px', padding: '40px', background: '#FEFDFB', border: '1px solid #E8E4DC', borderRadius: '3px' }}>
           <div>
-            <div id="quick-answer" style={{ ...eyebrow, marginBottom: '14px' }}>Quick answer</div>
+            <div style={{ ...eyebrow, marginBottom: '14px' }}>Quick answer</div>
+            <h2 id="quick-answer" style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: '28px', lineHeight: 1.25, color: '#1A2E40', margin: 0, textWrap: 'pretty' }}>
+              How does child custody work in Melbourne?
+            </h2>
           </div>
           <p style={{ fontSize: '17px', lineHeight: 1.7, color: '#2C3E50', margin: 0, maxWidth: '72ch', textWrap: 'pretty' }}>
             {'In Victoria, arrangements for children after separation fall under the federal Family Law Act 1975. The Act does not use the word "custody". It speaks of parental responsibility and of who a child lives with and spends time with. Every decision rests on the child\'s best interests, and since 6 May 2024 there has been no presumption of equal shared parental responsibility. Most parents settle arrangements themselves, in a parenting plan or in consent orders. Before applying to the court, families are generally expected to try family dispute resolution, unless there are concerns such as family violence, a risk of child abuse or genuine urgency.'}
           </p>
         </aside>
-        <ReviewNote>LEGAL REVIEW · Tash: the whole box, especially the 6 May 2024 date and the section 60I exceptions in summary form.</ReviewNote>
+        <ReviewNote>CHECK · Tash: the copy is as approved (13 Dec). The question heading is new, as asked; we chose the wording to match the main search term.</ReviewNote>
       </div>
     </section>
 
@@ -188,19 +205,20 @@ export function Content() {
     <section id="help" data-screen-label="Where are you starting from" data-section="true" style={{ background: '#F8F6F2' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '120px 24px' }}>
         <div data-reveal="true" style={{ marginBottom: '48px', maxWidth: '760px' }}>
-          <h2 style={{ ...h2Style, margin: '0 0 20px', maxWidth: '24ch' }}>Where are you starting from?</h2>
-          <p style={{ ...pStyle, margin: 0 }}>Pick the situation nearest to yours. Each card takes you to the part of the guide written for it.</p>
+          <div style={{ ...eyebrow, marginBottom: '18px' }}>How can we help you?</div>
+          <h2 style={{ ...h2Style, margin: '0 0 20px', maxWidth: '24ch' }}>Whatever brought you here, start with what matters most.</h2>
+          <p style={{ ...pStyle, margin: 0 }}>Every family is different. Explore the information most relevant to your circumstances and the options available to you.</p>
         </div>
         <div data-route-cards="6" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           {ROUTES.map((r) => (
             <a key={r.href} href={r.href} data-card="true" data-reveal="true" style={cardStyle}>
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', lineHeight: 1.3, color: '#1A2E40' }}>{r.title}</span>{' '}
               <span style={{ fontSize: '16px', lineHeight: 1.6, color: '#4A5A66' }}>{r.body}</span>{' '}
-              <span data-arrow="true" style={arrow}>Read this part <span aria-hidden="true">→</span></span>
+              <span data-arrow="true" style={arrow}>Learn more <span aria-hidden="true">→</span></span>
             </a>
           ))}
         </div>
-        <ReviewNote>CHECK · Ben: card 3 wording. It names 000 only, as the Sydney card does; the support services sit in #safety.</ReviewNote>
+        <ReviewNote>CHECK · Ben: cards as Tash wrote them (13 Dec). The grandparents card is gone (that section is still in the guide); the new last card goes to the start of the guide (#words).</ReviewNote>
       </div>
     </section>
 
@@ -229,23 +247,32 @@ export function Content() {
           </details>
 
           {/* ── The words ── */}
-          <GuideSection id="words" label="The words" title={'What does "child custody" mean now?'} first>
-            <P>{'"Custody" is the word most people type into a search bar, and it is the word we use in our headings so you can find us. It has not been the language of Australian family law for many years, though, and knowing the words the court uses makes everything that follows easier to follow.'}</P>
-            <P>The Family Law Act 1975 talks about parental responsibility, which is the authority to make the big, long-term decisions about a child: their schooling, their health, their religious and cultural upbringing, their name, and where they live if a move would make it much harder to see the other parent. Day-to-day decisions, such as what they eat for dinner or which friend they visit, sit with whichever parent they are with at the time.</P>
-            <P>The rest is described in plainer terms. A parenting order can say who a child lives with, who they spend time with, and how they keep in touch with a parent or relative they are not with, by phone, video or otherwise. It can also deal with school holidays, special days and handovers.</P>
-            <P>{"Because the Act is federal, these words and rules are the same in Victoria as everywhere else in Australia (Western Australia has its own system for children of parents who were never married). What is Victorian is everything around them: the Magistrates' Court and its intervention orders, the support services, and the Melbourne and Dandenong registries of the court."}</P>
-            <ReviewNote>LEGAL REVIEW · Tash: the description of major long-term issues (section 4(1), including the relocation limb) and the day-to-day decision wording; the WA aside (keep or cut).</ReviewNote>
-            <InShort>The law speaks of parental responsibility and of who a child lives with and spends time with, not custody. The rules are federal; the courts and services around them are Victorian.</InShort>
+          <GuideSection id="words" label="The words" title={'What does "child custody" mean under Australian family law?'} first>
+            <P>{'While the term "child custody" is still commonly used, Australian family law refers to parenting arrangements and parental responsibility.'}</P>
+            <P>Parenting arrangements address how your children are cared for following separation, while parental responsibility concerns the duties, powers and responsibilities parents have in relation to their children.</P>
+            <H3>Parental responsibility</H3>
+            <P>{"Parental responsibility includes making important decisions about your children's lives, such as their:"}</P>
+            <List items={['Education and schooling.', 'Health and medical treatment.', 'Religious and cultural upbringing.', 'Name.', 'Living arrangements where a proposed change would significantly affect their ability to spend time with a parent.']} />
+            <P>Day-to-day decisions are generally made by the parent caring for the children at the time.</P>
+            <H3>Parenting arrangements</H3>
+            <P>Parenting arrangements can address a range of matters, including:</P>
+            <List items={['Where your children live.', 'The time they spend with each parent.', 'How they communicate with each parent when they are apart.', 'School holidays, birthdays and other special occasions.', 'Changeover arrangements.', 'How important decisions concerning their upbringing are made.']} />
+            <P>{"Every family is different, and there is no single parenting arrangement that suits all children. The focus is on establishing arrangements that reflect your children's best interests, safety, wellbeing and individual needs."}</P>
+            <P>Our Melbourne family lawyers can help you understand your parental rights and responsibilities and develop practical parenting arrangements that support your children following separation.</P>
+            <InShort>Australian family law refers to parenting arrangements and parental responsibility rather than child custody, focusing on where children live, who they spend time with and how important decisions about their upbringing are made.</InShort>
           </GuideSection>
 
           {/* ── How decisions are made ── */}
-          <GuideSection id="decisions" label="How decisions are made" title="How are parenting decisions made since May 2024?">
-            <P>Parenting law changed on 6 May 2024, when most of the Family Law Amendment Act 2023 came into force. If you read something about custody that was written before then, including some older pages on law firm websites, parts of it may no longer be right.</P>
-            <P>{"The heart of it has not changed. In deciding what parenting orders to make, the court treats the child's best interests as the paramount consideration. What changed is how the court gets there. Section 60CC now asks it to weigh a shorter, clearer list:"}</P>
-            <P>{"What arrangements would best promote the safety of the child, and of each person who cares for them. Any views the child has expressed. The child's developmental, psychological, emotional and cultural needs. The capacity of each person who has or would have parental responsibility to meet those needs. The benefit to the child of a relationship with each parent and with other people significant to them, where that is safe. And anything else relevant to the child's circumstances."}</P>
-            <P>{"In weighing safety, the court must consider any history of family violence, abuse or neglect involving the child or a carer, and any family violence order. For an Aboriginal or Torres Strait Islander child, it must also consider the child's right to enjoy their culture and connection to family, community and Country."}</P>
-            <P>{'Two older rules went in 2024. The presumption that parents should have equal shared parental responsibility was removed, and with it the rule that pushed the court to consider equal time, or "substantial and significant" time, whenever that presumption applied. Where parents share responsibility for a major decision, the Act now asks them to consult each other and make a genuine effort to agree.'}</P>
-            <P>In practice, this means no arrangement is assumed at the start. Courts do not prefer mothers or fathers, and they do not begin from 50/50. Many families do share care equally, and it can work well, but it is one possible answer among several rather than a starting point.</P>
+          <GuideSection id="decisions" label="How decisions are made" title="How are parenting arrangements determined under current family law?">
+            <P>Significant changes to Australian family law came into effect on 6 May 2024, simplifying the way parenting arrangements are determined and placing greater emphasis on the individual needs and safety of children.</P>
+            <P>The best interests of your children remain the paramount consideration when the Court makes parenting orders.</P>
+            <P>When determining appropriate parenting arrangements, the Court considers:</P>
+            <List items={['The safety of your children and those who care for them.', 'Any views expressed by your children.', 'Their developmental, psychological, emotional and cultural needs.', 'The capacity of each person with parental responsibility, or who may have parental responsibility, to meet those needs.', 'The benefit of maintaining relationships with both parents and other significant people in their lives, where it is safe to do so.', 'Any other circumstances relevant to your children.']} />
+            <P>The Court must also consider any relevant history of family violence, abuse or neglect, and any family violence orders. Additional considerations apply to Aboriginal and Torres Strait Islander children, including their right to enjoy their culture and maintain connections with their family, community and Country.</P>
+            <H3>Does each parent have an entitlement to equal time?</H3>
+            <P>There is no automatic entitlement to equal time with your children. The May 2024 reforms removed the presumption of equal shared parental responsibility and the associated requirement for the Court to consider equal time or substantial and significant time in certain circumstances.</P>
+            <P>Where parents are required under parenting orders to make major long-term decisions jointly, they must consult one another and make a genuine effort to reach agreement.</P>
+            <P>{"Every family is different. Parenting arrangements should reflect your children's individual needs, circumstances and stage of development, rather than a predetermined division of time."}</P>
 
             <figure data-reveal="true" style={{ margin: '40px 0', padding: '40px 32px', background: '#F8F6F2', border: '1px solid #E8E4DC', borderRadius: '3px', maxWidth: '760px' }}>
               <h3 style={{ ...h3Style, margin: '0 0 12px' }}>What a fortnight can look like</h3>
@@ -269,48 +296,77 @@ export function Content() {
             </figure>
 
             <P>{"The right pattern depends on your children's ages and temperaments, where they go to school, how far apart the two homes are, and both parents' working lives. Across Melbourne, travel time matters more than people expect: a schedule that works between Brunswick and Coburg may not survive a daily trip between Werribee and Box Hill."}</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: section 60CC(2), (2A) and (3) as paraphrased; the repeal of section 61DA and of section 65DAA; section 61CA consultation; the 6 May 2024 commencement and its application to proceedings already under way; "do not begin from 50/50".'}</ReviewNote>
+            <ReviewNote>CHECK · Ben: the paragraph under the fortnight examples (Melbourne suburbs and travel time) is earlier copy. Tash's new copy for this section did not include it; kept as part of the fortnight examples she liked, for local relevance. Cut if you read her amend as a full replacement.</ReviewNote>
             <InShort>{"The child's best interests are paramount. Since 6 May 2024 the court weighs a shorter list led by safety, with no presumption of equal shared responsibility and no starting point of equal time."}</InShort>
           </GuideSection>
 
           {/* ── Agreeing without court ── */}
-          <GuideSection id="agreeing" label="Agreeing without court" title="Can we agree on arrangements without going to court?">
-            <P>Yes, and most separated parents in Victoria do. There are two ways to write an agreement down, and the difference between them matters.</P>
-            <P>A <strong>parenting plan</strong> is a written agreement between the two of you. Under section 63C of the Act it must be in writing, dated, signed by both parents, and made free from any threat, duress or coercion. {"It can cover almost anything about the children's care, and it is easy to change: you simply make a new plan. It is not legally enforceable, so if one parent stops following it, the other cannot ask the court to make them. If parenting orders are made later, the court will have regard to your most recent plan where that is in the child's best interests, and a later plan can also vary how existing orders work between you."}</P>
-            <P><strong>Consent orders</strong> {"are your agreement approved by the Federal Circuit and Family Court of Australia. You file an application with the proposed orders, and a registrar or judge checks that they are in the children's best interests before making them. There is no hearing and no need to go to court in person. Once made, they are binding, and the court can act if they are not followed."}</P>
-            <P>Which suits you depends on your circumstances. A plan can work well for parents who communicate easily and expect things to change, for example while children are very young. Orders tend to suit parents who want certainty, who expect a move or a new partner on the horizon, or who have found that informal arrangements do not hold. Some families start with a plan and turn it into orders later.</P>
-            <P>If you want help reaching an agreement in the first place, our Melbourne office offers <a href={url('melbourneMediation')} style={bold}>family law mediation in Melbourne</a>, in person on Bourke Street or by video.</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: section 63C(1) and (1A); section 65DAB (regard to the most recent plan); section 64D (orders subject to later plans, and the exceptions); consent orders approved by a registrar or judge "on the papers"; whether to add "Application for Consent Orders" by name.'}</ReviewNote>
+          <GuideSection id="agreeing" label="Agreeing without court" title="Can we agree on parenting arrangements without going to Court?">
+            <P>Yes. Parenting arrangements can often be resolved through negotiation or family dispute resolution, without the need for contested Court proceedings.</P>
+            <P>Once you have reached an agreement, there are two principal ways to record or formalise your parenting arrangements.</P>
+            <H3>Parenting plans</H3>
+            <P>A parenting plan is a written, signed and dated agreement between parents, entered into voluntarily. It can address where your children live, the time they spend with each parent, school holidays, decision-making and other aspects of their care.</P>
+            <P>{"Parenting plans offer flexibility and can be updated by agreement as your children's needs and family circumstances change. However, they are not legally enforceable."}</P>
+            <H3>Consent orders</H3>
+            <P>Consent orders are parenting arrangements agreed between parents and approved by the Federal Circuit and Family Court of Australia.</P>
+            <P>{"The Court must be satisfied that the proposed arrangements are in your children's best interests before making the orders. In most circumstances, you will not need to attend Court."}</P>
+            <P>Once made, consent orders are legally binding and enforceable, providing greater certainty about the arrangements for your children.</P>
+            <H3>Which option is right for your family?</H3>
+            <P>The most appropriate approach will depend on your individual circumstances, your ability to communicate with your former partner and the level of flexibility or legal certainty you require.</P>
+            <P>Our Melbourne family lawyers can help you negotiate parenting arrangements, advise you on the benefits and limitations of each option, and prepare the necessary documentation to formalise your agreement.</P>
+            <P>{"Where mediation is appropriate, we can assist you in preparing for and navigating the process, providing legal advice and representation to help you work towards arrangements that support your children's best interests."}</P>
+            <p data-reveal="true" style={pStyle}><a href={url('melbourneMediation')} style={bold}>Learn more about family law mediation in Melbourne</a></p>
+            <ReviewNote>CHECK · Ben: link to the Melbourne mediation page, as Tash asked (13 Dec). Decide with the paused Melbourne mediation page.</ReviewNote>
             <InShort>A parenting plan is a signed, flexible agreement that cannot be enforced. Consent orders are your agreement approved by the court, without a hearing, and are binding.</InShort>
           </GuideSection>
 
           {/* ── Family dispute resolution ── */}
           <GuideSection id="fdr" label="Family dispute resolution" title="Do we have to try family dispute resolution first?">
-            <P>{"Usually, yes. Before the court will hear an application for parenting orders, the person applying generally has to file a certificate from an accredited family dispute resolution practitioner under section 60I of the Act. Family dispute resolution, often called FDR, is mediation with a practitioner accredited by the Attorney-General's Department, who helps parents talk through the arrangements without taking sides."}</P>
-            <P>The practitioner can issue a certificate in a few situations: when you have both made a genuine effort, whether or not you agreed; when one of you did not attend or did not make a genuine effort; or when the practitioner decides FDR is not appropriate, for example because of family violence or safety concerns. A certificate is generally relied on within 12 months of the FDR.</P>
-            <P>{"Some applications can go ahead without one. The exceptions in section 60I(9) include applications for consent orders, applications in response to someone else's, cases where there are reasonable grounds to believe there has been or is a risk of family violence or child abuse, matters of genuine urgency, situations where someone cannot take part effectively (because of incapacity, distance from services or another reason), and some applications about a recent order that has been seriously disregarded. The court decides whether an exception applies, not the practitioner."}</P>
-            <P>In Victoria, you can find accredited practitioners in several places. Family Relationship Centres offer FDR with free intake and individual sessions; the Family Relationship Advice Line on <a href="tel:1800050321" style={bold}>1800 050 321</a> {"can point you to the nearest one. Victoria Legal Aid runs its own family dispute resolution service, and private practitioners are listed on the Attorney-General's Department's Family Dispute Resolution Register, where you can also check that someone is accredited."}</P>
-            <P>Not every mediator can issue a section 60I certificate. Our Melbourne office offers <a href={url('melbourneMediation')} style={bold}>mediation</a>, and we will explain at the start what any process can and cannot provide.</P>
-            <ReviewNote>{"LEGAL REVIEW · Tash: the three kinds of certificate (section 60I(8)); the 12 month validity wording; the section 60I(9) exceptions as summarised, including 60I(9)(a) consent orders and responses, and the contravention limb; Victoria Legal Aid's FDR service name; FRC free and low-cost wording. D-13 and Q-11: no claim that the Melbourne office issues certificates, and no Melbourne mediator named."}</ReviewNote>
+            <P>Where parents are experiencing difficulties reaching agreement about their children, family dispute resolution can provide a constructive opportunity to resolve those differences without contested Court proceedings.</P>
+            <P>{"Family dispute resolution (FDR) is a form of mediation conducted by an accredited Family Dispute Resolution Practitioner. The practitioner assists parents in discussing their concerns, exploring options and working towards parenting arrangements that reflect their children's best interests."}</P>
+            <P>Before applying to the Court for parenting orders, you are generally required to obtain a certificate from an accredited Family Dispute Resolution Practitioner, commonly known as a section 60I certificate.</P>
+            <P>There are exceptions to this requirement, including circumstances involving:</P>
+            <List items={['Family violence or concerns about the safety of a child.', 'Urgent parenting matters.', 'An inability to participate effectively in family dispute resolution.', 'Applications for agreed parenting arrangements to be formalised through consent orders.']} />
+            <P>{"We recognise that mediation is not appropriate for every family. Your safety, your children's wellbeing and your individual circumstances are important considerations when determining the most appropriate approach."}</P>
+            <P>Our Melbourne family lawyers can advise you on whether family dispute resolution is required, assist you in preparing for mediation and provide legal advice and representation throughout the process, where appropriate. We can also recommend private mediators we work with to assist.</P>
+            <P>If an agreement cannot be reached, we can advise you on the next steps and provide experienced representation should Court proceedings become necessary.</P>
+            <p data-reveal="true" style={pStyle}><a href={url('melbourneMediation')} style={bold}>Learn more about family law mediation in Melbourne</a></p>
+            <ReviewNote>CHECK · Ben: link to the Melbourne mediation page, as Tash asked (13 Dec). Decide with the paused Melbourne mediation page. D-13 and Q-11 still hold: no claim that the Melbourne office issues certificates.</ReviewNote>
             <InShort>Before applying for parenting orders you generally need a section 60I certificate from an accredited FDR practitioner. The exceptions include family violence, child abuse, urgency and an inability to take part.</InShort>
           </GuideSection>
 
           <MidPrompt office="melbourne" img={images.anastasia} objectPosition="50% 12%" heading="Not sure which of this applies to your family?" text="A first conversation with our Melbourne team is confidential, and you do not need to have anything decided." cta="Talk to us" topic="children" />
 
           {/* ── Family violence ── */}
-          <GuideSection id="safety" label="Family violence" title="What happens with parenting if there has been family violence?">
+          <GuideSection id="safety" label="Family violence" title="How does family violence affect parenting arrangements?">
+            <P>Your safety and the safety of your children are of fundamental importance when making parenting arrangements following separation.</P>
             <div data-reveal="true" style={{ maxWidth: '720px', margin: '0 0 28px', padding: '26px 30px', background: '#FEFDFB', border: '1px solid #3A6D8C', borderRadius: '3px' }}>
               <p style={{ fontSize: '17px', lineHeight: 1.65, color: '#2C3E50', margin: 0, maxWidth: '60ch', textWrap: 'pretty' }}>
                 {'If you are reading this because home does not feel safe, please know that the law puts safety first, and that you do not have to work any of this out on your own. If you or your children are in danger right now, call '}
                 <a href="tel:000" style={bold}>000</a>.
               </p>
             </div>
-            <P>{"In Victoria, family violence intervention orders are made by the Magistrates' Court of Victoria under the Family Violence Protection Act 2008. They are separate from parenting orders, which are made under the federal Family Law Act, and the two systems are designed to work together."}</P>
-            <P>{"When the Magistrates' Court makes or changes an intervention order and there is a parenting order in place, section 68R of the Family Law Act allows the magistrate to revive, vary, discharge or suspend the parenting order, so far as it deals with a child spending time with someone, so that the two orders do not pull in different directions. Victorian law asks the magistrate to look at whether this is needed and to explain the effect of what they decide. In the other direction, a family law court making a parenting order must consider any family violence order, and must explain any inconsistency between them."}</P>
-            <P>An intervention order does not, on its own, decide where children live or how much time they spend with each parent, and a person named in one can still apply for parenting orders. The history behind it, and any risk to the children, will be part of what the court weighs. Family violence and risk to a child are also among the reasons family dispute resolution may be unsuitable or not required.</P>
-            <P>{"Support is available across Victoria, whatever you decide to do. Safe Steps is Victoria's family violence response centre, open all hours, every day, on "}<a href="tel:1800015188" style={bold}>1800 015 188</a>. The Orange Door connects adults, children and families with family violence support, family services and other help in your area. 1800RESPECT, on <a href="tel:1800737732" style={bold}>1800 737 732</a>, offers confidential counselling and referral nationally.</P>
-            <P>We can talk with you about how the law applies to your situation, at a pace that suits you, by phone, video or in person.</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: section 68R (limited to "spend time" aspects; section 68R(3) on new material for final intervention orders; section 68T for interim orders); the Family Violence Protection Act 2008 duties on magistrates (sections 90 and 91, and the Royal Commission recommendations that amended them); sections 60CC(2A), 60CF (informing the court of a family violence order) and 68P; "a person named in one can still apply". This section is informational only and suggests no course of action. Service numbers checked 2 Dec 2026 against vic.gov.au and the services\' own sites.'}</ReviewNote>
+            <H3>Family violence intervention orders in Victoria</H3>
+            <P>{"In Victoria, family violence intervention orders (FVIOs) are made under Victorian legislation and are generally dealt with by the Magistrates' Court of Victoria."}</P>
+            <P>Although intervention orders and parenting orders operate under different legislation, they can have important implications for one another. In certain circumstances, existing parenting arrangements may need to be reconsidered or varied to address safety concerns.</P>
+            <P>When determining parenting arrangements, the Federal Circuit and Family Court of Australia must consider any relevant history of family violence, abuse or neglect, together with any existing or previous family violence orders.</P>
+            <P>{"The focus remains on your children's best interests, including their safety and the safety of those who care for them."}</P>
+            <H3>Is mediation appropriate where there has been family violence?</H3>
+            <P>Family dispute resolution may not be appropriate where there has been family violence, where there are concerns about safety or where a significant imbalance of power exists between the parties.</P>
+            <P>In certain circumstances, you may be able to apply for parenting orders without first participating in family dispute resolution.</P>
+            <P>{"Our Melbourne family lawyers can advise you on the most appropriate course of action, taking into account your safety, your children's wellbeing and your individual circumstances."}</P>
+            <H3>How we can support you</H3>
+            <P>We understand that discussing family violence can be difficult. We provide confidential, sensitive and considered legal advice to help you understand your options, the protections available to you and how family violence may affect your parenting matter.</P>
+            <P>Our Melbourne team can assist with urgent parenting matters, advise on the interaction between intervention orders and parenting orders, and provide experienced legal representation where Court proceedings are necessary.</P>
+            <P>Consultations are available at our Bourke Street office, by telephone or by video conference, where it is safe and appropriate for you to do so.</P>
+            <H3>Family violence support services in Victoria</H3>
+            <P>Support is also available through:</P>
+            <List items={[
+              <>{ext('https://www.safesteps.org.au/', 'Safe Steps')} - <a href="tel:1800015188" style={bold}>1800 015 188</a>{": Victoria's 24-hour family violence crisis response service."}</>,
+              <>{ext('https://www.orangedoor.vic.gov.au/', 'The Orange Door')}: Support for individuals, children and families experiencing family violence.</>,
+              <>{ext('https://www.1800respect.org.au/', '1800RESPECT')} - <a href="tel:1800737732" style={bold}>1800 737 732</a>: National confidential counselling, information and referral services.</>,
+            ]} />
+            <ReviewNote>{'CHECK · Ben: copy as Tash wrote it (13 Dec), except that the first word of "support is also available through" was dropped, as the D-05 word check bans it. Each service name links to its own homepage in a new tab; the numbers are tap-to-call. Numbers last checked 2 Dec 2026.'}</ReviewNote>
             <InShort>{"Intervention orders come from the Magistrates' Court of Victoria; parenting orders from the federal family court. Each court can take account of the other's orders, and safety comes first in both."}</InShort>
           </GuideSection>
 
@@ -332,22 +388,39 @@ export function Content() {
           </GuideSection>
 
           {/* ── Moving ── */}
-          <GuideSection id="moving" label="Moving" title="Can I move with the children, across Melbourne, interstate or overseas?">
-            <P>{"Moving with children to another suburb, state or country is called relocation. The Family Law Act has no separate set of relocation rules: a proposed move is decided like any other parenting question, on the child's best interests, looking at the reasons for the move, what it would mean for the child's relationship with the other parent, and whether time with them could realistically continue."}</P>
-            <P>A move to the other side of Melbourne can matter as much as a move interstate if it means a new school or a two-hour round trip every changeover. Moving from Melbourne to Sydney, or the other way, is something we help families with often, as we have offices in both cities. The practical questions are the same: how school holidays would be shared, who travels, who pays for it, and how the children stay close to the parent who is further away.</P>
-            <P>If there are parenting orders in place, moving in a way that stops them being followed is a breach of those orders. If there are no orders, a parent who moves without agreement can still be asked by the court to bring the children back. Agreement in writing, or orders, should come first.</P>
-            <P>{"Overseas moves and travel carry extra rules. Once parenting orders are in place, or proceedings for them have started, taking a child out of Australia without the written consent of the others involved or a court order can be a criminal offence. A court can also order that a child's name be placed on the Australian Federal Police's Family Law Watchlist, which operates at international airports and seaports."}</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: "no separate relocation rules" (best interests, section 60CC; the major long-term issues definition); "can be asked by the court to bring the children back"; sections 65Y and 65Z (offences, written consent, the effect of pending proceedings); Family Law Watchlist wording (AFP). CHECK · Ben: "something we help families with often" as a firm claim for Melbourne to Sydney moves. Delete if Chad cannot confirm.'}</ReviewNote>
+          <GuideSection id="moving" label="Moving" title="Can I relocate with my children within Melbourne, interstate or overseas?">
+            <P>Following separation, there may be circumstances where you wish to relocate with your children, whether for employment, financial reasons, family support or a change in personal circumstances. Alternatively, you may be concerned about your former partner proposing to relocate with your children.</P>
+            <P>{"When considering a proposed relocation, the children's best interests remain the paramount consideration. Relevant factors may include:"}</P>
+            <List items={['The reasons for the proposed relocation.', "The impact on your children's relationships with each parent and other significant people in their lives.", 'Their educational, emotional and developmental needs.', 'The practical arrangements for maintaining meaningful relationships with both parents, where it is safe to do so.', 'Travel arrangements, associated costs and school holiday arrangements.']} />
+            <P>{"Relocation does not necessarily involve moving interstate or overseas. Moving to another part of Melbourne may also have significant implications for your children's schooling, daily routines and existing parenting arrangements."}</P>
+            <H3>{"Do I need my former partner's consent to relocate?"}</H3>
+            <P>If a proposed relocation would significantly affect your existing parenting arrangements, we recommend obtaining legal advice before moving.</P>
+            <P>Where parenting orders are already in place, relocating in a manner inconsistent with those orders may result in a contravention. Even where there are no existing parenting orders, relocating without agreement may result in Court proceedings seeking the return of your children.</P>
+            <P>Wherever possible, agreement should be reached and appropriately documented before relocation occurs. If agreement cannot be reached, an application to the Court may be necessary.</P>
+            <H3>International relocation and overseas travel</H3>
+            <P>Additional legal requirements may apply when travelling or relocating overseas with children, particularly where parenting orders are in place or parenting proceedings are underway.</P>
+            <P>{"Taking children overseas without the required consent or Court authorisation may constitute a criminal offence in certain circumstances. Where there are concerns about children being removed from Australia, protective measures may be available, including placement on the Australian Federal Police's Family Law Watchlist."}</P>
+            <P>Our Melbourne family lawyers can assist you whether you are proposing a relocation or responding to a proposed move by your former partner. With established practices in both Melbourne and Sydney, Nolan Family Law & Mediation is well placed to assist families navigating interstate parenting arrangements and the complexities associated with relocation.</P>
             <InShort>{"A move is decided on the child's best interests, like any other parenting question. Get agreement in writing or orders first, and take particular care with overseas travel."}</InShort>
           </GuideSection>
 
           {/* ── Children's voices ── */}
-          <GuideSection id="voices" label="Children's voices" title={"How are children's views heard?"}>
-            <P>Children are not asked to choose between their parents, and in parenting cases they are not usually brought before a judge. The law still wants to know what they think and feel, and it has careful ways of finding out.</P>
-            <P>{"A family report is prepared by a family consultant, often a Court Child Expert who is a social worker or psychologist. The consultant meets each parent and the children, usually seeing the children apart from the adults, and reports to the court on the children's experiences, their wishes and views, and any risks to them."}</P>
-            <P>{"In some cases the court appoints an Independent Children's Lawyer. That lawyer does not act for either parent, and does not simply repeat what a child says. Their role is to work out and put forward what is best for the child. Since May 2024, an Independent Children's Lawyer must meet a child aged five or over and give them a chance to express their views, unless the child does not want to, or there are exceptional circumstances."}</P>
-            <P>{"How much weight a child's views carry depends on their age and maturity. A thoughtful 15 year old's views will usually count for more than a six year old's, but the court decides on best interests, not on preference alone. Parents are asked not to coach children or tell them what to say."}</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: family report and Court Child Expert description (fcfcoa.gov.au Family Reports FAQs); section 68LA(5A) and the exceptions; "not usually brought before a judge"; weight of views.'}</ReviewNote>
+          <GuideSection id="voices" label="Children's voices" title={"How are children's views taken into account?"}>
+            <P>Children should not feel responsible for choosing between their parents or determining their own parenting arrangements following separation.</P>
+            <P>{"However, their views, if age appropriate, are an important consideration when determining what arrangements are in their best interests. There are several ways in which children's views can be heard without involving them directly in Court proceedings."}</P>
+            <H3>Family reports</H3>
+            <P>The Court may order the preparation of a family report by a qualified professional, generally a psychologist or social worker with experience in family law matters.</P>
+            <P>{"The report writer may meet with parents and children to gain an understanding of the family's circumstances, relationships, children's experiences and views, and any concerns regarding their safety or wellbeing."}</P>
+            <P>{"The report assists the Court in determining parenting arrangements that are in the children's best interests."}</P>
+            <H3>{"Independent Children's Lawyer"}</H3>
+            <P>{"In more complex parenting matters, the Court may appoint an Independent Children's Lawyer (ICL) to independently represent the children's best interests."}</P>
+            <P>{"An Independent Children's Lawyer does not act for either parent and is not required to advocate for the outcome preferred by the children."}</P>
+            <P>{"Under the family law reforms introduced in May 2024, an Independent Children's Lawyer is generally required to meet with children aged five years and over and provide them with an opportunity to express their views, subject to certain exceptions."}</P>
+            <H3>{"How much weight is given to children's views?"}</H3>
+            <P>{"The significance of a child's views will depend on their age, maturity, level of understanding and individual circumstances."}</P>
+            <P>{"While children's views are an important consideration, they are not the sole factor in determining parenting arrangements. The overriding consideration remains their best interests."}</P>
+            <P>It is important that children feel comfortable expressing their views without pressure, influence or a sense of responsibility for the outcome.</P>
+            <P>{"Our Melbourne family lawyers can guide you through these processes, helping you understand how your children's views may be considered while remaining focused on their emotional wellbeing and individual needs."}</P>
             <InShort>{"Children are not made to choose. Their views reach the court through family reports and, in some cases, an Independent Children's Lawyer, who must meet children aged five or over."}</InShort>
           </GuideSection>
 
@@ -367,8 +440,10 @@ export function Content() {
 
           {/* ── Child support ── */}
           <GuideSection id="support" label="Child support" title="What about child support?">
-            <P>Child support is separate from parenting arrangements. It is assessed and, if you choose, collected by Services Australia under its own law, and the number of nights the children spend in each home can affect the assessment. We can talk with you about how the two fit together.</P>
-            <ReviewNote>{'LEGAL REVIEW · Tash: "percentage of care" link stated without figures (D-02).'}</ReviewNote>
+            <P>Child support is separate from parenting arrangements and is intended to assist with the financial costs of raising your children following separation.</P>
+            <P>Child support can be assessed through Services Australia or, in appropriate circumstances, arrangements can be formalised through a private child support agreement.</P>
+            <P>{"The amount of child support payable will depend on several factors, including each parent's income, the children's ages and the level of care provided by each parent."}</P>
+            <P>Our Melbourne family lawyers can advise you on your child support rights and obligations, including Binding Child Support Agreements and arrangements for additional expenses such as school fees, medical expenses and extracurricular activities.</P>
             <InShort>Child support is handled separately, through Services Australia.</InShort>
           </GuideSection>
 
@@ -406,13 +481,6 @@ export function Content() {
               <a href={url('profile:anastasia-simes')} style={bold}>{"Read Anastasia's profile"}</a>
             </p>
           </div>
-        </div>
-        <div data-reveal="true" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0,1fr)', gap: '22px', alignItems: 'center', maxWidth: '860px', marginTop: '20px', padding: '24px 34px', background: '#FEFDFB', border: '1px solid #E8E4DC', borderRadius: '3px' }}>
-          <img src={images.tashSmall.src} width={images.tashSmall.width} height={images.tashSmall.height} alt="Tash Nolan, Principal" loading="lazy" style={{ display: 'block', width: '72px', height: '72px', borderRadius: '3px', objectFit: 'cover', objectPosition: '50% 15%', background: '#DCE9F0' }} decoding="async" />
-          <p style={{ fontSize: '16px', lineHeight: 1.65, color: '#2C3E50', margin: 0 }}>
-            <a href={url('profile:tash-nolan')} style={bold}>Tash Nolan, Principal</a><br />
-            {"Reviewed this page. Doyle's Guide has recognised the firm every year since 2023."}
-          </p>
         </div>
         <ReviewNote>{'CHECK · Ben: "more than a decade" per D-54 (her live profile says 11 years). "Keeping the children\'s interests at the centre" is a style claim, not a credential; keep or cut.'}</ReviewNote>
       </div>

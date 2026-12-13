@@ -4,12 +4,13 @@
  * /family-lawyer/ and /family-law-services/ (single 301s, REDIRECT-MAP.csv).
  * Prototype: export/sydney-family-law.html. Notes: BUILD-NOTES "Sydney hub".
  *
- * Rules for this page (do not undo): the divorce section stays short and links out (D-43);
- * Parramatta appears only as a court registry, in the court section and one FAQ, never as an
- * office or in schema (D-44); Tash is author and reviewer, Jessica the second card (D-45);
- * no fees (D-02), never "specialist" (D-05), no quick exit (D-07).
- * Legal review by Tash is still open on several sections (BUILD-NOTES, Sydney hub open items).
+ * Rules for this page (do not undo): Parramatta appears only as a court registry, in the
+ * court section and one FAQ, never as an office or in schema (D-44); Tash is author and
+ * reviewer (D-45); no fees (D-02), never "specialist" (D-05), no quick exit (D-07).
+ * Copy from the hero to the FAQ is Tash's own (email of 13 Dec 2026), except the costs
+ * section, the subheading, the mid-page prompt, the lawyer cards and the guides, which she left as they were.
  */
+import type { ReactNode } from 'react';
 import { offices } from '@/config/offices';
 import { badges, images } from '@/site/images';
 import { L, CostsLink } from '@/site/templates/CityHubTemplate';
@@ -18,12 +19,30 @@ import type { CityHubConfig } from './types';
 const syd = offices.sydney;
 const mel = offices.melbourne;
 
+/**
+ * The template wraps the quick answer, each hero paragraph and each guide body entry in one
+ * <p>, which cannot hold a <p>, <ul> or heading. These keep the HTML valid until the template
+ * takes paragraphs, lists and sub-headings itself (same approach as the Melbourne entry).
+ */
+const Para = ({ first, children }: { first?: boolean; children: ReactNode }) => (
+  <span style={{ display: 'block', marginTop: first ? '0' : '14px' }}>{children}</span>
+);
+const Bullets = ({ items }: { items: ReactNode[] }) => (
+  <span role="list" style={{ display: 'block', margin: '10px 0 0', paddingLeft: '1.3em' }}>
+    {items.map((item, i) => <span key={i} role="listitem" style={{ display: 'list-item', listStyleType: 'disc', marginTop: '6px' }}>{item}</span>)}
+  </span>
+);
+/** A bold lead-in line above a paragraph (Tash's bold sub-headings inside a section). */
+const Sub = ({ children }: { children: ReactNode }) => (
+  <strong style={{ display: 'block', fontWeight: '600', color: '#1A2E40', marginBottom: '6px' }}>{children}</strong>
+);
+
 export const sydney: CityHubConfig = {
   route: 'sydneyHub',
   office: 'sydney',
   title: 'Separation Lawyers Sydney | Nolan Family Law & Mediation',
   description: 'Separated, or thinking about it? Early decisions are hard to undo and time limits apply. Our Sydney family lawyers can guide you through each step.',
-  dateModified: '2026-11-27',
+  dateModified: '2026-12-13',
   cta: 'Talk to our Sydney team',
 
   author: 'tash',
@@ -42,38 +61,57 @@ export const sydney: CityHubConfig = {
   hero: {
     eyebrow: 'Sydney · Separation and divorce',
     h1: 'Separation lawyers in Sydney',
-    lede: 'When a relationship ends, the questions arrive all at once: where everyone will live, the children, the money, and what you are allowed to do next.',
+    lede: 'Experienced legal guidance for the decisions that matter most.',
     paragraphs: [
-      'It is easy to act before you know where you stand. Time limits run from separation and divorce, arrangements made in the first few weeks tend to stick, and informal agreements are rarely binding.',
-      'Our Sydney office on Bligh Street, led by Principal Tash Nolan, guides people across New South Wales through separation: parenting arrangements, dividing property, divorce and mediation. We work towards agreement first, and go to the Federal Circuit and Family Court of Australia when that is what it takes.',
+      "Separation can bring significant emotional, financial and practical changes. You may be concerned about your children's wellbeing, what will happen to the family home, your financial security or simply where to begin.",
+      'At Nolan Family Law & Mediation, we understand that every separation is different. We take the time to understand your circumstances, explain your legal rights and responsibilities, and provide considered, practical advice tailored to your individual needs.',
+      'Our Sydney family lawyers advise across all aspects of separation, including parenting arrangements, property settlements, complex financial matters, spousal maintenance, child support and divorce.',
+      'We work towards achieving practical and lasting resolutions through negotiation, mediation and collaborative family law wherever appropriate, while providing strong and strategic representation when Court proceedings are necessary.',
+      <>{'Led by Principal Tash Nolan and based at '}{syd.streetShort}{' in the Sydney CBD, our Sydney practice combines extensive family law experience with the personalised service and accessibility of a boutique law firm.'}</>,
+      'Whether you are considering separation, have recently separated or are experiencing difficulties resolving matters with your former partner, we are here to help you move forward with clarity and confidence.',
     ],
     // 450px JPEG on a white ground, blended into the panel (BUILD-NOTES). A larger original is an open item.
     portrait: { img: images.tashHero, alt: "Tash Nolan, Principal, who leads Nolan Family Law and Mediation's Sydney office", width: '92%', maxWidth: '500px', blend: true },
     nameCard: { name: 'Tash Nolan', role: 'Principal · Sydney' },
+    // The banner under the picture, as Tash set it (13 Dec).
     facts: [
-      { title: syd.streetShort, text: 'Sydney CBD, or by video' },
-      { title: 'Accredited mediators', text: 'Agreement before court' },
-      { title: "Doyle's Guide 2026", text: 'Tash recognised in three categories' },
+      { title: 'Sydney CBD', text: `${syd.streetShort} or video consultations` },
+      { title: 'Resolution-focused', text: 'Agreement wherever possible, strong representation when needed' },
+      { title: 'Recognised by our peers', text: "Consistently recognised in Doyle's Guide since 2023" },
     ],
   },
-  byline: { prefix: 'Written and reviewed by', person: 'profile:tash-nolan', name: 'Tash Nolan', role: 'Principal', updated: 'November 2026' },
+  byline: { prefix: 'Written and reviewed by', person: 'profile:tash-nolan', name: 'Tash Nolan', role: 'Principal', updated: 'December 2026' },
   subheading: 'Separation in New South Wales, explained plainly, with a Sydney team beside you.',
   quickAnswer: {
     question: 'What happens legally when you separate in NSW?',
-    answer: <>{'Separation needs no paperwork and no court. It happens when one of you ends the relationship and acts on it, and you can be separated while still living together. The date matters: divorce is available after 12 months apart, and the time limits for property and spousal maintenance run from divorce for married couples, or from separation for de facto couples. Parenting arrangements, property and divorce are separate processes under the federal Family Law Act 1975, which covers married couples and NSW de facto couples who separated on or after 1 March 2009. Most families settle by agreement or mediation. Nolan Family Law & Mediation advises from '}{syd.streetShort}{', Sydney.'}</>,
+    answer: (
+      <>
+        <Para first>There is no formal legal process required to separate. Separation can occur when one person decides to end the relationship and communicates that decision through words or conduct. It is also possible to separate while continuing to live in the same home.</Para>
+        <Para>Establishing your date of separation is important, as it may affect your eligibility to apply for a divorce and the time limits that apply to financial matters.</Para>
+        <Para>Under Australian family law, divorce, property settlement, spousal maintenance and parenting arrangements are dealt with separately. You do not need to wait until you are divorced to resolve your financial or parenting matters.</Para>
+        <Para>
+          {'Different time limits apply depending on whether you were married or in a de facto relationship:'}
+          <Bullets items={[
+            <><strong>Married couples:</strong>{' You can apply for a divorce after at least 12 months and one day of separation, provided the other eligibility requirements are satisfied. A 12-month time limit generally applies to commencing property settlement or spousal maintenance proceedings once your divorce becomes final.'}</>,
+            <><strong>De facto couples:</strong>{' A two-year time limit generally applies to commencing property settlement or partner maintenance proceedings following the breakdown of your relationship.'}</>,
+          ]} />
+        </Para>
+        <Para>Separation does not necessarily mean going to Court. Many family law matters can be resolved through negotiation, mediation or collaborative family law.</Para>
+      </>
+    ),
   },
 
   badges: [badges.doyles, badges.lawSocietyNsw, badges.lawCouncil, badges.familyLawSection, badges.aacp, badges.collabNswAct],
   badgeRowWidth: '1100px',
 
-  helpLede: 'Each of these leads to a page written for families in New South Wales, with the same Sydney team behind it.',
+  helpLede: 'Our Sydney family lawyers are here to help you understand your options, protect your interests and navigate the next steps with confidence.',
   routingCards: [
-    { title: 'Protecting my children', text: 'Child custody and parenting arrangements in Sydney', to: 'sydneyChildCustody' },
-    { title: 'Dividing property and assets', text: 'Property settlement, superannuation and consent orders in NSW', to: 'sydneyProperty' },
-    { title: 'Resolving it without court', text: 'Family law mediation in Sydney, for property and parenting', to: 'sydneyMediation' },
-    { title: 'Applying for divorce', text: 'How divorce works in NSW, and what it does not settle', to: 'sydneyDivorce' },
-    { title: 'Protecting what I have', text: 'Prenuptial and binding financial agreements in Sydney', to: 'sydneyPrenups' },
-    { title: 'I am not sure where to start', text: 'Tell us a little and we will point you the right way', to: '#book' },
+    { title: 'Making arrangements for my children', text: "Considered advice on parenting arrangements that support your children's wellbeing, stability and future.", to: 'sydneyChildCustody' },
+    { title: 'Resolving my financial matters', text: 'Strategic advice on property settlements, superannuation and complex financial arrangements.', to: 'sydneyProperty' },
+    { title: 'Reaching an agreement without going to Court', text: 'Explore your options for negotiation, mediation and collaborative family law.', to: 'sydneyMediation' },
+    { title: 'Navigating separation and divorce', text: 'Clear guidance on your legal rights, the divorce process and the steps ahead.', to: 'sydneyDivorce' },
+    { title: 'Protecting my financial interests', text: 'Tailored Binding Financial Agreements to protect your assets and plan for your financial future.', to: 'sydneyPrenups' },
+    { title: "I'm not sure where to start", text: 'Speak confidentially with our Sydney family lawyers about your circumstances and the options available to you.', to: '#book' },
   ],
 
   sections: [
@@ -81,87 +119,181 @@ export const sydney: CityHubConfig = {
       id: 'separation', toc: 'Separating', label: 'Separating',
       h2: 'What should I do first after separating in Sydney?',
       body: [
-        'Separation happens when one of you decides the relationship is over and acts on it. There is no form to file and nobody you have to notify. The date still matters a great deal, because your eligibility for divorce and the time limits for property and maintenance all flow from it, or from what follows it.',
-        'You can be separated while still living under the same roof, and many Sydney couples are, often because of housing costs or the children. What counts is whether the relationship has ended in substance: separate rooms, separate finances, telling family and friends. If that is your situation, write down the date and how things changed.',
-        <>{'The first few weeks are when people make the decisions that are hardest to undo. Get advice before you move money, sign anything or agree to a care arrangement for the children, and start gathering bank, superannuation and mortgage statements. Our '}<L to="article:your-essential-checklist-when-getting-a-divorce">separation and divorce checklist</L>{' sets out what to collect, and '}<L to="article:11-questions-to-ask-your-divorce-lawyer-at-your-first-meeting">11 questions to ask at your first meeting</L>{' helps you get the most from that first conversation.'}</>,
+        'Separation can bring significant emotional, financial and practical changes. Knowing where to start and understanding your legal position can help you make informed decisions about the next steps.',
+        'There is no formal legal process required to separate. It is also possible to separate while continuing to live in the same home, whether for financial reasons, parenting considerations or other practical circumstances. This is known as separation under one roof.',
+        <>
+          {'If you have recently separated or are considering separation, we recommend:'}
+          <Bullets items={[
+            'Obtaining early legal advice to understand your rights, entitlements and obligations.',
+            'Keeping a record of your date of separation and any significant changes to your living arrangements.',
+            'Gathering relevant financial documents, including bank statements, superannuation statements, mortgage documents and details of your assets and liabilities.',
+            'Considering your immediate financial needs and living arrangements.',
+            "Establishing practical arrangements that support your children's safety, wellbeing and stability.",
+            'Obtaining legal advice before signing agreements or making significant financial decisions.',
+            'Reviewing your will, superannuation beneficiary nominations and powers of attorney.',
+          ]} />
+        </>,
+        'You do not need to resolve everything immediately. Understanding your options and establishing your priorities can help you approach separation with greater clarity and confidence.',
+        'Our Sydney family lawyers can provide considered, personalised advice from the outset, helping you protect your interests and develop a clear strategy for moving forward.',
+        <>{'For further guidance, read our '}<L to="article:your-essential-checklist-when-getting-a-divorce">separation and divorce checklist</L>{' and our article on '}<L to="article:11-questions-to-ask-your-divorce-lawyer-at-your-first-meeting">11 questions to ask your divorce lawyer at your first meeting</L>{'.'}</>,
       ],
-      inShort: 'Separation needs no paperwork, but its date starts important clocks. You can be separated under one roof. Get advice early, and gather your financial documents before agreeing to anything.',
+      inShort: 'Obtain early legal advice, record your separation date and gather your financial information. Understanding your options can help you make informed decisions about your future.',
     },
     {
-      // New on the Sydney hub (D-43). Legal review by Tash open.
+      // Linked from the de facto and divorce pages as /sydney/family-law/#timelimits: keep the id.
       id: 'timelimits', toc: 'Time limits', label: 'Time limits',
       h2: 'What time limits apply after separation in NSW?',
       body: [
-        'Separating does not start a deadline for parenting arrangements. Matters about children can be raised at any time while they are under 18, though agreeing early usually serves them best.',
-        "Property and spousal maintenance are different. If you were married, you generally have 12 months from the date your divorce order takes effect to apply to the court. If you were in a de facto relationship, you have two years from the date you separated. After that you need the court's permission to apply late, which is not guaranteed.",
-        'An agreement can be made binding through consent orders within the same period, which is how most Sydney couples finalise things. If a deadline is close, tell us when you first get in touch.',
+        'Different time limits apply to financial and parenting matters following separation.',
+        <><Sub>Parenting arrangements</Sub>{"Parenting matters are not subject to the same statutory time limits as financial matters. Parenting arrangements can be agreed or reviewed as your children's needs and family circumstances change, subject to any existing parenting orders."}</>,
+        <>
+          <Sub>Property settlement and maintenance</Sub>
+          {'The applicable time limits depend on whether you were married or in a de facto relationship:'}
+          <Bullets items={[
+            <><strong>Married couples:</strong>{' You generally have 12 months from the date your divorce becomes final to commence Court proceedings for property settlement or spousal maintenance.'}</>,
+            <><strong>De facto couples:</strong>{' You generally have two years from the breakdown of your relationship to commence Court proceedings for property settlement or partner maintenance.'}</>,
+          ]} />
+        </>,
+        "If the applicable time limit has expired, you will generally need the Court's permission to commence proceedings out of time. Permission is not automatically granted.",
+        'These time limits also apply to applications for consent orders. Binding Financial Agreements are not subject to the same statutory time limits.',
+        'You do not need to wait until you are divorced to resolve your financial matters. We recommend obtaining legal advice early to understand your entitlements, protect your interests and allow sufficient time to negotiate and formalise your financial arrangements.',
+        'Our Sydney family lawyers can advise you on the time limits applicable to your circumstances and the options available if a deadline is approaching or has already passed.',
       ],
-      inShort: "There is no time limit for parenting matters. For property and maintenance, married couples have 12 months from divorce and de facto couples two years from separation, and late applications need the court's permission.",
+      inShort: 'Married couples generally have 12 months from divorce becoming final, and de facto couples two years from separation, to commence financial proceedings. These time limits do not apply to parenting matters.',
     },
     {
-      // Deliberately short; the divorce page is /sydney/divorce-lawyer/ (D-43).
+      // Links out to /sydney/divorce-lawyer/ (D-43).
       id: 'divorce', toc: 'Divorce', label: 'Divorce',
       h2: 'When can I apply for divorce in NSW?',
       body: [
-        'Divorce is the formal end of a marriage, and that is all it does. The only ground is that the marriage has broken down irretrievably, shown by at least 12 months of separation, and who was to blame plays no part. Since 10 June 2025, there is no extra step for marriages of less than two years.',
-        <>{'Applications are made online to the Federal Circuit and Family Court of Australia, jointly or by one of you alone, and a divorce order takes effect one month and one day after it is made. Divorce does not divide property or settle arrangements for children, and you do not need to be divorced to deal with either. Our page for '}<L to="sydneyDivorce">Sydney divorce lawyers</L>{' explains the application step by step.'}</>,
+        'Australia has a no-fault divorce system, meaning the reasons for the breakdown of your marriage are not relevant to your divorce application.',
+        'You can apply for a divorce once you have been separated for at least 12 months and one day, there is no reasonable likelihood of reconciliation and you satisfy the relevant Australian citizenship, domicile or residency requirements.',
+        'Divorce applications can be made individually or jointly with your spouse through the Federal Circuit and Family Court of Australia. A divorce order generally becomes final one month and one day after it is made.',
+        'Importantly, divorce formally ends your marriage but does not resolve your property settlement, spousal maintenance or parenting arrangements. These matters are dealt with separately, and you do not need to wait until you are divorced to resolve them.',
+        'Once your divorce becomes final, a 12-month time limit generally applies to commencing Court proceedings for property settlement or spousal maintenance. We recommend obtaining legal advice early to understand your financial entitlements and protect your interests.',
+        'Our Sydney family lawyers can guide you through the divorce process and advise you on the broader legal and financial considerations arising from your separation.',
+        <L to="sydneyDivorce">Learn more about divorce in NSW</L>,
       ],
-      inShort: 'You can apply after 12 months of separation, and fault is irrelevant. Divorce does not deal with property or children, and it starts the 12 month clock for property claims.',
-      notes: ['LEGAL REVIEW · Tash (D-59, 27 Nov): this sentence replaced "If you have been married for less than two years, you generally need to have considered reconciliation with a family counsellor first." The counselling certificate rule (section 44(1B) and (1C)) was repealed from 10 June 2025 by the Family Law Amendment Act 2024. Replacement wording from the divorce hand-off (Ben, 27 Nov).'],
+      inShort: 'You can apply for divorce after 12 months and one day of separation. Financial and parenting matters are dealt with separately, with a 12-month time limit generally applying to financial claims once your divorce is final.',
     },
     {
       id: 'children', toc: 'Children', label: 'Children',
       h2: 'How are parenting arrangements decided in NSW?',
       body: [
-        "Parenting law is the same across Australia. Every decision turns on what is in your children's best interests, and since 6 May 2024 the law no longer starts from a presumption that parents share equal parental responsibility. The court considers what keeps the children and their carers safe, the children's views, their developmental, emotional and cultural needs, each parent's capacity to meet those needs, and the benefit of relationships with both parents where that is safe.",
-        'Most parents agree arrangements themselves. A parenting plan is a written, signed agreement that is flexible but not enforceable. Consent orders are approved by the court and are binding. Before applying to the court for parenting orders, you generally need to attempt family dispute resolution, a form of mediation, unless there is family violence, a risk of abuse or genuine urgency.',
-        <>{'Our page on '}<L to="sydneyChildCustody">child custody and parenting arrangements in Sydney</L>{' explains each step, and our article on '}<L to="article:family-law-and-dads-understanding-your-rights">family law and dads</L>{' answers the questions fathers most often ask us.'}</>,
+        "Following separation, establishing parenting arrangements that support your children's wellbeing, stability and individual needs is often one of your most important priorities.",
+        'Under Australian family law, the best interests of your children are the paramount consideration when the Court determines parenting arrangements. There is no presumption of equal shared parental responsibility or automatic entitlement to equal time with children.',
+        <>
+          {'When determining appropriate parenting arrangements, the Court considers:'}
+          <Bullets items={[
+            'The safety of your children and those who care for them.',
+            'Any views expressed by your children.',
+            'Their developmental, psychological, emotional and cultural needs.',
+            "Each parent's capacity to meet those needs.",
+            'The benefit of maintaining relationships with both parents and other significant people in their lives, where it is safe to do so.',
+            'Any other circumstances relevant to your children.',
+          ]} />
+        </>,
+        'Parenting arrangements can often be resolved through negotiation or family dispute resolution, without the need for contested Court proceedings.',
+        'Agreed arrangements can be recorded in a parenting plan or formalised through legally enforceable consent orders. Where agreement cannot be reached, parents are generally required to attempt family dispute resolution before applying for parenting orders, unless an exception applies, such as family violence, a risk of child abuse or urgency.',
+        "Our Sydney family lawyers provide considered, personalised advice to help you establish practical parenting arrangements that reflect your children's individual needs and best interests.",
+        <L to="sydneyChildCustody">Learn more about parenting arrangements in Sydney</L>,
+        <>{'You can also read our article on '}<L to="article:family-law-and-dads-understanding-your-rights">{"family law and fathers' rights and responsibilities"}</L>{'.'}</>,
       ],
-      inShort: 'Decisions about children turn on their best interests, and there is no longer a presumption of equal shared parental responsibility. Parents can agree a parenting plan or consent orders, and mediation usually comes before court.',
+      inShort: "Parenting arrangements focus on your children's best interests, safety and wellbeing. There is no automatic entitlement to equal time, and arrangements can often be resolved through negotiation or mediation.",
     },
     {
       id: 'property', toc: 'Property', label: 'Property',
       h2: 'How is property divided after separation in NSW?',
       body: [
-        "A property settlement covers everything you own and owe, together or separately: the home, savings, superannuation, businesses, shares, vehicles and debts. Property in one person's name is still part of the picture.",
-        <>{'There is no automatic 50/50 split. The court identifies the property, looks at what each of you contributed, financially and otherwise, then at your current and future circumstances, such as the care of children, earning capacity, health and age. The result has to be just and equitable. Since 10 June 2025 the law also says expressly that the economic effect of family violence, and the wasting of assets, can be taken into account. Our article on '}<L to="article:family-law-property-settlements-is-a-50-50-split-the-starting-point">whether a 50/50 split is the starting point</L>{' explains why.'}</>,
-        <>{'Most Sydney couples settle by agreement and make it binding through consent orders or a binding financial agreement. Spousal maintenance, which is support for a former partner who cannot meet their reasonable needs, follows the same time limits: see '}<L to="article:understanding-spousal-maintenance">understanding spousal maintenance</L>{' and '}<L to="article:do-i-have-to-pay-spousal-maintenance">do I have to pay spousal maintenance?</L>{' Our '}<L to="sydneyProperty">Sydney property settlement</L>{' page goes further.'}</>,
+        'Understanding your financial entitlements and what separation means for your financial future is an important part of moving forward.',
+        'A property settlement takes into account the assets, liabilities and financial circumstances of both parties. This may include the family home, investment properties, savings, superannuation, business interests, companies, family trusts, shares and debts, regardless of whose name the assets are held in.',
+        <>
+          {'There is no automatic entitlement to a 50/50 division of property. An appropriate property settlement will depend on your individual circumstances, including:'}
+          <Bullets items={[
+            'Financial and non-financial contributions made before, during and after the relationship.',
+            'Contributions made as a homemaker or parent.',
+            "Each person's current and future circumstances, including their age, health, earning capacity and responsibilities for caring for children.",
+            'Whether the overall division of property is just and equitable.',
+          ]} />
+        </>,
+        'Changes to Australian family law that came into effect on 10 June 2025 also expressly address the economic impact of family violence, including financial abuse, and the intentional or reckless material wastage of assets.',
+        'Property settlements can often be resolved through negotiation or mediation and formalised through consent orders or a Binding Financial Agreement, without the need for contested Court proceedings.',
+        'Depending on your circumstances, you may also have rights or obligations relating to spousal or de facto partner maintenance.',
+        'Our Sydney family lawyers provide strategic and personalised advice across all aspects of property settlement, from straightforward financial arrangements to complex, high-net-worth matters involving businesses, corporate structures, family trusts and significant investment portfolios.',
+        <L to="sydneyProperty">Learn more about property settlements in Sydney</L>,
+        <>
+          {'For further information, explore our articles:'}
+          <Bullets items={[
+            <L key="a" to="article:family-law-property-settlements-is-a-50-50-split-the-starting-point">Is a 50/50 division the starting point in a property settlement?</L>,
+            <L key="b" to="article:understanding-spousal-maintenance">Understanding spousal maintenance</L>,
+            <L key="c" to="article:do-i-have-to-pay-spousal-maintenance">Do I have to pay spousal maintenance?</L>,
+          ]} />
+        </>,
       ],
-      inShort: 'Everything either of you owns or owes is considered, and there is no automatic equal split. Most settlements are agreed and made binding by consent orders or a financial agreement, within strict time limits.',
+      inShort: 'There is no automatic 50/50 division of property. Your contributions, financial circumstances and future needs are considered, and agreements can be formalised through consent orders or a Binding Financial Agreement.',
     },
     {
       id: 'defacto', toc: 'De facto couples', label: 'De facto couples',
       h2: 'Do de facto couples in NSW have the same rights as married couples?',
       body: [
-        'Largely, yes. New South Wales referred its powers over de facto financial matters to the Commonwealth, so for couples who separated on or after 1 March 2009, de facto property settlements and maintenance are dealt with under the Family Law Act, by the same court and on the same principles as for married couples. The same applies to same sex couples. Couples who separated before then fall under the NSW Property (Relationships) Act 1984.',
-        'To apply, you generally need to show one of the following: the relationship lasted at least two years in total, you have a child together, one of you made substantial contributions and it would be a serious injustice not to make orders, or the relationship was registered under the NSW Relationships Register Act 2010. The relationship also needs a sufficient connection with New South Wales or another participating jurisdiction.',
-        <>{'The time limit is two years from separation, and there is no divorce to wait for. Our page for '}<L to="sydneyDeFacto">de facto relationship lawyers in Sydney</L>{' explains eligibility and the exceptions, and our article on '}<L to="article:the-family-court-and-de-facto-relationships">the Family Court and de facto relationships</L>{' covers how cases run.'}</>,
+        'You do not need to have been married to have financial rights and entitlements following separation.',
+        'Under Australian family law, eligible de facto couples, including same-sex couples, have similar rights and obligations to married couples in relation to property settlement, superannuation division and partner maintenance.',
+        <>
+          {'To be eligible to seek financial orders, at least one of the following requirements must generally be satisfied:'}
+          <Bullets items={[
+            'Your relationship lasted for at least two years in total.',
+            'You have a child of the relationship.',
+            'You made substantial contributions and would otherwise suffer serious injustice if an order were not made.',
+            'Your relationship was registered under a prescribed State or Territory law, including the NSW Relationships Register Act 2010.',
+          ]} />
+        </>,
+        'Additional geographical requirements also apply.',
+        'Unlike married couples, de facto couples do not need to obtain a divorce. However, a two-year time limit generally applies from the breakdown of the relationship to commence Court proceedings for property settlement or partner maintenance.',
+        'Our Sydney family lawyers can help you understand your legal position, whether you are seeking a financial settlement, responding to a claim from your former partner or uncertain about whether your relationship is legally recognised.',
+        <L to="sydneyDeFacto">Learn more about de facto relationships in Sydney</L>,
+        <>{'You can also read our article on '}<L to="article:the-family-court-and-de-facto-relationships">the Family Court and de facto relationships</L>{'.'}</>,
       ],
-      inShort: 'De facto couples in NSW who separated on or after 1 March 2009 have broadly the same property and maintenance rights as married couples, under federal law. Eligibility rules apply, and the deadline is two years from separation.',
+      inShort: 'Eligible de facto couples have similar financial rights to married couples. A two-year time limit generally applies from separation to commence property settlement or partner maintenance proceedings.',
     },
     {
       id: 'mediation', toc: 'Mediation', label: 'Mediation',
-      h2: 'Can we resolve this without going to court?',
+      h2: 'Can we resolve this without going to Court?',
       body: [
-        'Usually, yes. Most family law matters in Sydney are settled by negotiation or mediation rather than decided by a judge, and the court expects you to try. Mediation brings you both, with or without lawyers, into a structured conversation led by a neutral mediator. It is generally quicker, less costly and more private than court, and you keep control of the outcome.',
+        'Separation does not necessarily mean becoming involved in contested Court proceedings. There are several ways to resolve parenting and financial matters that allow you to retain greater control over the outcome and work towards arrangements that reflect your individual circumstances.',
+        'At Nolan Family Law & Mediation, we are committed to achieving practical and lasting resolutions through alternative dispute resolution wherever appropriate.',
+        <><Sub>Negotiation</Sub>{'We provide strategic legal advice and negotiate on your behalf, working towards an agreement that protects your interests and reflects your priorities.'}</>,
+        <><Sub>Mediation</Sub>{'Mediation involves an independent and impartial mediator who assists both parties in identifying the issues, exploring options and working towards an agreement.'}</>,
+        'Our Sydney family lawyers can assist you in preparing for mediation, developing a negotiation strategy and representing your interests throughout the process.',
         // D-13: both are Nationally Accredited Mediators; no claim to issue section 60I certificates.
-        'Tash Nolan and Jessica Swain, both Nationally Accredited Mediators, offer family law mediation for property and parenting matters at our Bligh Street office or by video. Where there has been family violence or there is a serious imbalance of power, mediation may not be appropriate, and nobody should feel pressured into it. For parenting matters, a certificate from a registered family dispute resolution practitioner is generally needed before you can apply to the court.',
-        <>{'Read more about '}<L to="sydneyMediation">family law mediation in Sydney</L>{'.'}</>,
+        'As Nationally Accredited Mediators, Tash Nolan and Jessica Swain bring valuable insight into the mediation process, enhancing their ability to advise and represent clients in negotiations and dispute resolution.',
+        <><Sub>Collaborative family law</Sub>{'Collaborative family law offers a structured and cooperative approach to resolving matters following separation without contested Court proceedings.'}</>,
+        // Tash wrote "financial specialists"; "experts" keeps the word out (D-05).
+        'Each party is supported by their own collaboratively trained lawyer, with a shared commitment to resolving matters through open communication, constructive negotiations and joint problem-solving. Other professionals, including financial experts and family consultants, may also be involved where appropriate.',
+        <><Sub>Finding the right approach for you</Sub>{'We recognise that not every dispute resolution process is suitable for every family, particularly where there are concerns about family violence, safety or a significant imbalance of power.'}</>,
+        'For parenting matters, family dispute resolution is generally required before applying for parenting orders, unless an exception applies.',
+        'Our Sydney family lawyers will help you determine the most appropriate pathway for your circumstances, balancing your personal priorities, financial interests and the need for legal protection.',
+        'While our preference is to achieve resolution through agreement wherever possible, we provide strong and strategic representation when Court proceedings are necessary.',
+        <L to="sydneyMediation">Learn more about family law mediation in Sydney</L>,
       ],
-      inShort: 'Most matters settle without a trial. Our Sydney mediators help with property and parenting disputes, in person or by video. Parenting cases generally need a dispute resolution certificate before court.',
+      inShort: 'Negotiation, mediation and collaborative family law offer alternative pathways to resolving matters without contested Court proceedings. We provide strategic legal advice and representation to help you achieve an outcome that reflects your circumstances and protects your interests.',
     },
     {
       // Parramatta is a court registry only (D-44).
       id: 'court', toc: 'Going to court', label: 'Going to court',
-      h2: 'What happens if your matter goes to court in Sydney?',
+      h2: 'What happens if your matter goes to Court in Sydney?',
       body: [
-        'Family law cases in New South Wales are heard by the Federal Circuit and Family Court of Australia. Its Sydney registry is in the Lionel Bowen Commonwealth Law Courts Building at 97-99 Goulburn Street, a short trip from our Bligh Street office. There is also a registry in the Garfield Barwick Commonwealth Law Courts Building at 1-3 George Street, Parramatta, and depending on the matter, your case may be managed there.',
-        'Starting proceedings does not mean a trial. Most cases still settle along the way, and the court runs them through conferences and dispute resolution before any final hearing. Where a child or property is at immediate risk, urgent applications can be heard quickly.',
-        'Apprehended violence orders are separate. In New South Wales they are made by the Local Court under state law, and an apprehended domestic violence order can sit alongside a family law case. If you need one, or have been served with one, tell us early, because it shapes how everything else is handled, including whether mediation is suitable.',
+        'While our focus is on resolving family law matters through negotiation and agreement wherever possible, Court proceedings may be necessary to protect your interests or resolve issues where agreement cannot be reached.',
+        'Family law proceedings in NSW are generally heard by the Federal Circuit and Family Court of Australia, which has registries in Sydney and Parramatta.',
+        'Commencing Court proceedings does not necessarily mean your matter will proceed to a final hearing. Opportunities to reach agreement continue throughout the Court process, including through negotiation, conferences and dispute resolution.',
+        "Where there are urgent concerns about your children's safety or the protection of your financial interests, we can advise you on the legal options available and seek urgent Court orders where appropriate.",
+        'Our Sydney family lawyers provide experienced and strategic representation throughout the Court process. We guide you through each stage, explain what to expect and provide clear advice to help you make informed decisions.',
+        <><Sub>Apprehended Domestic Violence Orders (ADVOs)</Sub>{'In NSW, Apprehended Domestic Violence Orders are dealt with separately under state legislation, generally by the Local Court of NSW. These orders can have important implications for parenting arrangements, interim living arrangements, financial matters and the suitability of dispute resolution.'}</>,
+        'If you are experiencing family violence, have concerns about your safety or are responding to an Apprehended Domestic Violence Order, our Sydney family lawyers can provide confidential, sensitive and personalised legal advice.',
       ],
-      inShort: 'NSW family law cases go to the Federal Circuit and Family Court in Goulburn Street, Sydney, or at Parramatta, and most still settle before a final hearing. Apprehended violence orders are made separately by the Local Court.',
+      inShort: 'Court proceedings do not necessarily mean a final hearing. Our Sydney family lawyers provide strategic advice and experienced representation, working towards agreement wherever possible while protecting your interests.',
     },
     {
+      // Not in Tash's 13 Dec email: unchanged.
       id: 'costs', toc: 'What it costs', label: 'What it costs',
       h2: 'What does a separation lawyer in Sydney cost?',
       body: [
@@ -178,28 +310,10 @@ export const sydney: CityHubConfig = {
     objectPosition: '50% 18%',
   },
 
-  lawyer: {
-    h2: 'Your separation lawyer in Sydney',
-    lead: {
-      img: images.tashHero,
-      alt: 'Tash Nolan, Principal at Nolan Family Law and Mediation in Sydney',
-      name: 'Tash Nolan',
-      role: 'Principal · Sydney office',
-      // Doyle's wording as Ben supplied it (D-45).
-      body: [
-        <>{"Tash is the firm's Principal and leads our Sydney office at "}{syd.streetShort}{'. She holds a Master of Applied Law (Family Law), is a Nationally Accredited Mediator, and acts in parenting matters, property settlements and complex financial cases.'}</>,
-        "She has been recognised as a Recommended Lawyer in Doyle's List of Family & Divorce Lawyers, Sydney, every year since 2023. In 2026 she is individually recognised, for the fourth year in a row, in three categories:",
-        { list: ['Leading Family & Divorce Lawyers, Sydney', "Leading Parenting & Children's Matters", 'Leading Family Lawyers, High Net-Worth and Complex Financial Matters'] },
-        <><L to="profile:tash-nolan">{"Read Tash's full profile"}</L>{', or see '}<L to="team">everyone at the firm</L>{'.'}</>,
-      ],
-    },
-    second: {
-      img: images.jessica,
-      alt: 'Jessica Swain, Partner',
-      // Open item: Jessica to confirm this summary.
-      body: <><L to="profile:jessica-swain">Jessica Swain</L>{', Partner, works alongside Tash in Sydney. A Nationally Accredited Mediator with a background in psychology, she acts in complex property matters, including those involving trusts, and in parenting matters.'}</>,
-    },
-  },
+  // Tash (13 Dec) asked for this whole section ("Your separation lawyer in Sydney") to be removed.
+  // The template always renders it and `lawyer` is required in types.ts, so it stays until
+  // Ben makes it optional there (see nolan-amends-13dec/sydney-hub.md).
+  // Lawyer section removed at Tash's request (13 Dec 2026).
   reviewsHeading: 'What clients say about working with us',
 
   toggle: {
@@ -222,21 +336,23 @@ export const sydney: CityHubConfig = {
     ],
   },
 
+  // Tash's email headed the FAQ "Frequently asked questions"; kept as is for search (question for Ben).
   faqHeading: 'Separation in Sydney, answered plainly',
   faq: [
-    { q: 'What does a separation lawyer do?', a: 'A separation lawyer is a family lawyer who helps you through the legal side of ending a relationship: parenting arrangements, dividing property and superannuation, spousal maintenance and, if you were married, divorce. Most of the work is advice and negotiation, so that you can reach an agreement and make it binding without going to court.' },
-    { q: 'How much does a family lawyer cost in Sydney?', a: <>{'It depends on what your matter needs, so we do not publish a price list. Cost is shaped by whether you and your former partner can agree, how complex your finances are, and whether valuations, mediation or court are involved. We explain how our fees work at the first meeting and put an estimate in writing. '}<CostsLink />{'.'}</> },
-    { q: 'Do I need to register or file anything when we separate?', a: 'No. There is no legal process for separating in Australia. You separate, and the date you did so becomes important. It helps to note the date and to tell your former partner clearly, in writing if it is safe to do so.' },
-    { q: 'Can we be separated but still live together?', a: 'Yes. Separation under one roof is recognised, and many couples live together for a while after separating. What matters is that the relationship has ended in substance. Keep a note of the date and how your living arrangements changed, in case it is questioned later.' },
-    { q: 'How long do I have to sort out property after separating in NSW?', a: "Married couples generally have 12 months from when a divorce order takes effect to apply to the court for property orders. De facto couples have two years from separation. After that you need the court's permission, which is not guaranteed, so it is best to act well before either deadline." },
-    { q: 'How soon after separating can I apply for divorce in NSW?', a: 'You need to have been separated for at least 12 months. Since 10 June 2025, there is no extra step for marriages of less than two years. Applications are made online to the Federal Circuit and Family Court of Australia, and an order takes effect one month and one day after it is made.', note: 'LEGAL REVIEW · Tash (D-59, 27 Nov): the second sentence replaced "If you have been married for less than two years, you generally also need to have considered reconciliation with a family counsellor." The counselling certificate rule was repealed from 10 June 2025 (Family Law Amendment Act 2024).' },
-    { q: 'Is property always split 50/50 in NSW?', a: 'No. There is no presumption of an equal split. The court looks at what each of you contributed, financially and otherwise, and at your current and future circumstances, and the result has to be just and equitable in your situation. Some settlements end up close to equal and many do not.' },
-    { q: 'Do de facto couples have the same property rights as married couples in NSW?', a: 'Broadly, yes. For couples who separated on or after 1 March 2009, de facto property and maintenance claims are dealt with under the Family Law Act in the same court and on the same principles. You generally need a relationship of at least two years, a child together, substantial contributions, or a registered relationship, and you must apply within two years of separating.' },
-    { q: 'Is mediation compulsory before going to court in NSW?', a: 'For parenting matters, you generally need to attempt family dispute resolution and obtain a certificate before applying to the court, unless there is family violence, a risk of abuse or urgency. For property matters, the court expects you to make genuine attempts to resolve things first, and mediation is the usual way to do that.' },
-    { q: 'What is the difference between a parenting plan and consent orders?', a: 'A parenting plan is a written, signed agreement between parents. It is flexible but not legally enforceable. Consent orders are approved by the Federal Circuit and Family Court and are binding, so they suit families who want certainty.' },
+    { q: 'What does a separation lawyer do?', a: 'A separation lawyer provides legal advice and representation across all aspects of separation, including parenting arrangements, property settlements, superannuation division, spousal maintenance, child support and divorce. Our focus is on protecting your interests and achieving practical resolutions through negotiation, mediation or collaborative family law wherever appropriate, with experienced representation when Court proceedings are necessary.' },
+    { q: 'How much does a family lawyer cost in Sydney?', a: <>{'Legal costs depend on your individual circumstances, the complexity of your matter and the scope of legal work required. We explain our fee structure from the outset, provide a written estimate of anticipated legal costs and keep you informed of any material changes as your matter progresses. '}<CostsLink />{'.'}</> },
+    { q: 'Do I need to register or file anything when we separate?', a: 'There is no formal legal process required to separate. Separation can occur when one person decides to end the relationship and communicates that decision through words or conduct. We recommend keeping a record of your separation date, as it may affect your legal rights and applicable time limits.' },
+    { q: 'Can we be separated but still live together?', a: 'Yes. Australian family law recognises separation under one roof. You may continue living in the same home for financial, parenting or other practical reasons, provided your relationship has ended. Additional evidence may be required when applying for a divorce.' },
+    { q: 'How long do I have to resolve my property settlement after separating in NSW?', a: "Married couples generally have 12 months from the date their divorce becomes final to commence Court proceedings for property settlement or spousal maintenance. De facto couples generally have two years from separation. If the applicable time limit has expired, the Court's permission will generally be required." },
+    { q: 'How soon after separating can I apply for divorce in NSW?', a: 'You can apply for a divorce after at least 12 months and one day of separation, provided the other eligibility requirements are satisfied. Since 10 June 2025, couples married for less than two years are no longer required to attend counselling before applying for divorce. A divorce order generally becomes final one month and one day after it is made.' },
+    { q: 'Is property always divided equally following separation?', a: 'No. There is no automatic entitlement to a 50/50 division of property. An appropriate property settlement depends on your individual circumstances, including your assets, liabilities, financial and non-financial contributions, and current and future circumstances. The overall division must be just and equitable.' },
+    { q: 'Do de facto couples have the same property rights as married couples in NSW?', a: 'Eligible de facto couples have similar financial rights and obligations to married couples. Eligibility may depend on the duration of the relationship, whether you have a child together, whether your relationship was registered, or whether substantial contributions were made and serious injustice would otherwise result. Additional legal requirements and a two-year time limit generally apply.' },
+    { q: 'Is mediation compulsory before going to Court in NSW?', a: 'For parenting matters, family dispute resolution is generally required before applying for parenting orders, unless an exception applies. For property matters, parties are generally required to make genuine efforts to resolve their financial disputes before commencing proceedings. Negotiation, mediation and collaborative family law may provide alternative pathways to resolution.' },
+    { q: 'What is the difference between a parenting plan and consent orders?', a: "A parenting plan is a written, signed and dated agreement that provides flexibility but is not legally enforceable. Consent orders are approved by the Court and are legally binding and enforceable. We can advise you on which option is most appropriate for your family's circumstances." },
     // The one FAQ that names Parramatta, as a registry (D-44).
-    { q: 'Where is the Family Court in Sydney?', a: 'Family law cases are heard by the Federal Circuit and Family Court of Australia. Its Sydney registry is in the Lionel Bowen Commonwealth Law Courts Building at 97-99 Goulburn Street. There is also a registry in the Garfield Barwick Commonwealth Law Courts Building at 1-3 George Street, Parramatta.' },
-    { q: 'Who will I work with at your Sydney office, and can we meet by video?', a: <>{'Our Sydney office is led by Tash Nolan, Principal, with Jessica Swain, Partner, and the wider Nolan team. You can meet us at '}{syd.streetShort}{', or by phone or video if that is easier, including from regional New South Wales.'}</> },
+    { q: 'Where are family law matters heard in Sydney?', a: 'Family law proceedings are generally heard by the Federal Circuit and Family Court of Australia, which has registries in the Sydney CBD and Parramatta. Our Sydney family lawyers provide advice and representation throughout the Court process.' },
+    // "Banjamin" as on her profile; Tash's email had "Banjamink".
+    { q: 'Who will I work with at your Sydney office, and can we meet by video?', a: <>{'Our Sydney practice is led by Principal Tash Nolan, alongside Partners Jessica Swain and Sandra Banjamin and our experienced family law team. Consultations are available at our office at '}{syd.streetShort}{' in the Sydney CBD, by telephone or by video conference, allowing us to assist clients throughout metropolitan Sydney, regional New South Wales and beyond.'}</> },
   ],
 
   contact: {

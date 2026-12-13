@@ -24,7 +24,7 @@ export const melbourneChildCustody: PageModule = {
   menuCta: 'Talk to us',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-12-03', about: officeId('melbourne'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: officeId('melbourne'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
       breadcrumbNode(key, ['home', { key: 'melbourneHub', name: 'Melbourne' }, key]),
       officeNode('melbourne'),
       serviceNode(key, {

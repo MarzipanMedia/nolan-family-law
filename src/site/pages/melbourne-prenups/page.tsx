@@ -25,7 +25,7 @@ export const melbournePrenups: PageModule = {
   menuCta: 'Talk to us',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-22', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
       breadcrumbNode(key, ['home', { key: 'melbourneHub', name: 'Melbourne' }, key]),
       {
         ...serviceNode(key, {

@@ -24,14 +24,14 @@ export const melbourneProperty: PageModule = {
   menuCta: 'Talk to us',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-12-03', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
       breadcrumbNode(key, ['home', { key: 'melbourneHub', name: 'Melbourne' }, key]),
       {
         ...serviceNode(key, {
           name: 'Property settlement',
           serviceType: 'Family law property settlement',
           // The page's approved sub-heading.
-          description: 'Clear advice on dividing a home, super and debts after separating in Victoria.',
+          description: 'Considered legal advice to protect your financial interests and help you plan for your future.',
           office: 'melbourne',
         }),
         alternateName: 'Consent orders',
