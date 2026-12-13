@@ -1123,7 +1123,7 @@ export function Content() {
               {"Principal"}
             </div>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
-              {"Tash leads the firm's property work and is recognised in Doyle's Guide 2026 as a leading family lawyer for high net-worth and complex financial matters, alongside listings for family and divorce law in Sydney and for parenting matters. That is the credential most relevant to this page: it reflects work on the settlements where the numbers and the structures are genuinely difficult."}
+              {"Tash leads the firm's property work and is recognised in Doyle's Guide 2026 as a Recommended lawyer for High-Value & Complex Property Matters in NSW, alongside listings as a Recommended Family & Divorce Lawyer in Sydney and a Leading Parenting & Children's Matters Lawyer in NSW. That is the credential most relevant to this page: it reflects work on the settlements where the numbers and the structures are genuinely difficult."}
             </p>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
               {"She holds a Master of Applied Law in Family Law and is a Nationally Accredited Mediator, so she can take a matter through negotiation and mediation as readily as through the court. The firm has been recognised by Doyle's Guide every year since 2023."}
