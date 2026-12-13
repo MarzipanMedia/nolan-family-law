@@ -176,7 +176,8 @@ export function CityHubTemplate({ hub }: { hub: CityHubConfig }) {
         </div>
       </div>
 
-      {/* ── Your city lawyer ── */}
+      {/* ── Your city lawyer ── (left out when the hub has none) */}
+      {lawyer && (
       <section data-screen-label={`Your ${o.city} lawyer`} data-section="true" style={{ background: '#F8F6F2' }}>
         <div style={S.container}>
           <div data-reveal="true" style={{ marginBottom: '48px', maxWidth: '760px' }}>
@@ -201,12 +202,15 @@ export function CityHubTemplate({ hub }: { hub: CityHubConfig }) {
               })}
             </div>
           </div>
+          {lawyer.second && (
           <div data-reveal="true" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0,1fr)', gap: '22px', alignItems: 'center', maxWidth: '860px', marginTop: '20px', padding: '24px 34px', background: '#FEFDFB', border: '1px solid #E8E4DC', borderRadius: '3px' }}>
             <Picture img={lawyer.second.img} alt={lawyer.second.alt} sizes="72px" style={{ display: 'block', width: '72px', height: '72px', borderRadius: '3px', objectFit: 'cover', objectPosition: '50% 15%', background: '#DCE9F0' }} />
             <p style={{ fontSize: '16px', lineHeight: '1.65', color: '#2C3E50', margin: '0' }}>{lawyer.second.body}</p>
           </div>
+          )}
         </div>
       </section>
+      )}
 
       {/* ── Reviews ── loaded live from the office's Google Business Profile; never written (D-37) */}
       <Reviews office={hub.office} heading={hub.reviewsHeading} />

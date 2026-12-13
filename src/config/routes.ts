@@ -90,7 +90,7 @@ const staticRoutes = {
   // Generic inner-page template at launch (D-22), new copy for Ben's approval.
   fees: page('Fees', '/fees/', undefined, LIVE),
   resources: page('Resources', '/resources/', undefined, LIVE),
-  privacy: page('Privacy policy', '/privacy-policy/'),
+  privacy: page('Privacy policy', '/privacy-policy/', undefined, LIVE),
   disclaimer: page('Disclaimer', '/disclaimer/', undefined, LIVE),
 
   // Kept working, never indexed

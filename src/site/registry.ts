@@ -21,6 +21,7 @@ import { melbourneChildCustody } from './pages/melbourne-child-custody/page';
 import { melbourneProperty } from './pages/melbourne-property/page';
 import { fees } from './pages/fees/page';
 import { disclaimer } from './pages/disclaimer/page';
+import { privacy } from './pages/privacy/page';
 
 export const pages: Partial<Record<StaticRouteKey, PageModule>> = {
   home,
@@ -41,4 +42,5 @@ export const pages: Partial<Record<StaticRouteKey, PageModule>> = {
   melbourneProperty,
   fees,
   disclaimer,
+  privacy,
 };

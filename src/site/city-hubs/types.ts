@@ -73,10 +73,12 @@ export interface CityHubConfig {
   midAfter: string;
   mid: { text: string; img: ImageAsset; objectPosition: string };
 
-  lawyer: {
+  /** Optional: Tash asked (13 Dec 2026) to drop the Sydney hub's lawyer section. */
+  lawyer?: {
     h2: string;
     lead: { img: ImageAsset; alt: string; name: string; role: string; body: Array<ReactNode | { list: string[] }> };
-    second: { img: ImageAsset; alt: string; body: ReactNode };
+    /** Optional: the Melbourne hub shows Anastasia alone (Tash, 13 Dec 2026). */
+    second?: { img: ImageAsset; alt: string; body: ReactNode };
   };
   reviewsHeading: string;
 
