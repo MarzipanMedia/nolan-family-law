@@ -32,9 +32,9 @@ export const people = {
       { name: 'Master of Applied Law (Family Law)', category: 'degree' },
     ],
     awards: [
-      "Doyle's Guide, Leading Family & Divorce Lawyers – Sydney, 2026",
-      "Doyle's Guide, Leading Parenting & Children's Matters, 2026",
-      "Doyle's Guide, Leading Family Lawyers – High Net-Worth and Complex Financial Matters, 2026",
+      "Doyle's Guide, Recommended Family & Divorce Lawyers – Sydney, 2026",
+      "Doyle's Guide, Leading Parenting & Children's Matters Lawyers – NSW, 2026",
+      "Doyle's Guide, Recommended High-Value & Complex Property Matters Lawyers – NSW, 2026",
     ],
     knowsAbout: ['Family law mediation', 'Property settlement', 'Parenting arrangements'],
   },

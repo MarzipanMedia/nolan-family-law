@@ -430,6 +430,12 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Evidence:* Ben found that `/sydney` returned a 404 on staging. Neither bare folder had a row in `REDIRECT-MAP.csv`.
 *Watch:* Search Console "Not found" report after launch (as D-18).
 
+### D-71 · 13 Dec 2026 · Tash and Ben · Decided with you
+**The Melbourne mediation page is paused: `/melbourne/mediation/` (and the option A `/melbourne-mediation/`) 301 to the Melbourne hub, the Melbourne menu has no Mediation item, and Melbourne links that said "family law mediation in Melbourne" go to the hub's `#mediation` section.** Mediation stays on the Sydney page only. This replaces D-27's Melbourne mediation page until a Melbourne mediator joins; the page is in git history.
+*Evidence:* Tash on the review board, 13 Dec: no one mediates in Melbourne; at this stage it is Jessica and Tash in Sydney (answers Q-11). Ben chose the redirect, 13 Dec. The page had never been live, so no search history is lost.
+*Also answered (Q-6):* the firm offers shuttle mediation, and it cannot act for parties it has conducted a mediation for (Tash, 13 Dec). The Sydney mediation page says both.
+*Still open:* Tash's own Melbourne copy (hub mediation section) still says the Melbourne practice offers mediation in person or by video; Ben to check with Tash.
+
 ---
 
 ## Open questions (become decisions when answered)
@@ -440,11 +446,11 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 | Q-3 | Does `/consent-orders/` redirect to property settlement, stay as a hub, or split? | Ben |
 | Q-4 | Melbourne address: Level 23 or Level 33, 385 Bourke St (the older call-experience brief, removed 14 Nov, said "L33/385 Bourke St") | Ben, against the GBP |
 | ~~Q-5~~ | ~~Articles: import or keep WordPress~~ Answered 12 Nov: import once (D-35) | Ben, with Claude Code |
-| Q-6 | Does Nolan offer shuttle mediation? Does the firm decline to act for either party after mediating? | Tash |
+| ~~Q-6~~ | ~~Shuttle mediation, and acting after mediating~~ Answered 13 Dec: yes to shuttle; the firm cannot act for parties it has mediated for (D-71) | Tash |
 | ~~Q-7~~ | ~~Does the Melbourne office offer mediation?~~ Answered 12 Nov: yes (D-27). Who mediates there is still to confirm | Chad |
 | ~~Q-8~~ | ~~Property master text~~ Answered 10 Nov: Ben supplied it (see `claude/property-settlement-page-build-notes-nov-2026.md`) | Ben |
 | Q-9 | Rank Math may hold redirects we haven't seen. Export them (Rank Math → Redirections → Export) so they can be merged into the map | Ben |
-| Q-11 | Who mediates in Melbourne, and what accreditations do they hold? | Chad |
+| ~~Q-11~~ | ~~Who mediates in Melbourne?~~ Answered 13 Dec: no one yet; the Melbourne mediation page is paused (D-71) | Chad |
 | Q-12 | Which GTM container survives: `GTM-5LNPVM7G` or `GTM-NRSK8FD`? (D-38) | Ben |
 | Q-13 | `/wp-content/uploads/`: copy the whole WordPress media library (357 items) into the build, or keep serving it from WordPress? | Ben, with Claude Code |
 | Q-14 | "Specialist" in imported profiles and pages (23 files): keep, reword, or decide per person? (D-05) | Ben |

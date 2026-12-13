@@ -21,7 +21,7 @@ export const sydneyChildCustody: PageModule = {
       webPageNode(key, { title, description, about: officeId('sydney') }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
-      // All ten questions, read off the visible FAQ (the prototype's schema listed four).
+      // All nine questions, from the same data as the visible FAQ (faq.ts).
       faqNode(key, faq),
     ),
   Content,

@@ -80,7 +80,8 @@ const staticRoutes = {
   // Breadcrumb label for the designed page (D-55): "Prenups and binding financial agreements".
   melbournePrenups: page('Prenups and binding financial agreements', '/melbourne-family-law/prenuptial-agreement-melbourne/', '/melbourne/prenuptial-agreements/', { ...MEL, ...LIVE }),
   // Generic inner-page stub at launch (D-50); designed in January.
-  melbourneMediation: page('Family mediation', '/melbourne-mediation/', '/melbourne/mediation/', { ...MEL, ...LIVE }),
+  // melbourneMediation (/melbourne/mediation/) is paused: no mediator in Melbourne yet (Tash, 13 Dec 2026).
+  // The path 301s to the Melbourne hub (REDIRECT-MAP.csv). The page is in git history for January.
 
   // The firm (same URL under both options, D-21 and D-23)
   team: page('Our people', '/our-team/', undefined, LIVE),

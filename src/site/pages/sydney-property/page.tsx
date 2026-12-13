@@ -20,7 +20,7 @@ export const sydneyProperty: PageModule = {
   menuCta: 'Talk to us about your settlement',
   schema: (key) =>
     graph(
-      webPageNode(key, { title, description, dateModified: '2026-11-10', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
+      webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: tash, reviewedBy: tash }),
       breadcrumbNode(key, ['home', { key: 'sydneyHub', name: 'Sydney' }, key]),
       officeNode('sydney'),
       serviceNode(key, {
@@ -35,9 +35,9 @@ export const sydneyProperty: PageModule = {
       // On this page Tash leads with her High Net-Worth and Complex Financial Matters listing.
       personNode('tash', {
         awards: [
-          "Doyle's Guide, Leading Family Lawyers – High Net-Worth and Complex Financial Matters, 2026",
-          "Doyle's Guide, Leading Family & Divorce Lawyers – Sydney, 2026",
-          "Doyle's Guide, Leading Parenting & Children's Matters, 2026",
+          "Doyle's Guide, Recommended High-Value & Complex Property Matters Lawyers – NSW, 2026",
+          "Doyle's Guide, Recommended Family & Divorce Lawyers – Sydney, 2026",
+          "Doyle's Guide, Leading Parenting & Children's Matters Lawyers – NSW, 2026",
         ],
         knowsAbout: ['Property settlement', 'Consent orders', 'Binding financial agreements', 'High net-worth and complex financial matters', 'Superannuation splitting', 'Family law mediation'],
       }),

@@ -114,7 +114,8 @@ old_path,type,status_today,redirects_to_today,gsc_clicks_12m,gsc_impressions_12m
 /melbourne/prenuptial-agreements/,prototype path,404,,,,301,/melbourne-family-law/prenuptial-agreement-melbourne/,KEEP,/melbourne/prenuptial-agreements/,Safety net: prototypes link here. Under option B this becomes the real page
 /privacy,prototype path,404,,,,301,/privacy-policy/,301,/privacy-policy/,Safety net: prototypes link here. Under option B this becomes the real page
 /contact,prototype path,404,,,,301,/contact/,301,/contact/,Safety net: prototypes link here. Under option B this becomes the real page
-/melbourne/mediation/,new page,404,,,,NEW,/melbourne-mediation/,NEW,/melbourne/mediation/,"New Melbourne mediation page (D-27). Not designed yet; the hub links here. Option A path is a placeholder to confirm"
+/melbourne/mediation/,new page,404,,,,301,/melbourne-family-law/,301,/melbourne/family-law/,"Melbourne mediation page paused 13 Dec 2026 (Tash: no mediator in Melbourne; Ben chose a redirect to the hub). Was NEW (D-27)."
+/melbourne-mediation/,new page,404,,,,301,/melbourne-family-law/,301,/melbourne/family-law/,"Option A path of the paused Melbourne mediation page (13 Dec 2026)."
 /de-facto-property-rights-victoria/,new article,404,,,,NEW,/de-facto-property-rights-victoria/,NEW,/de-facto-property-rights-victoria/,"From WP draft 15996 (D-28). Proposed slug, confirm"
 /separation-vs-divorce-victoria/,new article,404,,,,NEW,/separation-vs-divorce-victoria/,NEW,/separation-vs-divorce-victoria/,"From WP draft 15994 (D-28). Proposed slug, confirm"
 /spousal-maintenance-melbourne/,new article,404,,,,NEW,/spousal-maintenance-melbourne/,NEW,/spousal-maintenance-melbourne/,"From WP draft 15998, merged with 15999 (D-28). Overlaps the Sydney spousal maintenance articles: keep it Victorian"

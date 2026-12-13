@@ -528,7 +528,7 @@ export function Content() {
                     {"Your enquiry and a conflict check"}
                   </h3>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", maxWidth: "62ch" }}>
-                    {"Either of you, or your lawyer, can contact us. We first check that we have not acted for either of you, so our mediator can be genuinely neutral."}
+                    {"Either of you, or your lawyer, can contact us. We first check that we have not acted for either of you, so our mediator can be genuinely neutral. Once we have mediated for you, the firm cannot act for either of you."}
                   </p>
                 </div>
               </li>

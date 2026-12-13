@@ -743,7 +743,7 @@ export function Content() {
             <P>{"Our Melbourne family lawyers can guide you through the financial disclosure and negotiation process, assist you in preparing for mediation and provide strategic legal advice and representation throughout."}</P>
             <P>{"Our focus is on achieving a practical and lasting resolution through agreement wherever possible, while protecting your financial interests and providing experienced representation should Court proceedings become necessary."}</P>
             <P last>
-              <a href={url("melbourneMediation")} style={{ fontWeight: "600" }}>
+              <a href={`${url("melbourneHub")}#mediation`} style={{ fontWeight: "600" }}>
                 {"Learn more about family law mediation in Melbourne"}
               </a>
             </P>
@@ -904,7 +904,7 @@ export function Content() {
             </span>
           </a>
           {" "}
-          <a href={url("melbourneMediation")} data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "10px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "30px", color: "#1A2E40", textDecoration: "none" }}>
+          <a href={`${url("melbourneHub")}#mediation`} data-card="true" data-reveal="true" style={{ display: "flex", flexDirection: "column", gap: "10px", background: "#FEFDFB", border: "1px solid #E8E4DC", borderRadius: "3px", padding: "30px", color: "#1A2E40", textDecoration: "none" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: "21px", lineHeight: "1.3" }}>
               {"Family law mediation in Melbourne"}
             </span>

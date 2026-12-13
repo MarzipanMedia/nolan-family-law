@@ -57,7 +57,6 @@ const NOTES: Partial<Record<RouteKey, { note: string; who: Reviewer[] }>> = {
   melbourneChildCustody: { note: 'New page for Melbourne child custody and parenting, written for Victoria on the law since 6 May 2024. Anastasia is named as author and Tash as legal reviewer. Tash: please review the legal points marked by the yellow notes on the page.', who: ['Tash'] },
   melbournePrenups: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes on the page mark the points to check.', who: ['Tash'] },
   melbourneProperty: { note: 'Anastasia is named as author and Tash as legal reviewer. Yellow notes mark the legal points to check and the costs wording.', who: ['Tash', 'Ben'] },
-  melbourneMediation: { note: 'A simple page for launch, to be fully designed in January. It carries a note until we know who mediates in Melbourne.', who: ['Chad'] },
   team: { note: 'The Our People page. Please check everyone is listed, in the right order, with the right titles.', who: ['Chad'] },
   contact: { note: 'Please check both offices, phone numbers, addresses and opening details.', who: ['Chad'] },
   resources: { note: 'The articles index. A quick look to make sure nothing is missing or out of date is all that is needed.', who: ['Chad'] },
@@ -68,8 +67,6 @@ const NOTES: Partial<Record<RouteKey, { note: string; who: Reviewer[] }>> = {
 
 /** Open questions only Chad or Tash can answer (from export/DECISIONS.md). */
 const QUESTIONS: Array<{ id: string; title: string; note: string; who: Reviewer[]; city: City }> = [
-  { id: 'q-6', title: 'Shuttle mediation, and acting after mediating', note: 'Does Nolan offer shuttle mediation? And does the firm decline to act for either party after mediating? This changes a few lines on the mediation pages.', who: ['Tash'], city: 'sydney' },
-  { id: 'q-11', title: 'Who mediates in Melbourne?', note: 'Who mediates at the Melbourne office, and what accreditations do they hold? The Melbourne mediation page and hub are waiting on this.', who: ['Chad'], city: 'melbourne' },
   { id: 'q-16', title: 'Law Institute of Victoria membership', note: 'Is the firm, or Anastasia, a member of the Law Institute of Victoria? If so, its logo can go on the Melbourne pages.', who: ['Chad'], city: 'melbourne' },
 ];
 

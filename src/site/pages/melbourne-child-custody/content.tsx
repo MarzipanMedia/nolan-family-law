@@ -315,8 +315,8 @@ export function Content() {
             <P>The most appropriate approach will depend on your individual circumstances, your ability to communicate with your former partner and the level of flexibility or legal certainty you require.</P>
             <P>Our Melbourne family lawyers can help you negotiate parenting arrangements, advise you on the benefits and limitations of each option, and prepare the necessary documentation to formalise your agreement.</P>
             <P>{"Where mediation is appropriate, we can assist you in preparing for and navigating the process, providing legal advice and representation to help you work towards arrangements that support your children's best interests."}</P>
-            <p data-reveal="true" style={pStyle}><a href={url('melbourneMediation')} style={bold}>Learn more about family law mediation in Melbourne</a></p>
-            <ReviewNote>CHECK · Ben: link to the Melbourne mediation page, as Tash asked (13 Dec). Decide with the paused Melbourne mediation page.</ReviewNote>
+            <p data-reveal="true" style={pStyle}><a href={`${url('melbourneHub')}#mediation`} style={bold}>Learn more about family law mediation in Melbourne</a></p>
+            <ReviewNote>CHANGED · The Melbourne mediation page is paused (Tash and Ben, 13 Dec), so this link goes to the mediation section of the Melbourne hub.</ReviewNote>
             <InShort>A parenting plan is a signed, flexible agreement that cannot be enforced. Consent orders are your agreement approved by the court, without a hearing, and are binding.</InShort>
           </GuideSection>
 
@@ -330,8 +330,8 @@ export function Content() {
             <P>{"We recognise that mediation is not appropriate for every family. Your safety, your children's wellbeing and your individual circumstances are important considerations when determining the most appropriate approach."}</P>
             <P>Our Melbourne family lawyers can advise you on whether family dispute resolution is required, assist you in preparing for mediation and provide legal advice and representation throughout the process, where appropriate. We can also recommend private mediators we work with to assist.</P>
             <P>If an agreement cannot be reached, we can advise you on the next steps and provide experienced representation should Court proceedings become necessary.</P>
-            <p data-reveal="true" style={pStyle}><a href={url('melbourneMediation')} style={bold}>Learn more about family law mediation in Melbourne</a></p>
-            <ReviewNote>CHECK · Ben: link to the Melbourne mediation page, as Tash asked (13 Dec). Decide with the paused Melbourne mediation page. D-13 and Q-11 still hold: no claim that the Melbourne office issues certificates.</ReviewNote>
+            <p data-reveal="true" style={pStyle}><a href={`${url('melbourneHub')}#mediation`} style={bold}>Learn more about family law mediation in Melbourne</a></p>
+            <ReviewNote>CHANGED · The Melbourne mediation page is paused (Tash and Ben, 13 Dec), so this link goes to the mediation section of the Melbourne hub. D-13 still holds: no claim that the Melbourne office issues certificates.</ReviewNote>
             <InShort>Before applying for parenting orders you generally need a section 60I certificate from an accredited FDR practitioner. The exceptions include family violence, child abuse, urgency and an inability to take part.</InShort>
           </GuideSection>
 
@@ -493,7 +493,7 @@ export function Content() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px' }}>
           {([
             ['Family law in Melbourne', url('melbourneHub')],
-            ['Family law mediation in Melbourne', url('melbourneMediation')],
+            ['Family law mediation in Melbourne', `${url('melbourneHub')}#mediation`],
             ['Property settlement in Melbourne', url('melbourneProperty')],
             ['Prenups and binding financial agreements in Melbourne', url('melbournePrenups')],
             ["Anastasia's profile", url('profile:anastasia-simes')],
