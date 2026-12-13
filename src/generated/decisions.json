@@ -1,5 +1,15 @@
 [
   {
+    "id": "D-72",
+    "num": 72,
+    "date": "14 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "Four launch calls on Tash's 13 Dec amends.",
+    "detail": "1. Privacy Officer email: the firm's general inbox, info@nolanlawyers.com.au, held once as firmEmail in src/config/offices.ts and shown in the Privacy Policy's contact section. 2. People no longer at the firm: the 15 imported profiles not on Tash's Our people list are not served (RETIRED_PROFILES in routes.ts), and each old URL 301s to /our-team/ in both URL modes. A page about someone who has left would mislead callers, and the old URLs earn little (anthony-saba was the highest, 743 impressions in 12 months). 3. Sydney child custody H1: Tash's \"Child custody and parenting lawyers in Sydney\". The title tag still leads with \"Child Custody Lawyer Sydney\". 4. \"Accredited Specialist\": left off the Our people titles, in line with D-05. The imported profile pages for Sandra Banjamin and Christopher Kissoglou still list the accreditation in their body copy (as does Anastasia Simes's page, of the firm); unchanged here.",
+    "evidence": "Ben, 14 Dec, \"Yes, all four\"."
+  },
+  {
     "id": "D-71",
     "num": 71,
     "date": "13 Dec 2026",

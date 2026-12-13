@@ -36,7 +36,7 @@ export function Content() {
             {"Sydney · Parenting and children"}
           </div>
           <h1 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(40px, 5.4vw, 72px)", lineHeight: "1.06", letterSpacing: "-0.015em", color: "#1A2E40", margin: "0px 0px 26px", maxWidth: "16ch", textWrap: "pretty" }}>
-            {"Child custody lawyer Sydney & parenting agreements"}
+            {"Child custody and parenting lawyers in Sydney"}
           </h1>
           <p data-reveal="true" style={{ fontSize: "19px", lineHeight: "1.65", color: "#3F5060", maxWidth: "52ch", margin: "0px 0px 20px", textWrap: "pretty" }}>
             {"Considered advice for the decisions that matter most to your family."}
@@ -143,7 +143,7 @@ export function Content() {
             </p>
           </div>
         </aside>
-        <ReviewNote>{"CHECK · Ben: Quick answer is Tash's copy (13 Dec), with her heading \"What does a child custody lawyer do in NSW?\" (the old one said Sydney). The H1 is unchanged: hers read \"Child custody and parenting lawyers in Sydney\"."}</ReviewNote>
+        <ReviewNote>{"CHECK · Ben: Quick answer is Tash's copy (13 Dec), with her heading \"What does a child custody lawyer do in NSW?\" (the old one said Sydney). The H1 is now hers too, \"Child custody and parenting lawyers in Sydney\" (Ben, 14 Dec)."}</ReviewNote>
       </div>
     </section>
 

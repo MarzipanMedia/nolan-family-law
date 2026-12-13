@@ -90,3 +90,6 @@ export function otherOffice(office: Office): Office {
 }
 
 export const telHref = (office: Office) => `tel:${office.phoneE164}`;
+
+/** The firm's general inbox, shared by both offices. Also the Privacy Officer contact (Ben, 14 Dec 2026). */
+export const firmEmail = 'info@nolanlawyers.com.au';

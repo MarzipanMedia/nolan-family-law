@@ -16,7 +16,8 @@ const description = live?.description ?? '';
 
 /**
  * Who appears, in Tash's order, with the titles she gave (review board note, 13 Dec 2026).
- * "Accredited Specialist" is left off the titles for now (D-05); Ben to confirm with Tash.
+ * "Accredited Specialist" is left off the titles (D-05, D-72). The 15 people no longer listed
+ * are retired in routes.ts and their old URLs 301 here (D-72).
  * Everyone else is off this page; their profile pages are untouched until Ben decides.
  */
 const TEAM: Array<{ slug: string; role: string }> = [
