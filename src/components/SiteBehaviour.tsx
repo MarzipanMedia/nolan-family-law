@@ -118,7 +118,7 @@ export function SiteBehaviour() {
     function reveal(el: HTMLElement, delay: number) {
       el.style.transitionDelay = delay ? `${delay}ms` : '';
       el.setAttribute('data-in', '');
-      window.setTimeout(() => { el.style.transitionDelay = ''; }, delay + 800);
+      window.setTimeout(() => { el.style.transitionDelay = ''; el.setAttribute('data-settled', ''); }, delay + 800);
     }
     const nodes = $$('[data-reveal], [data-clip]');
     let io: IntersectionObserver | null = null;

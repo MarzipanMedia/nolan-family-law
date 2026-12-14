@@ -69,7 +69,7 @@ const slugOf = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
 function Photo({ person, eager = false }: { person: Person; eager?: boolean }) {
   const src = photoOf(person);
   return (
-    <div style={{ aspectRatio: '4 / 5', background: 'linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div data-photo="true" style={{ aspectRatio: '4 / 5', background: 'linear-gradient(180deg, #DCE9F0 0%, #E8E4DC 100%)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {src ? (
         <img src={src} alt={`${person.title}, ${person.role}`} width={450} height={450} loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} />
       ) : (
@@ -83,10 +83,10 @@ function Card({ person }: { person: Person }) {
   return (
     <a href={url(profileKey(person.slug))} data-card="true" data-reveal="true" style={{ display: 'flex', flexDirection: 'column', background: '#F8F6F2', border: '1px solid #E8E4DC', borderRadius: '3px', overflow: 'hidden', color: '#1A2E40' }}>
       <Photo person={person} />
-      <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: '22px', lineHeight: 1.25 }}>{person.title}</span>
-        <span style={{ fontSize: '14px', color: '#4A5A66' }}>{person.role}</span>
-        <span data-arrow="true" aria-hidden="true" style={{ marginTop: '8px' }}>→</span>
+      <div style={{ padding: '20px 22px 22px', display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
+        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: '22px', lineHeight: 1.25, textWrap: 'balance' }}>{person.title}</span>
+        <span style={{ fontSize: '14px', lineHeight: 1.45, color: '#4A5A66', textWrap: 'balance' }}>{person.role}</span>
+        <span style={{ marginTop: 'auto', paddingTop: '14px', fontSize: '14px', fontWeight: 600, color: '#1A2E40' }}>View profile <span data-arrow="true" aria-hidden="true">→</span></span>
       </div>
     </a>
   );
@@ -94,13 +94,13 @@ function Card({ person }: { person: Person }) {
 
 function Lead({ person }: { person: Person }) {
   return (
-    <a href={url(profileKey(person.slug))} data-card="true" data-reveal="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', background: '#F8F6F2', border: '1px solid #E8E4DC', borderRadius: '3px', overflow: 'hidden', color: '#1A2E40', maxWidth: '920px' }}>
+    <a href={url(profileKey(person.slug))} data-card="true" data-reveal="true" data-team-lead="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', background: '#F8F6F2', border: '1px solid #E8E4DC', borderRadius: '3px', overflow: 'hidden', color: '#1A2E40' }}>
       <Photo person={person} eager />
-      <div style={{ padding: 'clamp(28px, 4vw, 48px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
+      <div style={{ padding: 'clamp(28px, 5vw, 72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '12px' }}>
         <span style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#3A6D8C' }}>{person.role}</span>
-        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.1 }}>{person.title}</span>
+        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.05, letterSpacing: '-0.015em' }}>{person.title}</span>
         <span style={{ fontSize: '17px', lineHeight: 1.65, color: '#3F5060', maxWidth: '42ch' }}>Family lawyer and Nationally Accredited Mediator, individually recognised in Doyle&apos;s Guide since 2023.</span>
-        <span style={{ marginTop: '6px', fontSize: '15px', fontWeight: 600 }}>Read Tash&apos;s profile <span data-arrow="true" aria-hidden="true">→</span></span>
+        <span style={{ marginTop: '10px', fontSize: '15px', fontWeight: 600 }}>Read Tash&apos;s profile <span data-arrow="true" aria-hidden="true">→</span></span>
       </div>
     </a>
   );

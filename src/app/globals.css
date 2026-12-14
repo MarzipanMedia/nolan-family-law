@@ -40,6 +40,9 @@ details[open] > summary [data-faq-plus] { transform: rotate(45deg); }
 }
 html.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 520ms cubic-bezier(0.23,1,0.32,1), transform 520ms cubic-bezier(0.23,1,0.32,1); }
 html.js [data-reveal][data-in] { opacity: 1; transform: none; }
+/* Once a reveal has finished (data-settled, set by SiteBehaviour), give hover back its own, faster timing.
+   Without this the reveal's 520ms transform wins on every card, and shadow and border snap with no transition. */
+html.js [data-card][data-settled] { transition: opacity 520ms cubic-bezier(0.23,1,0.32,1), transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1), border-color 160ms ease; }
 html.js [data-clip] { clip-path: inset(0 0 100% 0); transition: clip-path 760ms cubic-bezier(0.23,1,0.32,1); }
 html.js [data-clip][data-in] { clip-path: inset(0 0 0 0); }
 [data-press] { transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
@@ -113,7 +116,7 @@ html.js [data-in] [data-stars] > span { opacity: 1; transform: none; }
 [data-stars] > span:nth-child(4) { transition-delay: 150ms; }
 [data-stars] > span:nth-child(5) { transition-delay: 200ms; }
 [data-gate] { transition: opacity 520ms cubic-bezier(0.23,1,0.32,1), transform 520ms cubic-bezier(0.23,1,0.32,1), border-color 160ms ease; }
-[data-gate][data-settled] { transition: transform 160ms cubic-bezier(0.23,1,0.32,1), border-color 160ms ease; }
+html.js [data-gate][data-settled], [data-gate][data-settled] { transition: transform 160ms cubic-bezier(0.23,1,0.32,1), border-color 160ms ease; }
 [data-gate]:active { transform: scale(0.99); }
 @media (hover: hover) and (pointer: fine) {
   [data-zoom]:hover > * { transform: scale(1.03); }
@@ -203,3 +206,26 @@ html.js [data-curtain] { border-radius: 0 0 6px 6px; box-shadow: 0 30px 60px -24
   [data-route-cards] > :last-child { grid-column: auto !important; }
 }
 @media (min-width: 1200px) { [data-route-cards="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
+/* Our people (team page). */
+[data-photo] > img { transition: transform 640ms cubic-bezier(0.23,1,0.32,1); }
+@media (hover: hover) and (pointer: fine) {
+  [data-card]:hover [data-photo] > img { transform: scale(1.03); }
+}
+@media (min-width: 860px) {
+  [data-team-lead] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-card]:hover [data-photo] > img { transform: none; }
+}
+
+/* Long-form reading: no one-word last lines, quieter list markers in the brand blue. */
+.prose p, .prose li { text-wrap: pretty; }
+.prose h3, .prose h4 { text-wrap: pretty; }
+.prose li::marker { color: var(--accent); }
+.prose ol > li::marker { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Recognition badges on profiles: one row, and the white of the badge images drops into the page. */
+.prose .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.prose .badges img { width: 104px; mix-blend-mode: multiply; border-radius: 0; }
+.prose .badges img[width="188"] { width: 140px; }
