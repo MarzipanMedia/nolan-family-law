@@ -1,10 +1,11 @@
 /**
- * Our people: /our-team/. Photo-led, in order of seniority (Ben, 14 Dec 2026): Tash first as a
- * feature, then partners, lawyers, and the practice and support team. It keeps the live title
+ * Our people: /our-team/. Photo-led (Ben, 14 Dec 2026): Tash first as a feature, then everyone
+ * else in Tash's order (her email, 14 Dec 2026). It keeps the live title
  * and meta description: this URL earns about 300 Google clicks a year (D-17).
  *
  * Who appears and their titles are Tash's (review board note, 13 Dec 2026).
- * "Accredited Specialist" is left off the titles (D-05, D-72). The 15 people no longer listed
+ * "Accredited Specialist" is left off the titles (D-05, D-72). Tash confirmed on 14 Dec that Sandra and
+ * Christopher hold it and listed it in their titles; Ben to decide whether it goes on here. The 15 people no longer listed
  * are retired in routes.ts and their old URLs 301 here (D-72).
  *
  * To change the order or the groups, edit LEAD and GROUPS below: nothing else needs to change.
@@ -28,24 +29,19 @@ interface Group { heading: string; people: Member[] }
 /** Tash leads the page as a feature. */
 const LEAD: Member = { slug: 'tash-nolan', role: 'Principal & Director' };
 
-/** Everyone else, in order of seniority. */
+/**
+ * Everyone else, in Tash's order (her email of 14 Dec 2026: Chad second, then the partners,
+ * lawyers and paralegals). One grid, so the order reads straight through.
+ */
 const GROUPS: Group[] = [
   {
-    heading: 'Partners',
+    heading: 'Our team',
     people: [
+      { slug: 'chad-zarif', role: 'Practice Manager' },
       { slug: 'anastasia-simes', role: 'Partner' },
       { slug: 'jessica-swain', role: 'Partner' },
       { slug: 'sandra-banjamin', role: 'Partner' },
-    ],
-  },
-  {
-    heading: 'Lawyers',
-    people: [{ slug: 'christopher-kissoglou', role: 'Senior Associate' }],
-  },
-  {
-    heading: 'Practice and support team',
-    people: [
-      { slug: 'chad-zarif', role: 'Practice Manager' },
+      { slug: 'christopher-kissoglou', role: 'Senior Associate' },
       { slug: 'amy-sultana', role: 'Senior Paralegal' },
       { slug: 'toby-henson', role: 'Senior Paralegal' },
       { slug: 'thomas-hughes', role: 'Paralegal' },
