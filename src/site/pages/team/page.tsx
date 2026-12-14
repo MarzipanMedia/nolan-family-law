@@ -4,8 +4,8 @@
  * and meta description: this URL earns about 300 Google clicks a year (D-17).
  *
  * Who appears and their titles are Tash's (review board note, 13 Dec 2026).
- * "Accredited Specialist" is left off the titles (D-05, D-72). Tash confirmed on 14 Dec that Sandra and
- * Christopher hold it and listed it in their titles; Ben to decide whether it goes on here. The 15 people no longer listed
+ * Sandra's and Christopher's titles include "Accredited Specialist", their Law Society accreditation,
+ * which Tash confirmed on 14 Dec (D-73). D-05 still bars "specialist" anywhere else. The 15 people no longer listed
  * are retired in routes.ts and their old URLs 301 here (D-72).
  *
  * To change the order or the groups, edit LEAD and GROUPS below: nothing else needs to change.
@@ -40,8 +40,8 @@ const GROUPS: Group[] = [
       { slug: 'chad-zarif', role: 'Practice Manager' },
       { slug: 'anastasia-simes', role: 'Partner' },
       { slug: 'jessica-swain', role: 'Partner' },
-      { slug: 'sandra-banjamin', role: 'Partner' },
-      { slug: 'christopher-kissoglou', role: 'Senior Associate' },
+      { slug: 'sandra-banjamin', role: 'Partner, Accredited Specialist' },
+      { slug: 'christopher-kissoglou', role: 'Senior Associate, Accredited Specialist' },
       { slug: 'amy-sultana', role: 'Senior Paralegal' },
       { slug: 'toby-henson', role: 'Senior Paralegal' },
       { slug: 'thomas-hughes', role: 'Paralegal' },
