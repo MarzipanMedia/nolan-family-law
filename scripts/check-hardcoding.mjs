@@ -30,6 +30,8 @@ const ALLOW_PHONE = new Set(['src/config/offices.ts']);
 const ALLOW_URL = new Set(['src/config/routes.ts', 'src/proxy.ts']);
 // The one staging-only note component (it renders nothing in production).
 const ALLOW_NOTE = new Set(['src/components/ReviewNote.tsx']);
+// D-73: the Law Society credential "Accredited Specialist" may appear in Our people titles only.
+const ALLOW_CREDENTIAL = new Set(['src/site/pages/team/page.tsx']);
 const errors = [], placeholders = [];
 const isComment = (line) => /^\s*(\*|\/\/|\/\*|\{\/\*)/.test(line);
 
@@ -50,7 +52,7 @@ for (const file of files) {
       }
       if (/nolanlawyers\.com\.au\/[a-z]/.test(line)) errors.push(`${at}: absolute site URL written by hand; use abs('<routeKey>')`);
     }
-    if (/specialist/i.test(line)) errors.push(`${at}: "specialist" (D-05)`);
+    if (/specialist/i.test(line) && !(ALLOW_CREDENTIAL.has(rel) && !/specialist/i.test(line.replace(/Accredited Specialist/g, '')))) errors.push(`${at}: "specialist" (D-05)`);
     if (/quick exit/i.test(line)) errors.push(`${at}: quick exit (D-07)`);
     if (/—/.test(line)) errors.push(`${at}: em dash`);
     if (/\$\d/.test(line) && !/\$\{|\\\$/.test(line)) errors.push(`${at}: dollar figure (D-02)`);

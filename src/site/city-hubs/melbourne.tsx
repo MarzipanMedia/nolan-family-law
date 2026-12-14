@@ -63,7 +63,7 @@ export const melbourne: CityHubConfig = {
     facts: [
       { title: mel.streetShort, text: 'Melbourne CBD, or by video' },
       { title: 'Mediation in Melbourne', text: 'Agreement before court' },
-      { title: "Doyle's Guide", text: 'Recognised every year since 2023' },
+      { title: "Doyle's Guide", text: 'The firm recognised every year since 2024' },
     ],
   },
   byline: { prefix: 'Reviewed by', person: 'profile:anastasia-simes', name: 'Anastasia Simes', role: 'Partner', updated: 'December 2026' },
@@ -255,7 +255,7 @@ export const melbourne: CityHubConfig = {
       role: 'Partner · Melbourne office',
       body: [
         <>{'Anastasia leads our Melbourne office at '}{mel.streetShort}{'. She has more than a decade of experience in family law, acting in complex financial matters, parenting disputes and divorce, and she takes a practical, meticulous approach to every matter.'}</>,
-        "She works to resolve matters through negotiation and dispute resolution wherever she can, and she has extensive court experience for when that is not possible. Behind her is the whole Nolan team, recognised by Doyle's Guide every year since 2023.",
+        "She works to resolve matters through negotiation and dispute resolution wherever she can, and she has extensive court experience for when that is not possible. Behind her is the whole Nolan team, recognised by Doyle's Guide every year since 2024.",
         <><L to="profile:anastasia-simes">{"Read Anastasia's full profile"}</L>{', or see '}<L to="team">everyone at the firm</L>{'.'}</>,
       ],
     },
