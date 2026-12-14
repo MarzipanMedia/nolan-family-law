@@ -2,7 +2,8 @@
 /**
  * The site's small amount of browser behaviour, ported from the prototypes' script:
  * sticky header shrink, mobile menu, back to top, "On this page" highlight, scroll reveal
- * (with the scroll "sweep" backstop), review slider, counters, topic pre-select and tracking.
+ * (with the scroll "sweep" backstop), review slider, counters, topic pre-select, Resources
+ * topic filter state and tracking.
  *
  * It works on data attributes, exactly as the prototypes do, so page markup stays plain HTML.
  * Renders nothing.
@@ -253,6 +254,22 @@ export function SiteBehaviour() {
     }
     on(window, 'hashchange', openHashTarget);
     openHashTarget();
+
+    // Resources topic filters (D-74). CSS does the filtering from the URL fragment; this only
+    // marks the chosen chip for screen readers, reveals cards the filter brings into view,
+    // and records which topic was picked. The first chip is "All guides".
+    const topicChips = $$('[data-topic-chip]');
+    function syncTopic(fromClick: boolean) {
+      const hash = window.location.hash.slice(1);
+      const current = topicChips.some((c) => c.getAttribute('data-topic-chip') === hash) ? hash : topicChips[0].getAttribute('data-topic-chip');
+      topicChips.forEach((c) => (c.getAttribute('data-topic-chip') === current ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')));
+      sweep();
+      if (fromClick) track('resources_filter', { topic: current });
+    }
+    if (topicChips.length) {
+      on(window, 'hashchange', () => syncTopic(true));
+      syncTopic(false);
+    }
 
     return () => cleanups.forEach((fn) => fn());
   }, []);

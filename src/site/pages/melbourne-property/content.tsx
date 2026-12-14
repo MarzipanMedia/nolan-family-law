@@ -15,6 +15,7 @@ import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { Picture } from '@/components/Picture';
 import { images } from '@/site/images';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 // Shared styles for the guide sections, so Tash's 13 Dec copy (lists, sub-headings) matches the
 // page's existing paragraphs and "In short" boxes exactly.
@@ -959,6 +960,7 @@ export function Content() {
           </a>
         </div>
         <ReviewNote>{"BEN · The two Victorian article cards (D-28) are in the markup but hidden until each article is live (liveOnly). Their URLs are the proposals in REDIRECT-MAP.csv. No Sydney toggle card: the Sydney twin is reached only through the header city switch (hand-off, D-49)."}</ReviewNote>
+        <AllGuidesLink topic="property" />
       </div>
     </section>
 

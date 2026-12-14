@@ -13,6 +13,7 @@ import { ReviewNote } from '@/components/ReviewNote';
 import { Picture } from '@/components/Picture';
 import { images } from '@/site/images';
 import { faqItems } from './faq';
+import { RelatedGuides } from '@/components/RelatedGuides';
 
 /** "How can we help you?" cards (Tash, 13 Dec). href "call" keeps the safety card as a call to the Sydney office. */
 const ROUTES: Array<{ title: string; body: string; href: string }> = [
@@ -1303,6 +1304,9 @@ export function Content() {
         </div>
       </div>
     </section>
+
+    {/* ── Related reading (D-74): parenting guides from the article topics ── */}
+    <RelatedGuides topic="parenting" heading="Guides for separated parents in NSW" picks={["negotiating-parenting-arrangements-without-going-to-court", "does-an-apprehended-domestic-violence-order-advo-prevent-me-from-seeing-my-children", "family-law-and-dads-understanding-your-rights"]} />
 
     {/* ── FAQ ── */}
     <section id="faq" data-screen-label="FAQ" data-section="true" data-toc-section="true" style={{ background: "#F8F6F2" }}>

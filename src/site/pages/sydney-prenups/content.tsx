@@ -14,6 +14,7 @@ import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
 import { Picture } from '@/components/Picture';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 export function Content() {
   return (
@@ -1189,6 +1190,7 @@ export function Content() {
           </a>
         </div>
         <ReviewNote>{"CHECK · Ben: the Melbourne sub-line, the related reading heading and the six card sub-lines are new copy; the draft gave titles only. Q-5: confirm the article \"Are binding financial agreements worth the paper they're written on?\" is imported and its URL is unchanged. The href here is a guess at the live slug; take the real one from the routes file."}</ReviewNote>
+        <AllGuidesLink topic="agreements" />
       </div>
     </section>
 

@@ -1,5 +1,15 @@
 [
   {
+    "id": "D-74",
+    "num": 74,
+    "date": "15 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "The Resources page gets topic filters, one per practice area in the main navigation (Parenting & Children, Property & Finances, Separation & Divorce, Financial Agreements, Mediation), and practice pages list related guides from the same topics.",
+    "detail": "Each article's topics are set in src/site/topics.ts (main topic first, at most one second topic), outside src/content/imported so a re-import cannot wipe them. The filters are links to fragments of /resources/ (for example /resources/#parenting), filtered in CSS: no new URLs, one page for search engines, every article still a plain link, and it works without JavaScript. Sydney child custody and Sydney mediation, which had no related reading, get a \"Related reading\" section; pages with their own approved related reading cards keep them and get a \"See all guides on ...\" link under them; the city hubs link to all guides.",
+    "evidence": "Ben, 15 Dec: the flat list was a divergence from the plan \"but not a bad one\"; \"Ok let's build the categories as you suggested\". Starting point for each article's topic: its old WordPress category (all 37 had exactly one)."
+  },
+  {
     "id": "D-73",
     "num": 73,
     "date": "15 Dec 2026",
