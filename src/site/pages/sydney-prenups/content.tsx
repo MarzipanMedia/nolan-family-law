@@ -1068,7 +1068,7 @@ export function Content() {
               {"Tash advises clients across all aspects of family law, from straightforward property settlements to complex, high-net-worth financial matters involving business interests, corporate entities, family trusts and superannuation. Her approach to preparing and negotiating Binding Financial Agreements extends beyond the immediate legal considerations, taking into account her clients' long-term financial interests, asset protection objectives and individual circumstances."}
             </p>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0 0 14px", maxWidth: "58ch" }}>
-              {"Tash holds a Master of Applied Law in Family Law and is a Nationally Accredited Mediator. Both Tash and Nolan Family Law & Mediation have received consistent recognition each year in Doyle's Guide since 2023."}
+              {"Tash holds a Master of Applied Law in Family Law and is a Nationally Accredited Mediator. Tash has been recognised in Doyle's Guide every year since 2023, and Nolan Family Law & Mediation every year since 2024."}
             </p>
             <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0" }}>
               <a href={url("profile:tash-nolan")} style={{ fontWeight: "600" }}>

@@ -759,7 +759,7 @@ export function Content() {
                     {"With extensive legal experience and a Master of Applied Law (Family Law), Tash has advised clients across all aspects of family law, from straightforward property settlements to complex financial matters involving family companies and trusts, and high-conflict parenting disputes."}
                   </p>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
-                    {"Tash has been consistently recognised by Doyle's Guide since 2023. In 2027, for the fifth consecutive year, she has been recognised for her expertise in family law, with inclusion in two categories: Leading Family & Divorce Lawyers (Sydney) and Leading Parenting & Children's Matters Lawyers (NSW)."}
+                    {"Tash has been consistently recognised by Doyle's Guide since 2023. In 2027, for the fifth consecutive year, she has been recognised for her expertise in family law, with inclusion in two categories: Leading Family & Divorce Lawyers (Sydney) and Recommended Parenting & Children's Matters Lawyers (NSW)."}
                   </p>
                   <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 16px", maxWidth: "62ch" }}>
                     {"Her background in commercial law and litigation enables her to identify the key issues in complex matters and develop pragmatic, commercially sound strategies for resolution. Tash is a strong advocate for negotiated outcomes and believes that, wherever possible, separating couples should be supported to reach a resolution without resorting to litigation."}

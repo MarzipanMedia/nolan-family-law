@@ -1138,7 +1138,7 @@ export function Content() {
                   {"Recognised by our peers"}
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0px" }}>
-                  {"Doyle's Guide has recognised the firm every year since 2023. "}
+                  {"Doyle's Guide has recognised the firm every year since 2024. "}
                   <a href={url("about")} style={{ fontWeight: "600" }}>
                     {"About the firm"}
                   </a>
