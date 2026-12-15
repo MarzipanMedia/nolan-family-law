@@ -12,6 +12,7 @@ import { ReviewNote } from '@/components/ReviewNote';
 import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 export function Content() {
   return (
@@ -1006,6 +1007,7 @@ export function Content() {
           </a>
         </div>
         <ReviewNote>{"BEN · The \"De facto property rights in Victoria\" card (D-28 article) is in the markup but hidden until the article is live. Its URL is the proposal in REDIRECT-MAP.csv."}</ReviewNote>
+        <AllGuidesLink topic="agreements" />
       </div>
     </section>
 

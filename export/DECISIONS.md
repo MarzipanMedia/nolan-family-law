@@ -451,6 +451,11 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Evidence:* Tash's reply of 14 Dec to Ben's five questions; Ben, 15 Dec: "go with her written response".
 *Still to tidy after launch:* the About and Doyle's recommended pages carried over from WordPress still use older wording ("Leading Recommended family law firm", "Highly Recommended").
 
+### D-74 · 15 Dec 2026 · Ben · Decided
+**The Resources page gets topic filters, one per practice area in the main navigation (Parenting & Children, Property & Finances, Separation & Divorce, Financial Agreements, Mediation), and practice pages list related guides from the same topics.** Each article's topics are set in `src/site/topics.ts` (main topic first, at most one second topic), outside `src/content/imported` so a re-import cannot wipe them. The filters are links to fragments of `/resources/` (for example `/resources/#parenting`), filtered in CSS: no new URLs, one page for search engines, every article still a plain link, and it works without JavaScript. Sydney child custody and Sydney mediation, which had no related reading, get a "Related reading" section; pages with their own approved related reading cards keep them and get a "See all guides on ..." link under them; the city hubs link to all guides.
+*Evidence:* Ben, 15 Dec: the flat list was a divergence from the plan "but not a bad one"; "Ok let's build the categories as you suggested". Starting point for each article's topic: its old WordPress category (all 37 had exactly one).
+*Watch:* the `resources_filter` event (topic picked) once GTM is live; if one topic draws real search demand, it could become its own page later (a new URL, so a decision of its own).
+
 ---
 
 ## Open questions (become decisions when answered)

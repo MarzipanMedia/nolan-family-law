@@ -8,6 +8,7 @@ import { url } from '@/config/routes';
 import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { RelatedGuides } from '@/components/RelatedGuides';
 
 export function Content() {
   return (
@@ -924,6 +925,9 @@ export function Content() {
         </div>
       </div>
     </section>
+
+    {/* ── Related reading (D-74): mediation guides from the article topics ── */}
+    <RelatedGuides topic="mediation" heading="Reading before you mediate" />
 
     {/* ── FAQ ── */}
     <section id="faq" data-screen-label="FAQ" data-section="true" data-toc-section="true" style={{ background: "#FEFDFB", borderTop: "1px solid #CFE0EA" }}>

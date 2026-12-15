@@ -11,6 +11,7 @@ import { PhoneLink } from '@/components/PhoneLink';
 import { ReviewNote } from '@/components/ReviewNote';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { faqItems } from './faq';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 // Shared styles for the guide sections, so Tash's 13 Dec copy (lists, sub-headings) matches the
 // page's existing paragraphs, sub-headings and "In short" boxes exactly (as on the Melbourne page).
@@ -1246,6 +1247,7 @@ export function Content() {
             </span>
           </a>
         </div>
+        <AllGuidesLink topic="property" />
       </div>
     </section>
 

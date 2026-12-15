@@ -18,6 +18,7 @@ import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
 import { faq } from './faq';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 const mel = offices.melbourne;
 
@@ -504,6 +505,7 @@ export function Content() {
             </a>
           ))}
         </div>
+        <AllGuidesLink topic="parenting" />
       </div>
     </section>
 

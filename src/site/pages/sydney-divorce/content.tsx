@@ -14,6 +14,7 @@ import { ReviewNote } from '@/components/ReviewNote';
 import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 export function Content() {
   return (
@@ -959,6 +960,7 @@ export function Content() {
           </a>
         </div>
         <ReviewNote>{"CHECK · Ben: the related reading heading and the six card sub-lines are new copy; the draft gave titles only. Card titles are short labels: check them against each article's H1 after import. The three articles keep their URLs (D-23) and each gets a link back here with the anchor \"divorce lawyers in Sydney\" (D-12 pattern). No location toggle: there is no Melbourne divorce page. The old checklist PDF 301s to the checklist article (Q-10, D-58)."}</ReviewNote>
+        <AllGuidesLink topic="separation" />
       </div>
     </section>
 

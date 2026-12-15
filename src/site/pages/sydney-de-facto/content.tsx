@@ -17,6 +17,7 @@ import { ReviewNote } from '@/components/ReviewNote';
 import { MidPrompt } from '@/components/MidPrompt';
 import { CtaBand } from '@/components/CtaBand';
 import { images } from '@/site/images';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 
 export function Content() {
   return (
@@ -1061,6 +1062,7 @@ export function Content() {
           </a>
         </div>
         <ReviewNote>{"CHECK · Ben: the related reading heading and the six card sub-lines are new copy; the draft gave titles only. CHECK · Ben: /the-family-court-and-de-facto-relationships/ gets one link back to this page with the anchor \"de facto relationship lawyers in Sydney\" (D-12 pattern), added by Claude Code during import. It ranks for informational searches (\"definition of de facto incapacity\", \"opposite of de facto\"); this page takes the commercial ones."}</ReviewNote>
+        <AllGuidesLink topic="separation" />
       </div>
     </section>
 

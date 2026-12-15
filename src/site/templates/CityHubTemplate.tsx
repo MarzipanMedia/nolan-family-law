@@ -16,6 +16,7 @@ import { CtaBand } from '@/components/CtaBand';
 import { Picture } from '@/components/Picture';
 import { MidPrompt } from '@/components/MidPrompt';
 import { ReviewNote } from '@/components/ReviewNote';
+import { AllGuidesLink } from '@/components/RelatedGuides';
 import type { CityHubConfig, Destination } from '@/site/city-hubs/types';
 
 // ── Shared styles (DESIGN.md v2.0) ───────────────────────────────────────────────────────
@@ -239,6 +240,7 @@ export function CityHubTemplate({ hub }: { hub: CityHubConfig }) {
               </a>
             ))}
           </div>
+          <AllGuidesLink />
         </div>
       </section>
 
