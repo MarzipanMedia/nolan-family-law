@@ -9,15 +9,8 @@
  * Renders nothing.
  */
 import { useEffect } from 'react';
+import { track } from '@/lib/track';
 
-declare global {
-  interface Window { dataLayer?: Record<string, unknown>[] }
-}
-
-function track(event: string, data: Record<string, unknown>) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, page_path: window.location.pathname, ...data });
-}
 
 export function SiteBehaviour() {
   useEffect(() => {

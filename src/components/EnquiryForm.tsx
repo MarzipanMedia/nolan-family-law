@@ -9,6 +9,7 @@
 import { useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { offices, type OfficeKey } from '@/config/offices';
 import { PhoneLink } from './PhoneLink';
+import { track } from '@/lib/track';
 
 interface Props { office: OfficeKey; style?: CSSProperties; children: ReactNode }
 
@@ -42,8 +43,7 @@ export function EnquiryForm({ office: pageOffice, style, children }: Props) {
       const success = wrap?.parentElement?.querySelector<HTMLElement>('[data-form-success]');
       if (wrap && success) { wrap.hidden = true; success.hidden = false; success.scrollIntoView({ block: 'center' }); }
       form.reset();
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'enquiry_submit', office, topic: String(fields.topic ?? ''), page_path: window.location.pathname });
+      track('enquiry_submit', { office, topic: String(fields.topic ?? '') });
     } catch (err) {
       const message = err instanceof Error && err.message !== 'send-failed' && !/fetch/i.test(err.message) ? err.message : 'Sorry, we could not send your message just now.';
       setError(message);
