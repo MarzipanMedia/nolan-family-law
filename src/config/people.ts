@@ -43,8 +43,8 @@ export const people = {
     name: 'Jessica Swain',
     jobTitle: 'Partner',
     office: 'sydney',
+    // D-79 (16 Dec 2026): mediator accreditation lapsed pending a refresher; restore when re-accredited.
     credentials: [
-      { name: 'Nationally Accredited Mediator', category: 'Mediator accreditation' },
       { name: 'Bachelor of Science (Psychology)', category: 'degree' },
       { name: 'Juris Doctor', category: 'degree' },
     ],

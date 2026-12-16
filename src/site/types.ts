@@ -7,8 +7,6 @@ export interface PageModule {
   title: string;
   /** The meta description. About 155 characters. */
   description: string;
-  /** Label for the button at the foot of the mobile menu. */
-  menuCta?: string;
   /** JSON-LD for the page, built with src/lib/schema.ts. */
   schema: (key: RouteKey) => object;
   Content: () => ReactNode | Promise<ReactNode>;

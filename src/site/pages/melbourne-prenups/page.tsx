@@ -22,7 +22,6 @@ const description = 'Bringing a home, business or inheritance into a relationshi
 export const melbournePrenups: PageModule = {
   title,
   description,
-  menuCta: 'Talk to us',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),

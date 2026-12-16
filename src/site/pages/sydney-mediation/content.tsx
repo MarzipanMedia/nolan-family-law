@@ -32,7 +32,7 @@ export function Content() {
               {"Left unresolved, disagreements about children and property tend to drift towards court, where months pass, costs climb and a judge makes the decisions for you."}
             </p>
             <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0", textWrap: "pretty" }}>
-              {"Mediation gives you a private, structured way to reach your own agreement instead. Our sessions are led by Nationally Accredited Mediators who are also experienced family lawyers, in calm rooms at our Bligh Street offices or by video."}
+              {"Mediation gives you a private, structured way to reach your own agreement instead. Our sessions are led by Principal Tash Nolan, a Nationally Accredited Mediator and experienced family lawyer, in calm rooms at our Bligh Street offices or by video."}
             </p>
           </div>
           <div data-reveal="true" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
@@ -118,7 +118,7 @@ export function Content() {
             </h2>
           </div>
           <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", margin: "0", maxWidth: "62ch", textWrap: "pretty" }}>
-            {"Family law mediation is a confidential meeting where a neutral mediator helps separated couples reach their own agreement about children, property or both, without a judge deciding for them. At Nolan Family Law & Mediation, sessions are led by Principal, Tash Nolan and Partner, Jessica Swain, both Nationally Accredited Mediators and experienced family lawyers, at "}
+            {"Family law mediation is a confidential meeting where a neutral mediator helps separated couples reach their own agreement about children, property or both, without a judge deciding for them. At Nolan Family Law & Mediation, sessions are led by Principal Tash Nolan, a Nationally Accredited Mediator and experienced family lawyer, at "}
             {offices.sydney.streetShort}
             {", Sydney, or by video, as a half-day or full-day session."}
           </p>
@@ -265,7 +265,7 @@ export function Content() {
             </a>
             {" "}
             <a href="#mediators" data-toc-link="mediators" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
-              {"Your mediators"}
+              {"Your mediator"}
             </a>
             {" "}
             <a href="#day" data-toc-link="day" style={{ padding: "7px 0 7px 14px", fontSize: "14.5px", lineHeight: "1.4", color: "#4A5A66" }}>
@@ -321,7 +321,7 @@ export function Content() {
               </a>
               {" "}
               <a href="#mediators" style={{ padding: "10px 0", fontSize: "15px", borderTop: "1px solid #E8E4DC" }}>
-                {"Your mediators"}
+                {"Your mediator"}
               </a>
               {" "}
               <a href="#day" style={{ padding: "10px 0", fontSize: "15px", borderTop: "1px solid #E8E4DC" }}>
@@ -388,7 +388,7 @@ export function Content() {
               </div>
             </dl>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 32px", textWrap: "pretty" }}>
-              {"Because our mediators are experienced family lawyers, the conversation stays grounded in how family law actually works. That tends to make agreements more realistic, and more likely to hold once they are put in writing."}
+              {"Because your mediator is an experienced family lawyer, the conversation stays grounded in how family law actually works. That tends to make agreements more realistic, and more likely to hold once they are put in writing."}
             </p>
             <div data-reveal="true" style={{ maxWidth: "720px", padding: "28px 30px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -667,7 +667,7 @@ export function Content() {
               </div>
             </dl>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 32px", textWrap: "pretty" }}>
-              {"Please note that our Sydney family law mediators are not able to issue a section 60I certificate. Not sure whether your matter needs one? Ask us when you get in touch, and we will explain what applies to you."}
+              {"Please note that our Sydney mediation service is not able to issue a section 60I certificate. Not sure whether your matter needs one? Ask us when you get in touch, and we will explain what applies to you."}
             </p>
             <div data-reveal="true" style={{ maxWidth: "720px", padding: "28px 30px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#1A2E40", marginBottom: "10px" }}>
@@ -735,13 +735,13 @@ export function Content() {
           {/* ── Your mediators ── */}
           <section id="mediators" data-screen-label="Your mediators" data-toc-section="true" style={{ padding: "72px 0", borderTop: "1px solid #E8E4DC" }}>
             <div data-reveal="true" style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", textTransform: "uppercase", color: "#3A6D8C", marginBottom: "18px" }}>
-              {"07 · Your mediators"}
+              {"07 · Your mediator"}
             </div>
             <h2 data-reveal="true" style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#1A2E40", margin: "0 0 24px", maxWidth: "24ch", textWrap: "pretty" }}>
               {"Who will mediate my matter?"}
             </h2>
             <p data-reveal="true" style={{ fontSize: "17px", lineHeight: "1.7", color: "#2C3E50", maxWidth: "62ch", margin: "0 0 40px", textWrap: "pretty" }}>
-              {"Both of our Sydney mediators are Nationally Accredited Mediators and experienced family lawyers, working in a neutral role. You will know who is leading your session before you arrive. Each brings years of family law practice, and a steady, practical approach to difficult conversations."}
+              {"Mediation at our Sydney office is led by Tash Nolan, a Nationally Accredited Mediator and experienced family lawyer, working in a neutral role. She brings years of family law practice, and a steady, practical approach to difficult conversations."}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <div data-person="true" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "148px minmax(0,1fr)", gap: "32px", alignItems: "start", padding: "32px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
@@ -767,32 +767,6 @@ export function Content() {
                   </p>
                   <a href={url("profile:tash-nolan")} style={{ fontSize: "15px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     {"About Tash "}
-                    <span data-arrow="true">
-                      {"→"}
-                    </span>
-                  </a>
-                </div>
-              </div>
-              <div data-person="true" data-reveal="true" style={{ display: "grid", gridTemplateColumns: "148px minmax(0,1fr)", gap: "32px", alignItems: "start", padding: "32px", background: "#F8F6F2", border: "1px solid #E8E4DC", borderRadius: "3px" }}>
-                <img src="/images/jessica-swain-partner-400.webp" width={400} height={400} alt="Jessica Swain, Partner" loading="lazy" style={{ display: "block", width: "148px", height: "148px", objectFit: "cover", borderRadius: "3px", background: "#FFFFFF" }} decoding="async" />
-                <div style={{ minWidth: "0" }}>
-                  <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: "500", fontSize: "26px", lineHeight: "1.25", color: "#1A2E40", margin: "0 0 4px" }}>
-                    {"Jessica Swain"}
-                  </h3>
-                  <div style={{ fontSize: "15px", fontWeight: "600", color: "#3A6D8C", marginBottom: "16px" }}>
-                    {"Partner · Nationally Accredited Mediator"}
-                  </div>
-                  <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
-                    {"Jessica is a Nationally Accredited Mediator and a member of AIFLAM. She has 10 years of experience in family law, with particular depth in complex property matters, high-net-worth cases and matters involving corporate and trust structures. She is pragmatic and encourages negotiated resolution, and when court is genuinely needed she is an experienced courtroom advocate, so she knows exactly what the alternative to agreement looks like."}
-                  </p>
-                  <p style={{ fontSize: "16px", lineHeight: "1.65", color: "#4A5A66", margin: "0 0 12px", maxWidth: "62ch" }}>
-                    {"She also holds a degree in psychology, and understands the emotional impact separation has. That insight helps people stay in the conversation when it gets hard, and work towards the best possible outcome."}
-                  </p>
-                  <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#4A5A66", margin: "0 0 16px", maxWidth: "62ch" }}>
-                    {"Member of the Australian Institute of Family Law Arbitrators and Mediators (AIFLAM), the Law Society of New South Wales, the Family Law Section of the Law Council of Australia, and the Women Lawyers Association of NSW."}
-                  </p>
-                  <a href={url("profile:jessica-swain")} style={{ fontSize: "15px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                    {"About Jessica "}
                     <span data-arrow="true">
                       {"→"}
                     </span>

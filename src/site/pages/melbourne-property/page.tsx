@@ -21,7 +21,6 @@ const description = "Separated and unsure what happens to the house, super and d
 export const melbourneProperty: PageModule = {
   title,
   description,
-  menuCta: 'Talk to us',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),

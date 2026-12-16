@@ -12,6 +12,8 @@ h1, h2, h3, blockquote { font-kerning: normal; font-variant-ligatures: common-li
 img { -webkit-user-drag: none; }
 html { scroll-behavior: smooth; }
 [id] { scroll-margin-top: 104px; }
+/* The phone strip sits inside the sticky header at 1321px and wider (D-76), adding 36px. */
+@media (min-width: 1321px) { [id] { scroll-margin-top: 140px; } }
 ::selection { background: var(--tint); color: #1A2E40; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 [data-deep] :focus-visible { outline-color: var(--soft); }

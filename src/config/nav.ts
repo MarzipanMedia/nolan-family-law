@@ -19,9 +19,9 @@ const cityNav: CityNavItem[] = [
   { label: 'Property & Finances', sydney: 'sydneyProperty', melbourne: 'melbourneProperty' },
   { label: 'Separation & Divorce', sydney: 'sydneyHub', melbourne: 'melbourneHub' },
   { label: 'Financial Agreements', sydney: 'sydneyPrenups', melbourne: 'melbournePrenups' },
-  { label: 'Our People', sydney: 'team', melbourne: 'team' },
   // Mediation is Sydney only for now: no mediator in Melbourne (Tash, 13 Dec 2026), so Melbourne pages leave it out.
   { label: 'Mediation', sydney: 'sydneyMediation', melbourne: null },
+  { label: 'Our People', sydney: 'team', melbourne: 'team' },
 ];
 
 /** The header and mobile menu links for a page in this city. */

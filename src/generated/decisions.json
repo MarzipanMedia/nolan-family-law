@@ -1,5 +1,55 @@
 [
   {
+    "id": "D-79",
+    "num": 79,
+    "date": "16 Dec 2026",
+    "who": "Chad",
+    "status": "Decided",
+    "summary": "Jessica Swain is not presented as a Nationally Accredited Mediator anywhere on the site.",
+    "detail": "Her accreditation has lapsed until she completes a refresher. Removed from the Sydney mediation page (her card, the copy that said \"both\" mediators, the service schema and her Person node there), the Sydney hub, About us, her credentials in src/config/people.ts, the AIFLAM badge on her profile, and two articles. Sydney mediation is now presented as led by Tash. Restore when Jessica is re-accredited.",
+    "evidence": "Chad, call of 16 Dec."
+  },
+  {
+    "id": "D-78",
+    "num": 78,
+    "date": "16 Dec 2026",
+    "who": "Chad",
+    "status": "Decided",
+    "summary": "Our people shows everyone in one grid.",
+    "detail": "Tash is first, beside Chad, rather than featured in a large card above everyone.",
+    "evidence": "Chad, 16 Dec: \"for Tash just to be included in the regular thing\"."
+  },
+  {
+    "id": "D-77",
+    "num": 77,
+    "date": "16 Dec 2026",
+    "who": "Chad and Ben",
+    "status": "Decided",
+    "summary": "Doyle's Guide recognition is shown as crests, and written out in full once.",
+    "detail": "The homepage Recognition band is now a heading, one line and the crests, with \"See every ranking\" linking to /about-us/#recognition. The year-by-year list lives only on About us, the single written version for search; About also shows the crests, and Our people gets a \"Recognised by our peers\" band. Crests come from the firm's December 2025 uploads to WordPress (src/components/DoylesCrests.tsx), limited to Tash's six that match D-73. Not shown until confirmed: 2024 Leading Parenting (D-73 says Recommended) and 2025 Recommended Family Law (owner unknown). Missing and requested from Tash: every 2027 crest, 2024 Recommended Parenting, 2025 Leading Parenting, and any firm crests.",
+    "evidence": "Chad, 16 Dec: the homepage block \"is really wordy\", wants the logos \"trailing across\" under a short line; Ben: crests give instant recognition, keep the words once for Google."
+  },
+  {
+    "id": "D-76",
+    "num": 76,
+    "date": "16 Dec 2026",
+    "who": "Chad and Ben",
+    "status": "Decided",
+    "summary": "The header is one design on every page.",
+    "detail": "At 1321px and wider the phone strip now sits inside the sticky header, so both numbers stay on screen as you scroll. It shows the two numbers with equal weight (\"Sydney (02) …\", \"Melbourne (03) …\", the page's own city first) and no office name or street address. The header button and the mobile menu button say \"Contact us\" on every page; the per-page menu labels (\"Book a consultation\", \"Talk to us about your settlement\" and so on) are gone. In the main navigation Mediation now sits with the services, before Our People. Anchor offset rises to 140px at that width to clear the taller header. Supersedes the strip layout in D-30.",
+    "evidence": "Chad, call of 16 Dec: the bold Sydney number and address read as Sydney-first; \"Contact us\" is clearer than \"Talk to us\"; the numbers disappeared on scroll."
+  },
+  {
+    "id": "D-75",
+    "num": 75,
+    "date": "16 Dec 2026",
+    "who": "Ben",
+    "status": "Decided",
+    "summary": "About us is designed and built for launch, at its existing URL /about-us/, and leads with \"family law firm\" rather than \"About Us\".",
+    "detail": "Title \"Family Law Firm in Sydney & Melbourne | About Nolan\", H1 \"A family law firm in Sydney and Melbourne\", an AboutPage schema carrying both offices. The page keeps the firm's own ideas from the WordPress version (the six ways of working, the \"bulldog lawyer is outdated\" view) in calmer wording, and adds the Doyle's Guide list 2023 to 2027, the people (Tash, Jessica, Anastasia), both offices, accreditations, routing cards, five FAQs and a two-office consultation band. Design: \"Nolan About Us\" canvas; prototype export/about-us.html; built in src/site/pages/about/.",
+    "evidence": "Search Console, last 12 months: /about-us/ is Google's page for \"family law firm sydney\" (1,162 impressions, position 6.6, 0 clicks) and lands brand searches (\"nolan lawyers\" 365 at 2.3, \"nolan family lawyers\" 103 at 2.7). The homepage holds \"family lawyers sydney\". Launch moved to Monday 21 December for Chad's review (Ben, 16 Dec), which made room to build it now rather than carry the old page over (D-22)."
+  },
+  {
     "id": "D-74",
     "num": 74,
     "date": "15 Dec 2026",

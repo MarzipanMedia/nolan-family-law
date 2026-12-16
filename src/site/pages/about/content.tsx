@@ -9,6 +9,7 @@ import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
 import { ReviewNote } from '@/components/ReviewNote';
 import { CtaBand } from '@/components/CtaBand';
+import { DoylesCrests } from '@/components/DoylesCrests';
 
 export function Content() {
   return (
@@ -245,6 +246,9 @@ export function Content() {
           <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#E3E9EE", margin: "0 0 30px", maxWidth: "46ch" }}>
             {"We are proud of that recognition. What matters most to us, though, is the trust of the people we help through some of the hardest moments of their lives."}
           </p>
+          <div style={{ margin: "0 0 34px" }}>
+            <DoylesCrests tone="deep" size={76} align="start" />
+          </div>
           <a href={url("doyles")} style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF", textDecoration: "none", borderBottom: "1px solid #A9C9DB", paddingBottom: "3px" }}>
             {"What Doyle's recognition means for you →"}
           </a>
@@ -434,7 +438,7 @@ export function Content() {
                 {"Partner · Sydney"}
               </div>
               <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#2C3E50", margin: "0" }}>
-                {"A Nationally Accredited Mediator with a background in psychology, acting in complex property and parenting matters."}
+                {"A family lawyer with a background in psychology, acting in complex property and parenting matters."}
               </p>
             </div>
           </div>

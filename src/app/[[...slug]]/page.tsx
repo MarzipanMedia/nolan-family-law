@@ -56,9 +56,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   if (!hit) notFound();
   const key = hit.key as RouteKey;
   if ('page' in hit) {
-    const { Content, schema, menuCta } = hit.page;
+    const { Content, schema } = hit.page;
     return (
-      <PageShell city={hit.def.city} currentPath={path} menuCta={menuCta}>
+      <PageShell city={hit.def.city} currentPath={path}>
         <JsonLd data={schema(key)} />
         <Content />
       </PageShell>

@@ -77,7 +77,6 @@ function Content() {
 export const fees: PageModule = {
   title,
   description,
-  menuCta: 'Talk to us about costs',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-13' }),

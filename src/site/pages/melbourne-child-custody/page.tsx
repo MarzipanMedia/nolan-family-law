@@ -21,7 +21,6 @@ const description = 'Separating and worried about the children? Without a clear 
 export const melbourneChildCustody: PageModule = {
   title,
   description,
-  menuCta: 'Talk to us',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-13', about: officeId('melbourne'), author: personId(people.anastasia.slug), reviewedBy: personId(people.tash.slug) }),
