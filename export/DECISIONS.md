@@ -456,6 +456,12 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Evidence:* Ben, 15 Dec: the flat list was a divergence from the plan "but not a bad one"; "Ok let's build the categories as you suggested". Starting point for each article's topic: its old WordPress category (all 37 had exactly one).
 *Watch:* the `resources_filter` event (topic picked) once GTM is live; if one topic draws real search demand, it could become its own page later (a new URL, so a decision of its own).
 
+### D-75 · 16 Dec 2026 · Ben · Decided
+**About us is designed and built for launch, at its existing URL `/about-us/`, and leads with "family law firm" rather than "About Us".** Title "Family Law Firm in Sydney & Melbourne | About Nolan", H1 "A family law firm in Sydney and Melbourne", an AboutPage schema carrying both offices. The page keeps the firm's own ideas from the WordPress version (the six ways of working, the "bulldog lawyer is outdated" view) in calmer wording, and adds the Doyle's Guide list 2023 to 2027, the people (Tash, Jessica, Anastasia), both offices, accreditations, routing cards, five FAQs and a two-office consultation band. Design: "Nolan About Us" canvas; prototype `export/about-us.html`; built in `src/site/pages/about/`.
+*Evidence:* Search Console, last 12 months: `/about-us/` is Google's page for "family law firm sydney" (1,162 impressions, position 6.6, 0 clicks) and lands brand searches ("nolan lawyers" 365 at 2.3, "nolan family lawyers" 103 at 2.7). The homepage holds "family lawyers sydney". Launch moved to Monday 21 December for Chad's review (Ben, 16 Dec), which made room to build it now rather than carry the old page over (D-22).
+*Not claimed until confirmed:* that Tash founded the firm (the page says she "leads" it); Anastasia's one-line summary is new and on Tash's review list.
+*Watch:* clicks for "family law firm sydney" and brand queries on `/about-us/` against this baseline.
+
 ---
 
 ## Open questions (become decisions when answered)
