@@ -22,7 +22,6 @@ export function cityHubPage(hub: CityHubConfig): PageModule {
   return {
     title: hub.title,
     description: hub.description,
-    menuCta: hub.cta,
     schema: (key: RouteKey) =>
       graph(
         webPageNode(key, {

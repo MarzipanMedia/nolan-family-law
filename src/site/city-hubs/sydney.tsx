@@ -264,8 +264,8 @@ export const sydney: CityHubConfig = {
         <><Sub>Negotiation</Sub>{'We provide strategic legal advice and negotiate on your behalf, working towards an agreement that protects your interests and reflects your priorities.'}</>,
         <><Sub>Mediation</Sub>{'Mediation involves an independent and impartial mediator who assists both parties in identifying the issues, exploring options and working towards an agreement.'}</>,
         'Our Sydney family lawyers can assist you in preparing for mediation, developing a negotiation strategy and representing your interests throughout the process.',
-        // D-13: both are Nationally Accredited Mediators; no claim to issue section 60I certificates.
-        'As Nationally Accredited Mediators, Tash Nolan and Jessica Swain bring valuable insight into the mediation process, enhancing their ability to advise and represent clients in negotiations and dispute resolution.',
+        // D-13: no claim to issue section 60I certificates. D-79: Jessica's accreditation has lapsed, so only Tash is named.
+        'As a Nationally Accredited Mediator, our Principal Tash Nolan brings valuable insight into the mediation process, enhancing her ability to advise and represent clients in negotiations and dispute resolution.',
         <><Sub>Collaborative family law</Sub>{'Collaborative family law offers a structured and cooperative approach to resolving matters following separation without contested Court proceedings.'}</>,
         // Tash wrote "financial specialists"; "experts" keeps the word out (D-05).
         'Each party is supported by their own collaboratively trained lawyer, with a shared commitment to resolving matters through open communication, constructive negotiations and joint problem-solving. Other professionals, including financial experts and family consultants, may also be involved where appropriate.',

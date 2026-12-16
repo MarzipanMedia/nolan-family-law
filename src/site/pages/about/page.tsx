@@ -21,7 +21,6 @@ const description = "Choosing a family law firm on a hard day is daunting. Meet 
 export const about: PageModule = {
   title,
   description,
-  menuCta: 'Book a consultation',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-16', type: 'AboutPage' }),

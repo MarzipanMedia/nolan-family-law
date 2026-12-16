@@ -15,7 +15,6 @@ const description = 'Experienced Sydney family lawyers helping parents agree par
 export const sydneyChildCustody: PageModule = {
   title,
   description,
-  menuCta: 'Book a consultation',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, about: officeId('sydney') }),

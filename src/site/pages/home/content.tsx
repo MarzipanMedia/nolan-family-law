@@ -8,6 +8,8 @@ import { url } from '@/config/routes';
 import { offices } from '@/config/offices';
 import { PhoneLink } from '@/components/PhoneLink';
 import { ReviewProof } from '@/components/ReviewProof';
+import { ReviewNote } from '@/components/ReviewNote';
+import { DoylesCrests } from '@/components/DoylesCrests';
 
 export function Content() {
   return (
@@ -131,144 +133,26 @@ export function Content() {
       </div>
     </section>
 
-    {/* ── Recognition ── */}
+    {/* ── Recognition ── crests, one line, and a link to the full list on About us (D-77) */}
     <section data-screen-label="Recognition" data-section="true" style={{ background: "var(--deep)" }}>
-      <div style={{ maxWidth: "1240px", margin: "0px auto", padding: "120px 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(330px, 1fr))", gap: "64px" }}>
-        <div data-reveal="true">
-          <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--soft)", marginBottom: "18px" }}>
-            {"Recognition"}
-          </div>
-          <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#FFFFFF", margin: "0px 0px 22px", textWrap: "pretty" }}>
-            {"Recognised by our peers."}
-          </h2>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#D9E1E8", margin: "0px 0px 18px", maxWidth: "54ch", textWrap: "pretty" }}>
-            {"Consistently recognised in Doyle's Guide since 2023."}
-          </p>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#D9E1E8", margin: "0px 0px 18px", maxWidth: "54ch", textWrap: "pretty" }}>
-            {"Our Principal, Tash Nolan, and Nolan Family Law & Mediation have received independent peer recognition for their expertise across family and divorce law, parenting and children's matters, and complex financial matters."}
-          </p>
-          <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#D9E1E8", margin: "0px 0px 40px", maxWidth: "54ch", textWrap: "pretty" }}>
-            {"This recognition reflects our standing within the legal profession and our ongoing commitment to providing considered, strategic and personalised legal advice."}
-          </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "28px", marginBottom: "40px" }}>
-            <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
-              <img id="tash-portrait" src="/images/tash-nolan-principal-d4d3b561.webp" width={400} height={400} alt="Tash Nolan, Principal" loading="lazy" style={{ display: "block", width: "72px", height: "72px", flex: "0 0 auto", objectFit: "cover", borderRadius: "50%", boxShadow: "0 0 0 2px var(--soft)" }} decoding="async" />
-              <div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: "20px", color: "#FFFFFF" }}>
-                  {"Tash Nolan"}
-                </div>
-                <div style={{ fontSize: "14px", color: "var(--soft)", margin: "2px 0px 6px" }}>
-                  {"Principal | Nolan Family Law & Mediation"}
-                </div>
-                <div style={{ fontSize: "15px", lineHeight: "1.6", color: "#D9E1E8", maxWidth: "44ch" }}>
-                  {"Individually recognised since 2023."}
-                </div>
-              </div>
-            </div>
-            <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
-              <div aria-hidden="true" style={{ width: "72px", height: "72px", flex: "0 0 auto", borderRadius: "50%", background: "rgba(169, 201, 219, 0.16)", boxShadow: "0 0 0 2px var(--soft)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-serif)", fontSize: "30px", color: "#FFFFFF" }}>
-                {"N"}
-              </div>
-              <div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: "20px", color: "#FFFFFF", marginBottom: "6px" }}>
-                  {"Nolan Family Law & Mediation"}
-                </div>
-                <div style={{ fontSize: "15px", lineHeight: "1.6", color: "#D9E1E8", maxWidth: "44ch" }}>
-                  {"Consistently recognised as a Recommended Family & Divorce Law Firm in Sydney since 2024."}
-                </div>
-              </div>
-            </div>
-          </div>
-          <a href={url("about")} style={{ color: "#FFFFFF", fontSize: "16px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-            {"View our recognition "}
-            <span data-arrow="true" style={{ display: "inline-block", transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
-              {"→"}
-            </span>
-          </a>
+      <div data-reveal="true" style={{ maxWidth: "1240px", margin: "0px auto", padding: "112px 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+        <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--soft)", marginBottom: "18px" }}>
+          {"Recognition"}
         </div>
-        <div data-reveal="true" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          {/* Doyle's Guide rankings, newest first, as Tash sent them on 13 Dec 2026 (homepage feedback email). */}
-          <ol aria-label="Doyle's Guide recognition by year" style={{ listStyle: "none", margin: "0px", padding: "0px" }}>
-            <li style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "16px", padding: "24px 0px", borderTop: "1px solid rgba(169, 201, 219, 0.42)" }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontSize: "28px", lineHeight: "1.1", color: "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{"2027"}</span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"Tash Nolan"}</div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Leading"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Family & Divorce Lawyers – Sydney"}</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Parenting & Children's Matters Lawyers – NSW"}</div>
-                </div>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"The firm"}</div>
-                <div style={{ fontSize: "16px", lineHeight: "1.5", color: "#FFFFFF" }}>{"Recommended Family & Divorce Law Firm – Sydney"}</div>
-              </div>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "16px", padding: "24px 0px", borderTop: "1px solid rgba(169, 201, 219, 0.42)" }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontSize: "28px", lineHeight: "1.1", color: "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{"2026"}</span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"Tash Nolan"}</div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Family & Divorce Lawyers – Sydney"}</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Leading"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Parenting & Children's Matters Lawyers – NSW"}</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"High-Value & Complex Property Matters Lawyers – NSW"}</div>
-                </div>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"The firm"}</div>
-                <div style={{ fontSize: "16px", lineHeight: "1.5", color: "#FFFFFF" }}>{"Recommended Family & Divorce Law Firm – Sydney"}</div>
-              </div>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "16px", padding: "24px 0px", borderTop: "1px solid rgba(169, 201, 219, 0.42)" }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontSize: "28px", lineHeight: "1.1", color: "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{"2025"}</span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"Tash Nolan"}</div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Leading"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Family & Divorce Lawyers – Sydney"}</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Leading"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Parenting & Children's Matters Lawyers – NSW"}</div>
-                </div>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"The firm"}</div>
-                <div style={{ fontSize: "16px", lineHeight: "1.5", color: "#FFFFFF" }}>{"Recommended Family & Divorce Law Firm – Sydney"}</div>
-              </div>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "16px", padding: "24px 0px", borderTop: "1px solid rgba(169, 201, 219, 0.42)" }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontSize: "28px", lineHeight: "1.1", color: "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{"2024"}</span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"Tash Nolan"}</div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Family & Divorce Lawyers – Sydney"}</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Parenting & Children's Matters Lawyers – NSW"}</div>
-                </div>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"The firm"}</div>
-                <div style={{ fontSize: "16px", lineHeight: "1.5", color: "#FFFFFF" }}>{"Recommended Family & Divorce Law Firm – Sydney"}</div>
-              </div>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "16px", padding: "24px 0px", borderTop: "1px solid rgba(169, 201, 219, 0.42)", borderBottom: "1px solid rgba(169, 201, 219, 0.42)" }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontSize: "28px", lineHeight: "1.1", color: "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{"2023"}</span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C3D0DC" }}>{"Tash Nolan"}</div>
-                <div>
-                  <div style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>{"Recommended"}</div>
-                  <div style={{ fontSize: "14px", lineHeight: "1.5", color: "#D9E1E8" }}>{"Family & Divorce Lawyers – Sydney"}</div>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontWeight: "400", fontSize: "clamp(30px, 4vw, 44px)", lineHeight: "1.18", color: "#FFFFFF", margin: "0px 0px 20px", textWrap: "balance" }}>
+          {"Recognised by our peers."}
+        </h2>
+        <p style={{ fontSize: "17px", lineHeight: "1.7", color: "#D9E1E8", margin: "0px 0px 48px", maxWidth: "54ch", textWrap: "pretty" }}>
+          {"Our Principal, Tash Nolan, and Nolan Family Law & Mediation have been recognised in Doyle's Guide every year since 2023."}
+        </p>
+        <DoylesCrests tone="deep" size={104} />
+        <a href={`${url("about")}#recognition`} style={{ marginTop: "44px", color: "#FFFFFF", fontSize: "16px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+          {"See every ranking "}
+          <span data-arrow="true" style={{ display: "inline-block", transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
+            {"→"}
+          </span>
+        </a>
+        <ReviewNote>{"CHANGED · Chad, 16 Dec 2026 (D-77): the wordy recognition block and the year-by-year list are replaced by Doyle's crests, one line and a link. The full list stays on About us (#recognition) as the single written version for search. CHECK · Tash: please send the 2027 crests (Leading Family & Divorce, Sydney; Recommended Parenting & Children's, NSW; the firm's Recommended Family & Divorce Law Firm, Sydney) and any firm crests. Crests shown are your own six, as on your profile. Two more in the media library are left out until confirmed: 2024 Leading Parenting Law (your table says Recommended) and 2025 Recommended Family Law (whose is it?)."}</ReviewNote>
       </div>
     </section>
 

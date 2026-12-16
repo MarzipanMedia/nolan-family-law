@@ -462,6 +462,23 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 *Not claimed until confirmed:* that Tash founded the firm (the page says she "leads" it); Anastasia's one-line summary is new and on Tash's review list.
 *Watch:* clicks for "family law firm sydney" and brand queries on `/about-us/` against this baseline.
 
+### D-76 · 16 Dec 2026 · Chad and Ben · Decided
+**The header is one design on every page.** At 1321px and wider the phone strip now sits inside the sticky header, so both numbers stay on screen as you scroll. It shows the two numbers with equal weight ("Sydney (02) …", "Melbourne (03) …", the page's own city first) and no office name or street address. The header button and the mobile menu button say "Contact us" on every page; the per-page menu labels ("Book a consultation", "Talk to us about your settlement" and so on) are gone. In the main navigation Mediation now sits with the services, before Our People. Anchor offset rises to 140px at that width to clear the taller header. Supersedes the strip layout in D-30.
+*Evidence:* Chad, call of 16 Dec: the bold Sydney number and address read as Sydney-first; "Contact us" is clearer than "Talk to us"; the numbers disappeared on scroll.
+*Watch:* `call_click` by `position` (strip, nav, call-button) once tracking is live.
+
+### D-77 · 16 Dec 2026 · Chad and Ben · Decided
+**Doyle's Guide recognition is shown as crests, and written out in full once.** The homepage Recognition band is now a heading, one line and the crests, with "See every ranking" linking to `/about-us/#recognition`. The year-by-year list lives only on About us, the single written version for search; About also shows the crests, and Our people gets a "Recognised by our peers" band. Crests come from the firm's December 2025 uploads to WordPress (`src/components/DoylesCrests.tsx`), limited to Tash's six that match D-73. Not shown until confirmed: 2024 Leading Parenting (D-73 says Recommended) and 2025 Recommended Family Law (owner unknown). Missing and requested from Tash: every 2027 crest, 2024 Recommended Parenting, 2025 Leading Parenting, and any firm crests.
+*Evidence:* Chad, 16 Dec: the homepage block "is really wordy", wants the logos "trailing across" under a short line; Ben: crests give instant recognition, keep the words once for Google.
+
+### D-78 · 16 Dec 2026 · Chad · Decided
+**Our people shows everyone in one grid.** Tash is first, beside Chad, rather than featured in a large card above everyone.
+*Evidence:* Chad, 16 Dec: "for Tash just to be included in the regular thing".
+
+### D-79 · 16 Dec 2026 · Chad · Decided
+**Jessica Swain is not presented as a Nationally Accredited Mediator anywhere on the site.** Her accreditation has lapsed until she completes a refresher. Removed from the Sydney mediation page (her card, the copy that said "both" mediators, the service schema and her Person node there), the Sydney hub, About us, her credentials in `src/config/people.ts`, the AIFLAM badge on her profile, and two articles. Sydney mediation is now presented as led by Tash. Restore when Jessica is re-accredited.
+*Evidence:* Chad, call of 16 Dec.
+
 ---
 
 ## Open questions (become decisions when answered)

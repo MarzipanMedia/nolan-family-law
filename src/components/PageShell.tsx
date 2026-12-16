@@ -7,7 +7,7 @@ import type { City } from '@/config/routes';
 import { Header } from './Header';
 import { Footer, TrustRibbon } from './Footer';
 
-interface Props { city: City; currentPath: string; menuCta?: string; footerNote?: string; children: ReactNode }
+interface Props { city: City; currentPath: string; footerNote?: string; children: ReactNode }
 
 const NOTES: Record<string, string> = {
   sydney: 'This page is general information about family law in NSW. It is not legal advice, and it does not take account of your circumstances.',
@@ -15,7 +15,7 @@ const NOTES: Record<string, string> = {
   none: 'This website is general information about family law. It is not legal advice, and it does not take account of your circumstances.',
 };
 
-export function PageShell({ city, currentPath, menuCta, footerNote, children }: Props) {
+export function PageShell({ city, currentPath, footerNote, children }: Props) {
   return (
     <div data-root="true" style={{ background: '#F8F6F2', minWidth: '320px', overflowX: 'clip', fontFamily: 'var(--font-sans)', color: '#2C3E50' }}>
       <a href="#main" style={{ position: 'absolute', left: '-9999px' }} className="skip-link">Skip to content</a>
@@ -26,7 +26,7 @@ export function PageShell({ city, currentPath, menuCta, footerNote, children }: 
       </div>
       {/* The page is a raised panel that lifts off the footer beneath it (DESIGN.md §6, footer reveal). */}
       <div data-curtain="">
-        <Header city={city} currentPath={currentPath} menuCta={menuCta} />
+        <Header city={city} currentPath={currentPath} />
         <main id="main">{children}</main>
         <TrustRibbon office={city ?? 'sydney'} />
       </div>

@@ -24,7 +24,6 @@ const tash = personId(people.tash.slug);
 export const sydneyDeFacto: PageModule = {
   title,
   description,
-  menuCta: 'Talk to us',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-13', about: abs(key, 'service'), author: tash, reviewedBy: tash }),

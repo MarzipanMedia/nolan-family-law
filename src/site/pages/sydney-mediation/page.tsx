@@ -12,12 +12,11 @@ import { Content } from './content';
 import { faq } from './faq';
 
 const title = 'Family Mediation Sydney | Family Law Mediators | Nolan';
-const description = 'Disputes over children or property can drag on for months in court. Our Sydney family lawyer mediators help you reach your own agreement, privately.';
+const description = 'Disputes over children or property can drag on for months in court. Our Nationally Accredited Mediator, a Sydney family lawyer, helps you agree privately.';
 
 export const sydneyMediation: PageModule = {
   title,
   description,
-  menuCta: 'Enquire about mediation',
   schema: (key) =>
     graph(
       webPageNode(key, { title, description, dateModified: '2026-12-09', about: abs(key, 'service'), reviewedBy: personId(people.tash.slug) }),
@@ -26,11 +25,10 @@ export const sydneyMediation: PageModule = {
       serviceNode(key, {
         name: 'Family law mediation in Sydney',
         serviceType: 'Family law mediation',
-        description: `Confidential mediation for separated couples to reach their own agreement about parenting arrangements, property or both, led by Nationally Accredited Mediators Tash Nolan and Jessica Swain, both experienced family lawyers, at ${offices.sydney.streetShort}, Sydney, or by video, as a half-day or full-day session.`,
+        description: `Confidential mediation for separated couples to reach their own agreement about parenting arrangements, property or both, led by Principal Tash Nolan, a Nationally Accredited Mediator and experienced family lawyer, at ${offices.sydney.streetShort}, Sydney, or by video, as a half-day or full-day session.`,
         office: 'sydney',
       }),
       personNode('tash'),
-      personNode('jessica'),
       faqNode(key, faq),
     ),
   Content,

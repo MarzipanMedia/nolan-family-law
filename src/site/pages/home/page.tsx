@@ -18,7 +18,6 @@ const description = "Doyle's Guide recognised family lawyers in Sydney and Melbo
 export const home: PageModule = {
   title,
   description,
-  menuCta: 'Book a consultation',
   schema: (key) =>
     graph(
       { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#website`, url: abs('home'), name: 'Nolan Family Law & Mediation', inLanguage: 'en-AU' },
