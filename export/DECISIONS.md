@@ -479,6 +479,10 @@ Note: the hand-off quoted 22,900 and 16,000 (the redirect map: 22,932 and 15,981
 **Jessica Swain is not presented as a Nationally Accredited Mediator anywhere on the site.** Her accreditation has lapsed until she completes a refresher. Removed from the Sydney mediation page (her card, the copy that said "both" mediators, the service schema and her Person node there), the Sydney hub, About us, her credentials in `src/config/people.ts`, the AIFLAM badge on her profile, and two articles. Sydney mediation is now presented as led by Tash. Restore when Jessica is re-accredited.
 *Evidence:* Chad, call of 16 Dec.
 
+### D-80 · 19 Dec 2026 · Ben · Proposed
+**Tash's two 2027 Doyle's crests are shown first: Leading Family Law and Recommended Parenting Law.** Chad's 16 Dec email held Doyle's full 2027 packs (every tier for Family and for Parenting), not just Tash's. The two used are the ones that match her written table (D-73): 2027 Family & Divorce Leading, 2027 Parenting & Children's Matters Recommended. Standard versions, trimmed and converted to 278px WebP like the others; the "Reverse" versions in the email weren't needed because the navy band already puts each crest on a light tile. Still not received: the firm's own 2027 crest, 2024 Recommended Parenting and 2025 Leading Parenting.
+*Evidence:* Chad's email of 16 Dec 2026 ("Doyles logos attached"); Tash's table in D-73.
+
 ---
 
 ## Open questions (become decisions when answered)

@@ -152,7 +152,7 @@ export function Content() {
             {"→"}
           </span>
         </a>
-        <ReviewNote>{"CHANGED · Chad, 16 Dec 2026 (D-77): the wordy recognition block and the year-by-year list are replaced by Doyle's crests, one line and a link. The full list stays on About us (#recognition) as the single written version for search. CHECK · Tash: please send the 2027 crests (Leading Family & Divorce, Sydney; Recommended Parenting & Children's, NSW; the firm's Recommended Family & Divorce Law Firm, Sydney) and any firm crests. Crests shown are your own six, as on your profile. Two more in the media library are left out until confirmed: 2024 Leading Parenting Law (your table says Recommended) and 2025 Recommended Family Law (whose is it?)."}</ReviewNote>
+        <ReviewNote>{"CHANGED · Chad, 16 Dec 2026 (D-77): the wordy recognition block and the year-by-year list are replaced by Doyle's crests, one line and a link. The full list stays on About us (#recognition) as the single written version for search. CHANGED · 19 Dec 2026 (D-80): your two 2027 crests (Leading Family Law, Recommended Parenting Law) are added first, from the packs Chad sent on 16 Dec. CHECK · Tash: the firm's own crest (Recommended Family & Divorce Law Firm, Sydney) wasn't in those packs; please send it if you'd like it shown. Crests shown are your own eight, as on your profile. Two more in the media library are left out until confirmed: 2024 Leading Parenting Law (your table says Recommended) and 2025 Recommended Family Law (whose is it?)."}</ReviewNote>
       </div>
     </section>
 
