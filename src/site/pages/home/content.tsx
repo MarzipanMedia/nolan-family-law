@@ -75,6 +75,10 @@ export function Content() {
             <img src="/images/collaborative-professionals-nsw-act-inc-f740a8a4.webp" width={408} height={156} alt="Collaborative Professionals (NSW & ACT) Inc, Member 2026–2027" loading="lazy" style={{ display: "block", height: "56px", width: "auto", maxWidth: "100%", objectFit: "contain", mixBlendMode: "multiply" }} decoding="async" />
           </div>
         </div>
+        {/* D-81: the Doyle's crests sit under the badges here too, near the top of the page (Ben, 19 Dec). */}
+        <div data-reveal="true" style={{ marginTop: "48px", paddingTop: "40px", borderTop: "1px solid #E8E4DC" }}>
+          <DoylesCrests size={92} />
+        </div>
       </div>
     </section>
 
