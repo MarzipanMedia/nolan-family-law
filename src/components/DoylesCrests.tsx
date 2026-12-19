@@ -6,8 +6,9 @@
  *
  * Source files are the firm's own uploads to the old WordPress media library (Dec 2025),
  * trimmed and converted to WebP. Labels and alt text follow what each crest actually says,
- * not the WordPress titles, several of which are wrong. The 2027 crests are not in the
- * media library yet: add them to the top of CRESTS when Tash sends them.
+ * not the WordPress titles, several of which are wrong. The two 2027 crests come from the
+ * Doyle's packs Chad emailed on 16 Dec 2026 (D-80), picked to match Tash's written table:
+ * Leading Family Law and Recommended Parenting Law.
  *
  * Only Tash's own crests are shown, matching her profile (rewrites/profiles/tash-nolan.json):
  * the 2024 Leading Parenting crest is left out because her written table says Recommended
@@ -20,6 +21,8 @@
 export interface Crest { year: number; level: 'Leading' | 'Recommended'; area: string; file: string }
 
 export const CRESTS: Crest[] = [
+  { year: 2027, level: 'Leading', area: 'Family Law', file: 'doyles-guide-2027-leading-family-law' },
+  { year: 2027, level: 'Recommended', area: 'Parenting Law', file: 'doyles-guide-2027-recommended-parenting-law' },
   { year: 2026, level: 'Leading', area: 'Parenting Law', file: 'doyles-guide-2026-leading-parenting-law' },
   { year: 2026, level: 'Recommended', area: 'Family Law', file: 'doyles-guide-2026-recommended-family-law' },
   { year: 2026, level: 'Recommended', area: 'Complex & High Value Family Law', file: 'doyles-guide-2026-recommended-complex-high-value-family-law' },
